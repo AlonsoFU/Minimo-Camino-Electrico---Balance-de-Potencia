@@ -8,6 +8,13 @@ E = pd.read_pickle('/home/user/Minimo-Camino-Electrico---Balance-de-Potencia/ana
 ENT = pd.read_csv('/home/user/Minimo-Camino-Electrico---Balance-de-Potencia/analisis_criterios/datos/criterios_con_resistencia_por_barra.csv').set_index('barra')
 precio = dict(zip(E.PN2604, E.precio_PN2604)); MW = ENT['iny+ret (MW)'].to_dict()
 TRON = sorted(set(E.PN2604)); sub_tr = {t: E.subsistema.get(t, 'S1') for t in TRON}
+# zonas (barras Zonas y bloques): la troncal debe estar en la misma zona que la barra
+_Z = pd.read_excel('/home/user/balance-de-potencia-anual/data/minimo_camino/inputs/2025/pre/barras Zonas y bloques 1.xlsm', sheet_name='Zonas en BD').iloc[:, :3]
+_Z.columns = ['Barra', 'kv', 'zona']; _Z = _Z.dropna(); _zd = {(str(b).strip(), int(k)): z for b, k, z in zip(_Z.Barra, _Z.kv, _Z.zona)}
+def zona(b):
+    m_ = __import__('re').match(r'^(.*?)_*(\d{3})$', b)
+    return _zd.get((m_.group(1).rstrip('_'), int(m_.group(2)))) if m_ else None
+zona_tr = {t: zona(t) for t in TRON}
 UB = pd.read_pickle('ubicacion_final.pkl').set_index('barra')
 nodo = {b: n for b, n in UB.nodo.items() if isinstance(n, (str, tuple))}   # ubicación final (topología + nombre acotado)
 # tramos con identidad de trafo y subestación
@@ -57,7 +64,8 @@ def correr(modo, regla):
     for b in E.index:
         nb = nodo.get(b)
         if nb is None: continue
-        op = [(round(d[nb], 9), t) for t, d in dist.items() if sub_tr[t] == E.subsistema[b] and nb in d]
+        zb = zona(b)
+        op = [(round(d[nb], 9), t) for t, d in dist.items() if sub_tr[t] == E.subsistema[b] and nb in d and (zb is None or zona_tr[t] is None or zona_tr[t] == zb)]
         if op: res[b] = min(op)[1]
     return pd.Series(res)
 # métricas contra PN2604

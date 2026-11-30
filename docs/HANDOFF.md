@@ -840,11 +840,24 @@ variantes.
       El resultado casi no cambia (abajo).
     - Rehecho con el Base_Potencia 2610 def (mismo período que el modelo y el Balance): 1.694 de 1.705 cargas y
       1.478 de 1.489 generadores cruzan; ubican 824 barras y confirman la topología en 528. Resultado idéntico.
-  - **Resultado vigente** (1.390 barras comunes, ENT → PowerFactory):
-    - Referido X: 322 → 281 distintas a PN2604; 625 → 607 MM$/mes; 85 → 82 a >100 km.
-    - Ref + subestación X: 235 → 246; 470 → 537; 72 → 81.
-    - Ref + subestación |Z|: 228 → 283; 490 → 575.
-    - En las 1.196 ubicadas por topología, Ref + subestación X da 191 → 188 distintas y 246 → 297 MM$/mes.
+  - **Regla de zona** (`minimo_pf.py`; zonas de `barras Zonas y bloques 1.xlsm`: norte de N.P.Azúcar, entre N.P.Azúcar y
+    Ciruelos, sur de Ciruelos): la troncal debe estar en la misma zona que la barra (143 barras sin zona quedan
+    libres). Con ese archivo, PN2604 tiene 5 barras fuera de zona y el ENT Ref+Sub X, 6.
+  - **Filtro de nombres** (`filtro_nombre.py`): se descartan 7 ubicaciones hechas solo por nombre que dejaban la
+    troncal a >100 km (San Pedro, S.Vicente TT, Totoralillo, Juncal, Paso Hondo).
+  - **Resultado vigente** (1.378 barras comunes, contra PN2604, Ref + subestación X):
+
+    | | PowerFactory | ENT |
+    |---|---|---|
+    | Distintas | 239 | 230 |
+    | MM$/mes (absoluto) | 467 | 439 |
+    | Sube / baja | +181 / −286 (neto −106) | +194 / −245 (neto −50) |
+    | Nuevas a >100 km | 18 | 7 |
+    | Fuera de zona | 0 | 6 |
+
+    Las 18 de PowerFactory: un grupo Ancoa → Charrúa (Parral, Cauquenes, La Vega, Retiro, S.Gregorio; 100–136
+    km, ~4 MM$/mes) y 3 errores de ubicación (Nahuelbuta 23 → L.Vilos, T.San Joaquín 110 → C.Chena, Damascal 110 →
+    Nogales).
   - Las rutas de la exportación incluyen el usuario de PowerFactory: los CSV no se suben al repo.
 
 ## 5. Issues en `AlonsoFU/Balance-de-Potencia-Anual`
