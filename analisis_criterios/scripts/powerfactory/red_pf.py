@@ -1,9 +1,9 @@
 """Arma la red de PowerFactory (exportación DPL) como grafo: nodos = barras eléctricas (acoplamientos cerrados
 fusionados), tramos = líneas y trafos en servicio con X referida a 220 kV (y R, para |Z|)."""
 import pandas as pd, numpy as np, os, glob, math
-U = '/root/.claude/uploads/aef6561c-d05e-5d6f-b069-1de59162b42e/'
+exec(open('config.py').read())
 def leer(clave):
-    f = sorted(glob.glob(U + f'*-{clave}.csv'), key=os.path.getmtime)[-1]
+    f = sorted(glob.glob(str(EXPORT_DIR / f'*{clave}.csv')), key=os.path.getmtime)[-1]   # el más reciente
     d = pd.read_csv(f, sep=';', dtype=str, keep_default_na=False, encoding='utf-8', encoding_errors='replace')
     return d.apply(lambda s: s.str.strip())
 num = lambda s: pd.to_numeric(s.str.replace(',', '.', regex=False), errors='coerce')

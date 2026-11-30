@@ -2,7 +2,7 @@
 PowerFactory, con barras distintas, plata, cerca/lejos, >100 km y diferencia de distancia por barra (Δ ≥50 km)."""
 import sqlite3
 exec(open('minimo_pf.py').read().split("\nif __name__ == '__main__'")[0])
-c = sqlite3.connect('/tmp/claude-0/-home-user/aef6561c-d05e-5d6f-b069-1de59162b42e/scratchpad/reg/reg.sqlite')
+c = sqlite3.connect(REGISTRO)
 def corregido(base, pid):
     s = base.copy(); ch = pd.read_sql(f'select barra, troncal_nueva from cambios where prueba_id = {pid}', c)
     s.loc[ch.barra] = ch.troncal_nueva.values; return s

@@ -3,7 +3,7 @@
 exec(open('topo_homolog.py').read().split("R = pd.DataFrame({'barra_ent'")[0])
 import networkx as nx
 GP = nx.Graph(); GP.add_edges_from(zip(TRAMOS.na, TRAMOS.nb))
-V2 = pd.read_csv('/home/user/Minimo-Camino-Electrico---Balance-de-Potencia/analisis_criterios/datos/criterios_v2_por_barra.csv').set_index('barra')
+V2 = pd.read_csv(DATOS / 'criterios_v2_por_barra.csv').set_index('barra')
 fin, como = {}, {}
 for b in sorted(set(V2.index) | set(E.PN2604)):
     ne = V2.nodo_ENT.get(b, b) if b in V2.index else b

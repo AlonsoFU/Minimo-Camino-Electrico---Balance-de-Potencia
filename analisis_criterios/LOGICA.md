@@ -1,6 +1,6 @@
 # Mínimo camino eléctrico: resumen
 
-Estado al 2026-11-20. El detalle está en `docs/HANDOFF.md` §4k–§4l.
+Estado al 2026-11-30. Ruta PowerFactory: [`POWERFACTORY.md`](POWERFACTORY.md). Bitácora detallada: `docs/HANDOFF.md`.
 
 ## 1. El problema
 
@@ -38,9 +38,9 @@ Estado al 2026-11-20. El detalle está en `docs/HANDOFF.md` §4k–§4l.
 | Referido, R | ENT actual | 319 | — | 573 | 92/186 | 79 | 20/18 | 6/8 |
 | Ref + subestación, X | ENT actual → corregido | 235 → 257 | 173 | 468 → 612 | 54/133 → 96/101 | 71 → 72 | 13/7 → 25/12 | 6/8 → 6/8 |
 | Ref + subestación, R | ENT actual → corregido | 225 → 259 | 161 | 488 → 649 | 77/120 → 96/101 | 71 → 75 | 13/10 → 25/9 | 6/8 → 6/11 |
-| Referido, X | PowerFactory | 272 | — | 557 | 116/105 | 74 | 21/13 | 5/4 |
-| **Ref + subestación, X** | **PowerFactory** | **239** | — | **487** | **80/109** | **73** | **10/13** | **5/4** |
-| Ref + subestación, R | PowerFactory | 277 | — | 525 | 112/108 | 74 | 22/13 | 5/4 |
+| Referido, X | PowerFactory | 270 | — | 557 | 116/103 | 72 | 21/11 | 5/4 |
+| **Ref + subestación, X** | **PowerFactory** | 239 | — | 487 | 80/109 | 73 | 10/13 | 5/4 |
+| Ref + subestación, R | PowerFactory | 275 | — | 525 | 112/106 | 72 | 22/11 | 5/4 |
 
 - Las barras con Δ de 50 km o más se revisan una por una: hoja "Revisar ≥50 km" (60 barras).
 - PowerFactory queda entre el ENT actual y el ENT corregido: corregir el ENT y pasarse a PowerFactory van en la misma
@@ -86,28 +86,37 @@ sus efectos (las zonas son independientes entre sí).
 
 ## 5. Recomendación
 
-1. Método: referido + subestación troncal, **con X**. R da casi lo mismo y pide el doble de datos dudosos.
-2. Fichas para los 48 imprescindibles, empezando por lo que más pesa y lo menos seguro: Ventanas, Santiago
-   oriente, Maule, Mulchén (aleja) y Kimal.
-3. Aplicar solo grupos completos con ficha. Si la ficha confirma el valor del ENT, ese tramo no se cambia.
-4. Recalcular después de cada etapa. Los 68 restantes y los 552 que no mueven nada se corrigen por regla al final.
+1. **Método:** referido + misma subestación troncal, **con X**. Es lo que más se acerca a lo vigente, con el ENT y con
+   PowerFactory. R casi no cambia el resultado con el ENT, pide un dato menos confiable y con PowerFactory sale peor.
+2. **Datos:** pasar a **PowerFactory** como fuente (el modelo del propio Balance), con el ENT en paralelo durante una
+   marcha blanca. Da un resultado igual o mejor que el ENT (239 contra 235 barras distintas a PN2604; 88 % de las
+   barras igual o a menos de 10 km) y evita revisar los 668 tramos del ENT uno por uno. Detalle en
+   [`POWERFACTORY.md`](POWERFACTORY.md).
+3. **Revisar una por una las barras con 50 km o más de diferencia** contra PN2604 (hoja "Revisar ≥50 km", 60 barras).
+4. **Mientras la fuente siga siendo el ENT:** fichas para los 48 imprescindibles, aplicadas por grupos completos y
+   recalculando después de cada etapa. Con PowerFactory, ese plan pasa a ser solo una validación.
+5. **Auditabilidad:** en cada proceso, publicar los datos exportados del modelo, la ubicación de cada barra y el camino
+   de cada barra.
 
 ## 6. Pendientes
 
 - **Decisiones del dueño:**
-  - variante (trafo troncal o toda la subestación; X o R);
-  - fuente oficial de X;
-  - confirmar el patrón ×3 de los trafos;
-  - casos #287, #288 y Tap Pulelfu.
-- **Minuta por completar** (`docs/Minuta_Minimo_Camino_Electrico.docx`): agregar la metodología propuesta, la
-  revisión de datos y la recomendación sobre X o R (#308).
-- **PowerFactory como fuente de datos** en vez del ENT (#307).
-- **Tramos a revisar por etapa** (#306) y **casos raros** (#305).
+  - variante (trafo troncal o toda la subestación; X o R) y fuente de datos (ENT o PowerFactory);
+  - si se usa radio geográfico como resguardo (requiere coordenadas buenas);
+  - confirmar el patrón ×3 de los trafos del ENT;
+  - casos #287, #288 y Tap Pulelfu;
+  - cuál es Esperanza 23 (probable: La Esperanza 23 de Charrúa).
+- **Minuta por completar** (#308): metodología propuesta, tabla de trabajo, revisión de datos y recomendación de fuente.
+- **PowerFactory** (#307): revisar la lista ≥50 km; guardar la ubicación de barras como tabla mantenida; separar el
+  efecto de la topología del efecto del dato.
+- **Coordenadas erróneas** en el conversor (#309).
+- **Tramos del ENT a revisar** (#306) y **casos raros** (#305).
 
 ## 7. Archivos
 
-- `datos/listado_tramos.xlsx`: el listado para revisar (Etapas, Grupos, Tramos y Resto). El detalle está en
-  `listado_tramos_respaldo.xlsx`.
-- `datos/resultados.xlsx`: hoja 13 (métodos contra PN2604), hoja 14 (plata y distancia) y hoja 16 (zonas).
-- `datos/registro_pruebas.sqlite.gz`: las pruebas auditables.
+- `datos/minimo_camino_powerfactory.xlsx`: tabla de trabajo, lista "Revisar ≥50 km", distancias y PF contra ENT.
+- `datos/listado_tramos.xlsx`: el plan de revisión de datos del ENT (Etapas, Grupos, Tramos y Resto).
+- `datos/resultados.xlsx`: hoja 13 (métodos contra PN2604 con todas las barras), 14 (plata y distancia) y 16 (zonas).
+- `datos/registro_pruebas.sqlite.gz`: las pruebas auditables de corrección del ENT.
+- `scripts/powerfactory/correr_todo.sh`: reproduce toda la ruta PowerFactory.
 - `presentacion/`: la presentación de 10 láminas.

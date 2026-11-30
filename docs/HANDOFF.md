@@ -1,6 +1,6 @@
 # HANDOFF — Minuta y análisis del mínimo camino eléctrico
 
-Rama: `claude/relaxed-ptolemy-70ek36`. Última actualización: 2026-11-20.
+Rama: `claude/relaxed-ptolemy-70ek36`. Última actualización: 2026-11-30.
 
 ## 1. Fuente de verdad (regla del dueño)
 
@@ -642,14 +642,16 @@ variantes; zonas definitivas de §4l; hoja Zonas del listado y hoja 16 de `resul
 **El dueño marcó estas dos tablas como las más importantes.**
 
 **Próxima sesión:**
-1. Leer `analisis_criterios/LOGICA.md`: es el resumen consolidado, con las dos tablas clave, la recomendación y los
-   pendientes.
-2. Esperar las decisiones del dueño: variante de la metodología (TT/MS, X/|Z|; la recomendación es X), fuente
-   oficial de X, confirmación del ×3, y #287/#288/Tap Pulelfu.
-3. Completar la minuta (#308).
-4. Con fichas verificadas: aplicar por grupos completos, etapa por etapa (`datos/listado_tramos.xlsx`), recalcular
-   y repetir las pruebas.
-5. Línea nueva: usar el modelo PowerFactory como fuente de datos (#307).
+1. Leer `analisis_criterios/LOGICA.md` (resumen y tabla de trabajo) y `analisis_criterios/POWERFACTORY.md`.
+2. Pendientes del dueño:
+   - variante y fuente (ENT o PowerFactory);
+   - radio geográfico sí o no;
+   - Esperanza 23;
+   - ×3 de los trafos;
+   - #287/#288/Tap Pulelfu.
+3. Revisar la hoja "Revisar ≥50 km" de `datos/minimo_camino_powerfactory.xlsx`, empezando por las 39 sin motivo claro.
+4. Completar la minuta (#308) con la tabla de trabajo y la recomendación.
+5. Coordenadas (#309) y separar topología contra dato en PowerFactory.
 
 **Acotaciones acordadas:**
 - MM$/mes es absoluto (Σ |Δ precio| × MW). Contra PN2604, el código actual da +708 / −238 (neto +470); el método
@@ -768,161 +770,35 @@ variantes.
     completa, 34.
   - La hoja 16 de `resultados.xlsx` se reemplazó por las zonas definitivas.
 
-### 4m. PowerFactory como fuente de datos (#307, 2026-11-20)
+### 4m. PowerFactory como fuente de datos (#307, 2026-11-20 a 2026-11-30)
 
-- El dueño exportó desde el Administrador de datos de PowerFactory: líneas (1.906, con R1 y X1 en Ω), trafos de 2
-  devanados (1.429) y de 3 (269), y terminales (31.667). Los archivos no se suben al repo.
-- **Falta la impedancia de los trafos:** está en los tipos (`TypTr2` y `TypTr3`), que no vinieron. Lo que se
-  exportó de los trafos es la pestaña del cambiador de tomas.
-- **Primera prueba de red** (todas las barras de una subestación y tensión en un nodo, acoplamientos supuestos
-  cerrados): se ubica el 93 % de los extremos y queda una red conectada de 1.603 nodos. El 7 % restante son
-  barras con nombres genéricos; se resuelve con la ruta completa del objeto (`exportar_red.py`).
-- **Homologación de barras Balance ↔ PowerFactory** (`datos/homologacion_powerfactory.xlsx`; scripts en
-  `scripts/powerfactory/`):
-  - Es solo por nombre y tensión, con abreviaturas.
-  - De las 1.445 barras: 1.156 alta, 221 media, 42 baja y 26 sin candidato.
-  - De las 50 troncales: 42 alta, 7 media y 1 sin candidato (Cautín 220 no está en el modelo con ese nombre).
-  - Una muestra de las de confianza alta salió bien; hay que revisar a mano las de media, baja y sin candidato.
-- **Homologación de líneas ENT ↔ PowerFactory** (`homologar_lineas.py`; hojas "Líneas" en el mismo Excel):
-  - Se parean por extremos (barras homologadas en la misma subestación) o por el nombre de la línea PF. Se elige
-    por nombre y circuito, nunca por X.
-  - Resultado: 994 de 1.327 líneas pareadas.
-  - **PowerFactory no es independiente:** su X es idéntica a la del ENT en 316 de 990 líneas (y a la de
-    Infotécnica en 227). Si PowerFactory = ENT, no confirma el ENT; puede ser el origen del dato.
-  - **Líneas imprescindibles (31):**
-    - 17 PowerFactory confirma la sugerida: Mulchén ×3, Kimal ×4, La Pólvora–Dichas, Mauro–Quillota, El
-      Laurel ×2 y otras.
-    - 2 confirma, pero la sugerida también está cerca del ENT (Quinta–Teno y El Maitén–El Paico).
-    - 1 PowerFactory = ENT, contra la sugerida: Tap S.Rafael–Totoralillo (5,07 Ω; la sugerida de CNE es
-      0,22).
-    - 1 cerca del ENT (Sangra–P.Varas).
-    - 3 distinto de todas: El Salto–San Cristóbal, Nueva Chuqui–Chuquicamata e Isla de Maipo–El Monte (1,79
-      contra 1,45 sugerida y 130,6 del ENT).
-    - 7 sin pareo: Panquehue–S.Felipe, Sant Solar ×2, Fopaco, Turibe–Esmeralda, Coronel–Tap Loma Colorada y
-      A.Jahuel–Tap Sta Marta.
-- Solo hay que homologar los extremos (troncales y barras a asignar); la red se arma con los nombres de
-  PowerFactory.
+**La guía completa está en `analisis_criterios/POWERFACTORY.md`** (exportación DPL, red, ubicación de barras, cálculo,
+resultados, cómo reproducir y pendientes). Aquí solo lo esencial para retomar:
 
-- **Mínimo camino con la red PowerFactory** (2026-11-30; `datos/minimo_camino_powerfactory.xlsx`; scripts
-  `red_pf.py`, `homolog2.py`, `minimo_pf.py`, `revision_pf.py`):
-  - Exportación con el DPL `exportar_red.dpl`, que exporta la **ruta completa** de cada barra: los nombres se
-    repiten entre subestaciones (11 se llaman "Single Busbar"), y sin ruta la red quedaba con atajos falsos.
-  - Red: 4.879 nodos eléctricos. Los trafos de 3 devanados van como tres pares con su uk. La regla "misma
-    subestación" usa el sitio (ElmSite) por ruta.
-  - **Ubicación de barras por topología** (`topo_homolog.py`, `combinar.py`): desde las 50 troncales se avanza por
-    las líneas y trafos del ENT. El otro extremo se busca solo entre los vecinos eléctricos del nodo PF ya ubicado
-    y se elige por nombre, con penalización por saltos y por nodos ya usados.
-    - Ubica 1.200 barras por topología (1.140 + 60 anclas).
-    - Otras 173 van por nombre, solo si el nodo queda cerca de sus vecinos ya ubicados (o con confianza alta si
-      no tiene vecinos).
-    - 72 quedan sin ubicar.
-    - Reemplaza la homologación solo por nombre, que ponía barras en otra parte del país (Andes 13 kV en Andes 345).
-  - Resultado, sobre las mismas 1.363 barras (ENT → PowerFactory):
-
-    | Método | Distintas a PN2604 | MM$/mes | Más cerca / más lejos | >100 km |
-    |---|---|---|---|---|
-    | Referido, X | 313 → 265 | 572 → 557 | 90/184 → 114/110 | 84 → 81 |
-    | Ref + subestación, X | 230 → 229 | 437 → 486 | 54/129 → 79/112 | 71 → 80 |
-    | Ref + subestación, \|Z\| | 221 → 267 | 447 → 524 | 77/117 → 110/112 | 73 → 81 |
-
-    En las 1.196 barras ubicadas por topología, Ref + subestación X: ENT 191 distintas / 246 MM$ → PowerFactory
-    182 / 284.
-  - PowerFactory y el ENT (mismo método, Ref + subestación X) difieren en 236 barras. En 107 coincide
-    PowerFactory con PN2604 y en 106 el ENT. PowerFactory deja más cerca 118 y más lejos 79. Quedan 23 barras a
-    revisar (troncal a más de 100 km en PF y no en el ENT).
-  - **Cargas del Base_Potencia** (`cargas_bp.py`, `combinar_cargas.py`): 1.688 de sus 1.700 cargas se encuentran en
-    la exportación (nombre + grid), y ubican 673 barras de facturación.
-    - Coinciden con la topología en 509 barras, y otras 84 quedan a 1–2 saltos.
-    - La barra de facturación de una carga no siempre es donde está conectada (El Lince 23 tiene cargas en
-      Mejillones 110). Por eso solo llenan barras sin ubicación (26, entre ellas **Cautín 220 = S/E Nueva Temuco**)
-      y reemplazan 4 que venían por nombre.
-    - Usarlas para reemplazar la topología empeoraba el resultado (movía la troncal Candelaria a otra sección).
-    - **Generadores** (`generadores_bp.py`): PF → Base_Potencia hoja 02 (Nombre DS → clave) → Balance 2610 def hoja
-      05 (clave → barra). 1.402 de 1.414 cruzan y ubican 493 barras (138 que las cargas no cubrían). Con cargas y
-      generadores: 811 barras, que confirman la topología en 526, llenan 27 y reemplazan 5 que venían por nombre.
-      El resultado casi no cambia (abajo).
-    - Rehecho con el Base_Potencia 2610 def (mismo período que el modelo y el Balance): 1.694 de 1.705 cargas y
-      1.478 de 1.489 generadores cruzan; ubican 824 barras y confirman la topología en 528. Resultado idéntico.
-  - **Regla de zona** (`minimo_pf.py`; zonas de `barras Zonas y bloques 1.xlsm`: norte de N.P.Azúcar, entre N.P.Azúcar y
-    Ciruelos, sur de Ciruelos): la troncal debe estar en la misma zona que la barra (143 barras sin zona quedan
-    libres). Con ese archivo, PN2604 tiene 5 barras fuera de zona y el ENT Ref+Sub X, 6.
-  - **Filtro de nombres** (`filtro_nombre.py`): se descartan 7 ubicaciones hechas solo por nombre que dejaban la
-    troncal a >100 km (San Pedro, S.Vicente TT, Totoralillo, Juncal, Paso Hondo).
-  - **Resultado vigente** (1.378 barras comunes, contra PN2604, Ref + subestación X):
-
-    | | PowerFactory | ENT |
-    |---|---|---|
-    | Distintas | 239 | 230 |
-    | MM$/mes (absoluto) | 467 | 439 |
-    | Sube / baja | +181 / −286 (neto −106) | +194 / −245 (neto −50) |
-    | Nuevas a >100 km | 18 | 7 |
-    | Fuera de zona | 0 | 6 |
-
-    **Distancia geográfica** a la troncal asignada (1.378 barras; "más cercana" = troncal más cercana en línea recta
-    del mismo subsistema y zona):
-
-    | Método | km promedio | km mediana | >100 km | = más cercana | >50 km más lejos que la más cercana |
-    |---|---|---|---|---|---|
-    | PN2604 | 50,0 | 28,6 | 76 | 971 | 68 |
-    | ENT código actual | 61,1 | 32,9 | 159 | 773 | 182 |
-    | ENT Ref+Sub X | 52,8 | 31,6 | 71 | 870 | 63 |
-    | PF Ref+Sub X | 50,6 | 31,6 | 75 | 957 | 69 |
-    | PF Referido X | 49,8 | 30,4 | 76 | 987 | 59 |
-    | Geográfica más cercana | 41,3 | 21,9 | 42 | 1.378 | 0 |
-
-    **Radio geográfico** en vez de las 3 zonas del archivo (dueño: "zona" = sector geográfico): solo troncales a
-    ≤ R km de la barra, mismo subsistema (S1/S2); si no hay ninguna, queda libre (`distancia.py`, hoja Distancia):
-    - Sin radio, PF Ref+Sub X: 241 distintas, 489 MM$/mes, 960 (69 %) en su troncal más cercana; 12 barras >100 km
-      más lejos que la más cercana y 5 >200 km.
-    - Radio 200 km: 239 distintas, 486 MM$/mes, 70 %; >100 km más lejos 5, >200 km 2.
-    - Radio 100 km: 243 distintas, 578 MM$/mes; 41 barras a >100 km (contra 74).
-    - PN2604: 976 (71 %) en la más cercana; 12 barras >100 km más lejos.
-
-    **Sustitutas del ENT** (`ajuste_sustitutas.py`): el ENT simplifica, y 116 barras que no tiene usan una
-    sustituta (otra tensión u otra subestación). En PowerFactory esas barras existen.
-    - Las 49 con nombre propio de confianza alta se ubican por su nombre: Antuco 13 (antes Antuco 220), Los
-      Olmos (antes Mulchén), T.San Joaquín 110 (ahora la de Coquimbo; antes Santiago, #288), Kallpa (antes
-      Jadresic), Futuro (antes Andes) y otras.
-    - Manuales: S.Codegua 110/66 (antes A.Jahuel/Graneros) y Sol del Desierto (antes María Elena).
-    - Esperanza 23 queda sin ubicar: hay 4 Esperanza en el modelo; probablemente La Esperanza 23 de Charrúa
-      (PN2604 la da a Charrúa). Confirmar.
-    **Lejanas que quedan** (`investigar.py`):
-    - Coordenadas malas en el conversor; la asignación coincide con ENT y PN2604, o es coherente:
-      - S.Codegua: longitud +18, fuera de Chile.
-      - Tap Loma Alta: está en el Maule, no en Hualpén.
-      - Sol del Desierto: está en el norte, no en Copiapó.
-      - Los Ángeles 44: es la de Aconcagua, por la línea Chagres–Los Ángeles 44 kV. PN2604 la da a Quillota;
-        la sustituta del ENT era la de Biobío.
-    - Red, igual que el ENT: Cochrane → Encuentro, Cumbres 500 → Cardones, L.Changos 500 → Crucero, Jadresic
-      y Kallpa → Cardones (PN2604: D.Almagro; con radio 200 km, D.Almagro).
-    - Distancia (PF Ref+Sub X): 239 distintas a PN2604, 487 MM$/mes, 956 (69 %) en la más cercana; 11 barras
-      >100 km más lejos (PN2604: 11; 6 son las mismas) y 4 >200 km (PN2604: 8).
-
-    **Distancia por barra contra PN2604** (`dist_vs_pn.py`, hoja "Distancia vs PN2604"; km a la troncal del
-    método − km a la de PN2604):
-
-    | | PF Ref+Sub X | ENT Ref+Sub X | ENT código actual |
-    |---|---|---|---|
-    | Misma troncal | 1.140 | 1.144 | 972 |
-    | Distinta, ±10 km | 72 | 74 | 90 |
-    | 10–50 km más cerca / más lejos | 53 / 82 | 24 / 103 | 26 / 156 |
-    | 50–100 km más cerca / más lejos | 10 / 13 | 13 / 7 | 9 / 52 |
-    | >100 km más cerca / más lejos | 5 / 4 | 6 / 8 | 6 / 68 |
-
-    Las 9 de PF con más de 100 km de diferencia:
-    - 5 son PN2604 raras, con 0 MW: S.Andrés 154 → Itahue (885 km), Los Ángeles 12 → Quillota, L.Maquis 66 →
-      Itahue, T.Off Arica y T.Vitor → P.Almonte.
-    - 4 son PF lejanas: Kallpa, Jadresic 220/500 y Cumbres 500 → Cardones (el ENT también; PN2604 →
-      D.Almagro).
-
-    **Lista de trabajo ≥50 km** (dueño: "50 para adelante hay que analizarlas una a una"): hoja "Revisar ≥50 km" de
-    `minimo_camino_powerfactory.xlsx` (`revisar_50.py`), con 60 barras. La tabla de comparación (hoja Comparación y
-    `LOGICA.md` §2) lleva ahora las columnas Δ 50–100 km y Δ >100 km, más cerca y más lejos.
-
-    Las 18 de PowerFactory: un grupo Ancoa → Charrúa (Parral, Cauquenes, La Vega, Retiro, S.Gregorio; 100–136
-    km, ~4 MM$/mes) y 3 errores de ubicación (Nahuelbuta 23 → L.Vilos, T.San Joaquín 110 → C.Chena, Damascal 110 →
-    Nogales).
-  - Las rutas de la exportación incluyen el usuario de PowerFactory: los CSV no se suben al repo.
+- **Exportación:** `scripts/powerfactory/exportar_red.dpl`, con el parámetro `path`. Modelo usado: *BD BPOT_2610_Def*,
+  caso *Base SEN*. Barras identificadas por ruta completa (hay nombres repetidos). Los CSV no se suben: las rutas traen
+  el usuario de PowerFactory.
+- **Ubicación de barras**, en orden: topología desde las troncales → nombre acotado → cargas y generadores del
+  `Base_Potencia_2610_def` (sin reemplazar la topología) → filtro de nombres repetidos → nombre propio para las barras
+  con sustituta del ENT (el ENT simplifica) → ajustes manuales. Cautín 220 = S/E Nueva Temuco. Esperanza 23 sin
+  confirmar.
+- **Resultado** (tabla de trabajo, `LOGICA.md` §2): PowerFactory Ref+Sub X da 239 barras distintas a PN2604 y 487
+  MM$/mes, entre el ENT actual (235 / 468) y el ENT corregido (257 / 612). El 88 % de las barras queda igual que PN2604
+  o a menos de 10 km. Con |Z| sale peor que con X.
+- **Casos lejanos:**
+  - PN2604 raros con 0 MW, que PowerFactory corrige.
+  - Jadresic, Kallpa y Cumbres → Cardones, igual que el ENT (PN2604: D.Almagro).
+  - Coordenadas malas → #309.
+  - Lista de revisión una por una: hoja "Revisar ≥50 km" (60 barras).
+- **Reproducir:** `scripts/powerfactory/correr_todo.sh` (rutas en `config.py`). La corrida desde cero (2026-11-30)
+  reprodujo 239 / 487.
+- **Decisiones del dueño en esta etapa:**
+  - el mínimo camino solo usa X y topología;
+  - "zona" = sector geográfico (se probó un radio; el de 200 km corta lo absurdo sin mover plata, pero requiere
+    coordenadas buenas);
+  - respetar S1/S2;
+  - las diferencias de 50 km o más contra PN2604 se analizan una por una;
+  - el ENT simplifica, así que manda el nombre propio en PowerFactory sobre la sustituta.
 
 ## 5. Issues en `AlonsoFU/Balance-de-Potencia-Anual`
 

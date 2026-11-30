@@ -2,7 +2,6 @@
 PowerFactory (nombre + grid) tiene su barra de facturación (hoja 01). La barra queda en el nodo donde se conectan
 sus cargas (el que concentra más cargas)."""
 import re, collections
-BASE_POT = '/root/.claude/uploads/aef6561c-d05e-5d6f-b069-1de59162b42e/6ccbeafd-Base_Potencia_2610_def.xlsx'   # Base_Potencia del mismo período que el modelo
 exec(open('red_pf.py').read().split("if __name__")[0])
 CG = leer('cargas')
 CG['grid'] = CG.ruta_elemento.str.extract(r'\\([^\\]+)\.ElmNet\\')[0]

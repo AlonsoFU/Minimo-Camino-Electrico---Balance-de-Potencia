@@ -1,7 +1,7 @@
 """Ubica cada barra del Balance (y las 50 troncales) en un nodo eléctrico de la red PowerFactory (exportación DPL)."""
 exec(open('homolog_funcs.py').read())
 exec(open('red_pf.py').read().split("if __name__")[0])
-E = pd.read_pickle('/home/user/Minimo-Camino-Electrico---Balance-de-Potencia/analisis_criterios/datos/criterios_ev.pkl')
+E = pd.read_pickle(DATOS / 'criterios_ev.pkl')
 cand = collections.defaultdict(set)
 for f, n, v, k in zip(BAR.carpeta, BAR.barra, BAR.kv, BAR.k):
     if pd.isna(v): continue

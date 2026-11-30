@@ -8,7 +8,8 @@ leeme = [('Qué es', 'Mínimo camino eléctrico calculado con la red del modelo 
          ('Barras', 'Cada barra del Balance se ubica en la red PF por TOPOLOGÍA: desde las 50 troncales se avanza por las líneas y trafos del ENT, buscando el otro extremo solo entre los vecinos eléctricos del nodo PF ya ubicado, y eligiendo por nombre (1.200 barras). El resto, por nombre, solo si el nodo queda cerca de sus vecinos ya ubicados (o con confianza alta si no tiene vecinos). Después se suman las cargas y los generadores del Base_Potencia 2610 def (cargas: hoja 01; generadores: hoja 02 → clave → barra en la hoja 05 del Balance 2610 def), que ubican 824 barras de facturación: llenan 27 barras sin ubicación (entre ellas la troncal Cautín 220, que en el modelo es S/E Nueva Temuco), reemplazan 5 ubicadas solo por nombre y confirman 528. No reemplazan la topología: la barra de facturación de una carga no siempre es donde está conectada. Quedan 46 barras sin ubicar.'),
          ('Ojo', 'La ubicación de barras puede tener errores puntuales; la hoja "A revisar" lista las barras donde PowerFactory da una troncal a más de 100 km y el ENT no. El conjunto "solo ubicadas por topología" es el más confiable.'),
          ('Comparación', 'Las métricas se calculan sobre las mismas barras para las dos fuentes (las que tienen resultado en PowerFactory, o solo las de homologación alta).')]
-X = '/home/user/Minimo-Camino-Electrico---Balance-de-Potencia/analisis_criterios/datos/minimo_camino_powerfactory.xlsx'
+exec(open('config.py').read())
+X = str(DATOS / 'minimo_camino_powerfactory.xlsx')
 with pd.ExcelWriter(X, engine='openpyxl') as w:
     pd.DataFrame(leeme, columns=['Tema', 'Explicación']).to_excel(w, sheet_name='Leeme', index=False)
     R.to_excel(w, sheet_name='Comparación', index=False)

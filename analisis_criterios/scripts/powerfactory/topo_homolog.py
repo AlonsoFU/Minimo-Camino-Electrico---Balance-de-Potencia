@@ -3,11 +3,11 @@ y trafos del ENT. El otro extremo de cada tramo se busca solo entre los vecinos 
 (misma tensión para líneas; la tensión del otro lado para trafos), y entre esos se elige por nombre. Cada barra
 recibe un voto por cada vecino ya ubicado."""
 import sys, heapq, collections, difflib
-sys.path.insert(0, '/home/user/balance-de-potencia-anual/src')
-from minimo_camino.domain.minimo_camino import cargar_barras, cargar_lineas
 exec(open('homolog_funcs.py').read())
 exec(open('red_pf.py').read().split("if __name__")[0])
-ENTX = '/home/user/balance-de-potencia-anual/data/minimo_camino/inputs/2025/pre/Ent2026.xlsx'
+sys.path.insert(0, str(BALANCE_REPO / 'src'))
+from minimo_camino.domain.minimo_camino import cargar_barras, cargar_lineas
+ENTX = INSUMOS / 'Ent2026.xlsx'
 bE = cargar_barras(ENTX); lE = cargar_lineas(ENTX)
 nomE = dict(zip(bE.N, bE.Barra.astype(str)))
 lE = lE[lE['Operativa'] == 1].dropna(subset=['Barra A', 'Barra B'])
@@ -66,7 +66,7 @@ def kv_compat(k, v):
     return v is not None and (kv_pen(k, v) is not None)
 # --- anclas: troncales ubicadas por nombre
 H = pd.read_pickle('homolog2.pkl').set_index('barra')
-E = pd.read_pickle('/home/user/Minimo-Camino-Electrico---Balance-de-Potencia/analisis_criterios/datos/criterios_ev.pkl').set_index('barra')
+E = pd.read_pickle(DATOS / 'criterios_ev.pkl').set_index('barra')
 anclas = {t: H.nodo[t] for t in set(E.PN2604) if t in H.index and H.nodo[t] is not None and t in GE}
 asig = dict(anclas); origen = {t: 'ancla (troncal)' for t in anclas}; usados = collections.Counter(asig.values())
 votos = collections.defaultdict(collections.Counter); saltos = {}
