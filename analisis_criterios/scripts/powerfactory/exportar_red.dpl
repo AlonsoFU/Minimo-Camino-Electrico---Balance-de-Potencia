@@ -4,7 +4,8 @@
 !
 ! Antes de ejecutar:
 !   1. Activar el proyecto, el caso de estudio y el escenario de operación del período.
-!   2. Crear la carpeta C:\red_powerfactory (o cambiar sDir más abajo, con / y no \).
+!   2. En Basic Options > Input parameters, crear el parámetro 'path' (tipo string) con la carpeta de
+!      salida, terminada en \ (por ejemplo C:\Github DiGsilent\Datos\). La carpeta debe existir.
 !   3. Crear un objeto DPL (ComDpl) en la carpeta Scripts, pegar este código y ejecutar.
 !
 ! Salida: barras.csv, lineas.csv, trafos2.csv, trafos3.csv, acoplamientos.csv, info.csv
@@ -25,7 +26,7 @@ set S;
 object o, t, c, b, p, s, pr, ca;
 double kA, kB, kM, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12;
 
-sDir = 'C:/red_powerfactory/';   ! con / para evitar que \r se lea como un carácter especial
+sDir = path;   ! parámetro de entrada 'path' (string) en Basic Options: carpeta de salida terminada en \
 f = 0;   ! número de archivo (DPL usa un número fijo: fopen(nombre, modo, número))
 
 ! ------------------------------------------------------------------ barras
