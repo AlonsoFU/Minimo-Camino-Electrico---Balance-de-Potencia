@@ -15,12 +15,16 @@ wb = load_workbook(X); az = PatternFill('solid', fgColor='30849B'); am = Pattern
 for n in ['Tabla de trabajo', 'Revisar ≥50 km', 'Distancia vs PN2604', 'Distancia']:
     ws = wb[n]
     for c in ws[1]: c.font = Font(bold=True, color='FFFFFF'); c.fill = az; c.alignment = Alignment(wrap_text=True, vertical='center')
-    ws.row_dimensions[1].height = 48; ws.freeze_panes = 'C2' if n == 'Tabla de trabajo' else 'B2'
+    ws.row_dimensions[1].height = 75; ws.freeze_panes = 'C2' if n == 'Tabla de trabajo' else 'B2'
     for col in ws.columns: ws.column_dimensions[col[0].column_letter].width = max(9, min(40, max(len(str(v.value or '')) for v in col[1:] or [col[0]]) + 2))
 ws = wb['Tabla de trabajo']; n = ws.max_row + 2
-for i, t in enumerate([f'Barras con resultado en las tres fuentes ({T.attrs.get("n", "")}). Desde datos/resultados_por_barra.csv. MM$/mes = Σ |Δ precio| × MW; neto = con signo (+ sube).',
-                       'Ref+TT = anular solo el trafo que toca la barra troncal; Ref+Sub = anular los trafos de toda la subestación troncal. Δ≥50 km = barras cuya troncal queda 50 km o más más cerca / más lejos que la de PN2604.',
-                       'ENT corregido = los tramos del ENT que difieren de las fuentes, al valor sugerido de la validación ENT–CNE–Infotécnica. PowerFactory = modelo BD BPOT_2610_Def (ver POWERFACTORY.md).']):
+for i, t in enumerate([f'Barras con resultado en las tres fuentes ({T.attrs.get("n", "")}). Desde datos/resultados_por_barra.csv.',
+                       '"a → b" en las filas del ENT = resultado con los datos actuales del ENT → con los datos corregidos (tramos que difieren, al valor sugerido de la validación ENT–CNE–Infotécnica).',
+                       'X = solo reactancia. |Z| = impedancia, con R y X (paralelos combinados en complejo).',
+                       'MM$/mes movidos = Σ |Δ precio| × MW de inyección y retiro de las barras con troncal distinta a PN2604; en valor absoluto, no dice si sube o baja.',
+                       'Más cerca / más lejos: entre las barras distintas, cuántas quedan con una troncal más cerca (o más lejos) de la barra que la de PN2604, por más de 5 km (o por 50 km o más).',
+                       'Barras a >100 km de su troncal: distancia en línea recta entre la barra y la troncal que le asigna el método (todas las barras, no solo las distintas).',
+                       'Ref+TT = anular solo el trafo que toca la barra troncal; Ref+Sub = anular los trafos de toda la subestación troncal. PowerFactory = modelo BD BPOT_2610_Def (ver POWERFACTORY.md).']):
     ws.cell(n + i, 1, t).font = Font(italic=True, color='5B7083')
 ws = wb['Revisar ≥50 km']; hdr = [c.value for c in ws[1]]
 for j, h in enumerate(hdr):

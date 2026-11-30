@@ -18,35 +18,56 @@ Estado al 2026-11-30. Ruta PowerFactory: [`POWERFACTORY.md`](POWERFACTORY.md). B
 | PN2604 (vigente) | 0 | — | 0 | — | 83 |
 | Actual, sin referir | 422 → 524 | 216 | 946 → 1.257 | 56/318 → 62/408 | 174 → 169 |
 | Referido, X | 341 → 399 | 168 | 662 → 839 | 98/202 → 105/232 | 96 → 95 |
-| Referido, R | 341 → 379 | 183 | 612 → 932 | 100/200 → 103/214 | 93 → 98 |
+| Referido, \|Z\| (R y X) | 341 → 379 | 183 | 612 → 932 | 100/200 → 103/214 | 93 → 98 |
 | **Referido + subestación troncal, X** | 248–262 → 277–279 | 183 | 488–554 → 632–633 | 59–67/140–146 → 104–106/112 | 80–86 → 83 |
-| Referido + subestación troncal, R | 245–257 → 275–279 | 167 | 508–555 → 670–672 | 85–93/132–136 → 104–108/108 | 82–86 → 84 |
+| Referido + subestación troncal, \|Z\| (R y X) | 245–257 → 275–279 | 167 | 508–555 → 670–672 | 85–93/132–136 → 104–108/108 | 82–86 → 84 |
 
 - Rango de "subestación troncal": de anular solo el trafo que toca la barra troncal a anular toda la subestación.
 - MM$/mes = Σ |Δ precio| × MW de inyección y retiro de las barras distintas a PN2604.
 - "Más cerca / más lejos" se cuenta solo entre las barras distintas a PN2604.
 
-**Tabla de trabajo: metodologías con X, con ENT (actual → corregido) y con PowerFactory, contra PN2604**
+**Tabla de trabajo: todos los métodos, con ENT (actual → corregido) y con PowerFactory, contra PN2604**
 (1376 barras con resultado en las tres fuentes; desde `datos/resultados_por_barra.csv`; hoja "Tabla de trabajo" de
-`datos/minimo_camino_powerfactory.xlsx`; las variantes con R están en el CSV). Δ ≥50 km = barras cuya troncal queda 50 km o
-más más cerca / más lejos que la de PN2604.
+`datos/minimo_camino_powerfactory.xlsx`).
 
-| Método | Datos | Distintas a PN2604 | Cambian al corregir (mismo método) | MM$/mes | Más cerca / más lejos | >100 km | Δ ≥50 km respecto a PN2604 (cerca / lejos) |
-|---|---|---|---|---|---|---|---|
-| PN2604 | — | 0 | — | 0 | — | 75 | — |
-| Actual, sin referir | ENT actual → corregido | 407 → 502 | 206 | 908 → 1218 | 53/307 → 58/392 | 159 → 152 | 15/120 → 28/160 |
-| Referido | ENT actual → corregido | 319 → 374 | 164 | 623 → 800 | 90/188 → 96/218 | 82 → 81 | 26/29 → 29/52 |
-| Ref + trafo troncal | ENT actual → corregido | 246 → 259 | 170 | 515 → 613 | 62/136 → 98/101 | 74 → 72 | 27/18 → 31/20 |
-| Ref + subestación | ENT actual → corregido | 235 → 257 | 173 | 468 → 612 | 54/133 → 96/101 | 71 → 72 | 19/15 → 31/20 |
-| Actual, sin referir | PowerFactory | 206 | — | 379 | 64/114 | 79 | 16/27 |
-| Referido | PowerFactory | 270 | — | 557 | 116/103 | 72 | 26/15 |
-| Ref + trafo troncal | PowerFactory | 237 | — | 487 | 80/109 | 73 | 15/17 |
-| **Ref + subestación** | **PowerFactory** | **239** | **—** | **487** | **80/109** | **73** | **15/17** |
+| Método | Magnitud | Datos | Barras con troncal distinta a PN2604 | Barras que cambian de troncal al corregir el ENT | MM$/mes movidos (Σ \|Δ precio\| × MW, sin signo) | Distintas: troncal más cerca / más lejos que la de PN2604 (±5 km) | Distintas: troncal ≥50 km más cerca / más lejos que la de PN2604 | Barras a >100 km de su troncal |
+|---|---|---|---|---|---|---|---|---|
+| PN2604 (vigente) | — | — | — | — | — | — | — | 75 |
+| Actual, sin referir | X | ENT actual → corregido | 407 → 502 | 206 | 908 → 1218 | 53/307 → 58/392 | 15/120 → 28/160 | 159 → 152 |
+| Referido | X | ENT actual → corregido | 319 → 374 | 164 | 623 → 800 | 90/188 → 96/218 | 26/29 → 29/52 | 82 → 81 |
+| Referido | \|Z\| | ENT actual → corregido | 319 → 356 | 173 | 573 → 854 | 92/186 → 94/202 | 26/26 → 29/53 | 79 → 83 |
+| Ref + trafo troncal | X | ENT actual → corregido | 246 → 259 | 170 | 515 → 613 | 62/136 → 98/101 | 27/18 → 31/20 | 74 → 72 |
+| Ref + trafo troncal | \|Z\| | ENT actual → corregido | 234 → 260 | 155 | 516 → 613 | 85/121 → 100/98 | 27/19 → 31/17 | 72 → 72 |
+| Ref + subestación | X | ENT actual → corregido | 235 → 257 | 173 | 468 → 612 | 54/133 → 96/101 | 19/15 → 31/20 | 71 → 72 |
+| Ref + subestación | \|Z\| | ENT actual → corregido | 225 → 256 | 158 | 488 → 610 | 77/120 → 96/98 | 19/18 → 31/17 | 71 → 72 |
+| Actual, sin referir | X | PowerFactory | 206 | — | 379 | 64/114 | 16/27 | 79 |
+| Referido | X | PowerFactory | 270 | — | 557 | 116/103 | 26/15 | 72 |
+| Referido | \|Z\| | PowerFactory | 270 | — | 557 | 116/103 | 26/15 | 72 |
+| Ref + trafo troncal | X | PowerFactory | 237 | — | 487 | 80/109 | 15/17 | 73 |
+| Ref + trafo troncal | \|Z\| | PowerFactory | 273 | — | 524 | 112/106 | 27/15 | 72 |
+| **Ref + subestación** | **X** | **PowerFactory** | **239** | **—** | **487** | **80/109** | **15/17** | **73** |
+| Ref + subestación | \|Z\| | PowerFactory | 275 | — | 525 | 112/106 | 27/15 | 72 |
 
+Cómo leerla:
+- **Flechas (filas del ENT):** resultado con los datos actuales del ENT → con los datos corregidos (los tramos que difieren,
+  al valor sugerido de la validación ENT–CNE–Infotécnica).
+- **X** = solo reactancia; **|Z|** = impedancia, con R y X.
+- **Barras que cambian de troncal al corregir el ENT:** cuántas barras quedan con otra troncal en el mismo método al pasar de
+  datos actuales a corregidos.
+- **MM$/mes movidos:** Σ |Δ precio| × MW de inyección y retiro de las barras con troncal distinta a PN2604. Es en valor
+  absoluto: mide cuánta plata cambia de precio, no si sube o baja.
+- **Más cerca / más lejos:** entre las barras distintas, cuántas quedan con una troncal más cerca (o más lejos) de la barra que
+  la de PN2604, por más de 5 km; la columna siguiente cuenta solo las de 50 km o más.
+- **Barras a >100 km de su troncal:** distancia en línea recta entre la barra y la troncal que le asigna el método, sobre
+  todas las barras (también PN2604 tiene 75).
+
+Lo que muestra:
 - **Método actual con datos de PowerFactory: solo 206 barras distintas a PN2604** (407 con el ENT). Buena parte de la
   diferencia del código actual con PN2604 viene de los datos del ENT, no del método.
 - Corregir el ENT con los valores sugeridos aleja todos los métodos de PN2604 (PN2604 se calculó con datos viejos).
 - Trafo troncal y misma subestación dan casi lo mismo.
+- Con PowerFactory, |Z| da igual que X en Referido (mandan los trafos, con R/X ≈ 0,02) y peor en TT y Sub (al anular los
+  trafos pesan las líneas, con R/X ≈ 0,26).
 - Las barras con Δ de 50 km o más se revisan una por una: hoja "Revisar ≥50 km".
 
 **Qué decir:**
@@ -54,7 +75,7 @@ más más cerca / más lejos que la de PN2604.
   contra 422 del código actual.
 - Con el método actual, corregir los datos aleja el resultado de PN2604 (+102 barras). Con el método nuevo, apenas
   lo mueve (+20 a 30): el método nuevo es más estable frente a los datos.
-- X o R da casi lo mismo. Con R hay que confirmar un dato más por tramo, y es menos confiable: la R de CNE e
+- X o |Z| da casi lo mismo. Con |Z| hay que confirmar también la R de cada tramo, que es menos confiable: la R de CNE e
   Infotécnica coincide en solo 18 de los 48 imprescindibles.
 - PN2604 se calculó con datos viejos, así que perder algo de coincidencia al corregir es esperable.
 
@@ -69,8 +90,8 @@ sus efectos (las zonas son independientes entre sí).
 | 2 | Maule–Itahue–Teno–Linares | 13 | 8–10 | 8–10 | 0 | 6–62 | Acerca mucho |
 | 3 | Santiago oriente | 8 | 19–43 | 0–1 | 19–24 | 139–144 | Aleja: revisar bien |
 | 3 | Mulchén | 4 | 4 | 0 | 4 | 36 | Aleja; solo con los 4 juntos |
-| 4 | Aconcagua (Calera–S.Rafael) | 20 | 14 | 3–13 | 1–9 | 6–22 | Con X aleja, con R acerca |
-| 4 | Melipilla, Atacama, Dichas 220, Fopaco y Turibe | 26 | 20–22 | 13–20 | 0–3 | 19–57 | Acerca; con R pesa Fopaco (aleja 3 barras) |
+| 4 | Aconcagua (Calera–S.Rafael) | 20 | 14 | 3–13 | 1–9 | 6–22 | Con X aleja, con \|Z\| acerca |
+| 4 | Melipilla, Atacama, Dichas 220, Fopaco y Turibe | 26 | 20–22 | 13–20 | 0–3 | 19–57 | Acerca; con \|Z\| pesa Fopaco (aleja 3 barras) |
 | 5 | Kimal | 19 | 17 | 1 | 2 | 34 | Casi neutro |
 | 6 | El Laurel, Codegua e independientes chicos | 24 | 20–65 | 7–44 | 5–8 | 5–11 | Poca plata |
 | | **Lista completa** | 116 | 162–187 | 79–114 | 39–42 | 342–422 | Acerca |
@@ -90,7 +111,7 @@ sus efectos (las zonas son independientes entre sí).
 ## 5. Recomendación
 
 1. **Método:** referido + misma subestación troncal, **con X**. Es lo que más se acerca a lo vigente, con el ENT y con
-   PowerFactory. R casi no cambia el resultado con el ENT, pide un dato menos confiable y con PowerFactory sale peor.
+   PowerFactory. |Z| casi no cambia el resultado con el ENT, pide la R (un dato menos confiable) y con PowerFactory sale peor.
 2. **Datos:** pasar a **PowerFactory** como fuente (el modelo del propio Balance), con el ENT en paralelo durante una
    marcha blanca. Da un resultado igual o mejor que el ENT (239 contra 235 barras distintas a PN2604; 88 % de las
    barras igual o a menos de 10 km) y evita revisar los 668 tramos del ENT uno por uno. Detalle en
@@ -104,7 +125,7 @@ sus efectos (las zonas son independientes entre sí).
 ## 6. Pendientes
 
 - **Decisiones del dueño:**
-  - variante (trafo troncal o toda la subestación; X o R) y fuente de datos (ENT o PowerFactory);
+  - variante (trafo troncal o toda la subestación; X o |Z|) y fuente de datos (ENT o PowerFactory);
   - si se usa radio geográfico como resguardo (requiere coordenadas buenas);
   - confirmar el patrón ×3 de los trafos del ENT;
   - casos #287, #288 y Tap Pulelfu;

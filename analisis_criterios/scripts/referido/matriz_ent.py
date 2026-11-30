@@ -5,8 +5,8 @@ exec(open('dos_por_dos.py').read().split("todos = list(bloques)")[0])
 todos = list(bloques)
 CSV = '/home/user/Minimo-Camino-Electrico---Balance-de-Potencia/analisis_criterios/datos/resultados_por_barra.csv'
 R = pd.read_csv(CSV, index_col='barra')
-casos = {'Actual': (False, None, 'X'), 'Referido X': (True, None, 'X'), 'Referido R': (True, None, 'Z'),
-         'Ref+TT X': (True, m3, 'X'), 'Ref+TT R': (True, m3, 'Z'), 'Ref+Sub X': (True, m1, 'X'), 'Ref+Sub R': (True, m1, 'Z')}
+casos = {'Actual': (False, None, 'X'), 'Referido X': (True, None, 'X'), 'Referido |Z|': (True, None, 'Z'),
+         'Ref+TT X': (True, m3, 'X'), 'Ref+TT |Z|': (True, m3, 'Z'), 'Ref+Sub X': (True, m1, 'X'), 'Ref+Sub |Z|': (True, m1, 'Z')}
 for nom, (rf, an, modo) in casos.items():
     a0 = est_f(rf, an, modo, []); a1 = est_f(rf, an, modo, todos)
     col0, col1 = f'ENT {nom}', f'ENT corregido {nom}'

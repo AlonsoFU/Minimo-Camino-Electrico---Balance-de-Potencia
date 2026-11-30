@@ -8,10 +8,10 @@ def corregido(base, pid):
 ex = ENT.reindex(E.index)
 nom = {'ref': 'Referido', 'TT': 'Ref+TT', 'MS': 'Ref+Sub'}
 D = pd.DataFrame({'subsistema': E.subsistema, 'PN2604': PN, 'MW iny+ret': pd.Series(MW).reindex(E.index),
-                  'ENT Actual': ex['Hoy (módulo)'], 'ENT Referido X': ex['Referido (X)'], 'ENT Referido R': ex['Referido (|Z|)'],
-                  'ENT Ref+Sub X': ex['Ref+Sub (X)'], 'ENT Ref+Sub R': ex['Ref+Sub (|Z|)'],
-                  'ENT corregido Ref+Sub X': corregido(ex['Ref+Sub (X)'], 27236), 'ENT corregido Ref+Sub R': corregido(ex['Ref+Sub (|Z|)'], 42458)})
-for (modo, regla), s in S.items(): D['PF Actual' if modo == 'A' else f'PF {nom[regla]} {"X" if modo == "X" else "R"}'] = s.reindex(E.index)
+                  'ENT Actual': ex['Hoy (módulo)'], 'ENT Referido X': ex['Referido (X)'], 'ENT Referido |Z|': ex['Referido (|Z|)'],
+                  'ENT Ref+Sub X': ex['Ref+Sub (X)'], 'ENT Ref+Sub |Z|': ex['Ref+Sub (|Z|)'],
+                  'ENT corregido Ref+Sub X': corregido(ex['Ref+Sub (X)'], 27236), 'ENT corregido Ref+Sub |Z|': corregido(ex['Ref+Sub (|Z|)'], 42458)})
+for (modo, regla), s in S.items(): D['PF Actual' if modo == 'A' else f'PF {nom[regla]} {"X" if modo == "X" else "|Z|"}'] = s.reindex(E.index)
 D['Ubicación en PF (cómo)'] = UB.como.reindex(E.index)
 D.index.name = 'barra'
 # se actualizan solo las columnas de PowerFactory; las del ENT (matriz_ent.py) se conservan
