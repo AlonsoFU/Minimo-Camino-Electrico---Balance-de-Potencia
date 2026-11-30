@@ -1,9 +1,10 @@
 """Ubica barras por los generadores: PF (nombre del generador) → Base_Potencia hoja 02 (Nombre DS → Clave Medida / Clave
 PMGD / Nombre DP) → Balance hoja 05 (Clave → Barra). Suma el resultado a ubicacion_cargas.pkl (cargas + generadores)."""
 import collections, openpyxl
+BASE_POT = '/root/.claude/uploads/aef6561c-d05e-5d6f-b069-1de59162b42e/6ccbeafd-Base_Potencia_2610_def.xlsx'   # Base_Potencia del mismo período que el modelo
 exec(open('red_pf.py').read().split("if __name__")[0])
 GN = leer('generadores'); GN['nodo'] = [raiz(r) if r else None for r in GN.ruta_barra]
-BP = pd.read_excel('/home/user/balance-de-potencia-anual/data/minimo_camino/inputs/2025/pre/Base_Potencia_2601_pre.xlsx', sheet_name='02 INPUT DS INYECCIONES', header=3)
+BP = pd.read_excel(BASE_POT, sheet_name='02 INPUT DS INYECCIONES', header=3)
 BP = BP[['Nombre DS', 'Nombre DP', 'Clave Medida ', 'Clave PMGD']].rename(columns={'Clave Medida ': 'Clave Medida'})
 BP = BP[BP['Nombre DS'].notna()].astype(str).apply(lambda s: s.str.strip())
 wb = openpyxl.load_workbook('/root/.claude/uploads/aef6561c-d05e-5d6f-b069-1de59162b42e/a1dcead4-Balance_2610_def.xlsm', read_only=True, data_only=True)

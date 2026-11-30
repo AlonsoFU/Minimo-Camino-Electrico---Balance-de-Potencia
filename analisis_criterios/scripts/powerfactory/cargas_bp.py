@@ -2,11 +2,12 @@
 PowerFactory (nombre + grid) tiene su barra de facturación (hoja 01). La barra queda en el nodo donde se conectan
 sus cargas (el que concentra más cargas)."""
 import re, collections
+BASE_POT = '/root/.claude/uploads/aef6561c-d05e-5d6f-b069-1de59162b42e/6ccbeafd-Base_Potencia_2610_def.xlsx'   # Base_Potencia del mismo período que el modelo
 exec(open('red_pf.py').read().split("if __name__")[0])
 CG = leer('cargas')
 CG['grid'] = CG.ruta_elemento.str.extract(r'\\([^\\]+)\.ElmNet\\')[0]
 CG['nodo'] = [raiz(r) if r else None for r in CG.ruta_barra]
-BP = pd.read_excel('/home/user/balance-de-potencia-anual/data/minimo_camino/inputs/2025/pre/Base_Potencia_2601_pre.xlsx', sheet_name='01 INPUT DS RETIROS', header=3)
+BP = pd.read_excel(BASE_POT, sheet_name='01 INPUT DS RETIROS', header=3)
 BP = BP[['Carga DS', 'Grid', 'Barra Fact Asoc']].dropna().astype(str).apply(lambda s: s.str.strip())
 m = BP.merge(CG, left_on=['Carga DS', 'Grid'], right_on=['carga', 'grid'], how='left')
 print('cargas Base_Potencia:', len(BP), '| encontradas en PF (nombre + grid):', m.nodo.notna().sum())

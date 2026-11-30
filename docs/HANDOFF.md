@@ -838,6 +838,8 @@ variantes.
       05 (clave → barra). 1.402 de 1.414 cruzan y ubican 493 barras (138 que las cargas no cubrían). Con cargas y
       generadores: 811 barras, que confirman la topología en 526, llenan 27 y reemplazan 5 que venían por nombre.
       El resultado casi no cambia (abajo).
+    - Rehecho con el Base_Potencia 2610 def (mismo período que el modelo y el Balance): 1.694 de 1.705 cargas y
+      1.478 de 1.489 generadores cruzan; ubican 824 barras y confirman la topología en 528. Resultado idéntico.
   - **Resultado vigente** (1.390 barras comunes, ENT → PowerFactory):
     - Referido X: 322 → 281 distintas a PN2604; 625 → 607 MM$/mes; 85 → 82 a >100 km.
     - Ref + subestación X: 235 → 246; 470 → 537; 72 → 81.
