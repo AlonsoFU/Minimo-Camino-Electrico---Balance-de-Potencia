@@ -2,18 +2,17 @@
 para el ENT, datos actuales → corregidos. Solo barras con resultado en las tres fuentes. También guarda la matriz."""
 exec(open('minimo_pf.py').read().split("\nif __name__ == '__main__'")[0])
 R = pd.read_csv(DATOS / 'resultados_por_barra.csv', index_col='barra')
-metodos = [('Actual, sin referir', 'Actual'), ('Referido, X', 'Referido X'), ('Referido, R', 'Referido R'), ('Ref + trafo troncal, X', 'Ref+TT X'),
-           ('Ref + trafo troncal, R', 'Ref+TT R'), ('Ref + subestación, X', 'Ref+Sub X'), ('Ref + subestación, R', 'Ref+Sub R')]
+metodos = [('Actual, sin referir', 'Actual'), ('Referido', 'Referido X'), ('Ref + trafo troncal', 'Ref+TT X'), ('Ref + subestación', 'Ref+Sub X')]   # con X
 cols = [c for _, m in metodos for c in (f'ENT {m}', f'ENT corregido {m}', f'PF {m}') if c in R.columns]
 comun = R[cols].dropna().index
 def par(a, b, k): return f'{a[k]}' if b is None else f'{a[k]} → {b[k]}'
 def par2(a, b, k1, k2): return f'{a[k1]}/{a[k2]}' if b is None else f'{a[k1]}/{a[k2]} → {b[k1]}/{b[k2]}'
 def fila(nom, datos, a, b=None, cam='—'):
-    d50 = lambda x: {**x, 'c50': x['Δ 50–100 km más cerca'], 'l50': x['Δ 50–100 km más lejos'], 'c100': x['Δ >100 km más cerca'], 'l100': x['Δ >100 km más lejos']}
+    d50 = lambda x: {**x, 'c': x['Δ 50–100 km más cerca'] + x['Δ >100 km más cerca'], 'l': x['Δ 50–100 km más lejos'] + x['Δ >100 km más lejos']}
     a = d50(a); b = d50(b) if b else None
     return {'Método': nom, 'Datos': datos, 'Distintas a PN2604': par(a, b, 'distintas a PN2604'), 'Cambian al corregir (mismo método)': cam, 'MM$/mes': par(a, b, 'MM$/mes'),
             'Más cerca / más lejos': par2(a, b, 'más cerca', 'más lejos'), '>100 km': par(a, b, '>100 km'),
-            'Δ 50–100 km cerca / lejos': par2(a, b, 'c50', 'l50'), 'Δ >100 km cerca / lejos': par2(a, b, 'c100', 'l100')}
+            'Δ ≥50 km respecto a PN2604 (cerca / lejos)': par2(a, b, 'c', 'l')}
 rows = [fila('PN2604', '—', metr(PN, solo=comun))]
 for nom, m in metodos:
     a0, a1 = R[f'ENT {m}'], R[f'ENT corregido {m}']
