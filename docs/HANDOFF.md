@@ -875,6 +875,17 @@ variantes.
     - Radio 100 km: 243 distintas, 578 MM$/mes; 41 barras a >100 km (contra 74).
     - PN2604: 976 (71 %) en la más cercana; 12 barras >100 km más lejos.
 
+    **Barras a >100 km más lejos que la troncal más cercana** (PF Ref+Sub X, 12 casos; `investigar.py`, con el camino):
+    - Coordenadas malas en `conversor_coordenadas_Nodos.xlsx` (la asignación está bien y coincide con ENT y
+      PN2604): S.Codegua 110/66 (sale a 7.377 km), Tap Loma Alta 220 (queda cerca de Hualpén, pero está en el
+      Maule) y Sol del Desierto 220 (queda cerca de Cardones, pero está en María Elena). Ojo: con malas
+      coordenadas el radio empeora el resultado (Tap Loma Alta pasa de Ancoa a Charrúa).
+    - Ubicación mala en PowerFactory: Esperanza 23 (quedó en Esperanza 220 de Sierra Gorda) y T.San Joaquín 110
+      (quedó en San Joaquín de Santiago; es la de Coquimbo, como en #288).
+    - Resultado de la red, igual que con el ENT: Cochrane 220 → Encuentro (también PN2604), Cumbres 500 →
+      Cardones, L.Changos 500 → Crucero por Kimal, Jadresic 220/500 y Kallpa 220 → Cardones (PN2604 las da a
+      D.Almagro; con radio 200 km quedan en D.Almagro).
+
     Las 18 de PowerFactory: un grupo Ancoa → Charrúa (Parral, Cauquenes, La Vega, Retiro, S.Gregorio; 100–136
     km, ~4 MM$/mes) y 3 errores de ubicación (Nahuelbuta 23 → L.Vilos, T.San Joaquín 110 → C.Chena, Damascal 110 →
     Nogales).
