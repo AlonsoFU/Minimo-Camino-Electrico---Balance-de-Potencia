@@ -827,8 +827,19 @@ variantes.
   - PowerFactory y el ENT (mismo método, Ref + subestación X) difieren en 236 barras. En 107 coincide
     PowerFactory con PN2604 y en 106 el ENT. PowerFactory deja más cerca 118 y más lejos 79. Quedan 23 barras a
     revisar (troncal a más de 100 km en PF y no en el ENT).
-  - Próximo paso: exportar cargas y generadores (ya en el DPL) y cruzarlos con el Base_Potencia (5.578 cargas con
-    su barra de facturación), para confirmar la ubicación de las barras de retiro.
+  - **Cargas del Base_Potencia** (`cargas_bp.py`, `combinar_cargas.py`): 1.688 de sus 1.700 cargas se encuentran en
+    la exportación (nombre + grid), y ubican 673 barras de facturación.
+    - Coinciden con la topología en 509 barras, y otras 84 quedan a 1–2 saltos.
+    - La barra de facturación de una carga no siempre es donde está conectada (El Lince 23 tiene cargas en
+      Mejillones 110). Por eso solo llenan barras sin ubicación (26, entre ellas **Cautín 220 = S/E Nueva Temuco**)
+      y reemplazan 4 que venían por nombre.
+    - Usarlas para reemplazar la topología empeoraba el resultado (movía la troncal Candelaria a otra sección).
+    - Los generadores quedan pendientes: falta la hoja 05 del Balance (clave → barra).
+  - **Resultado vigente** (1.389 barras comunes, ENT → PowerFactory):
+    - Referido X: 321 → 280 distintas a PN2604; 611 → 593 MM$/mes; 84 → 81 a >100 km.
+    - Ref + subestación X: 234 → 245; 456 → 523; 71 → 80.
+    - Ref + subestación |Z|: 227 → 282; 476 → 561.
+    - En las 1.196 ubicadas por topología, Ref + subestación X da 191 → 188 distintas y 246 → 297 MM$/mes.
   - Las rutas de la exportación incluyen el usuario de PowerFactory: los CSV no se suben al repo.
 
 ## 5. Issues en `AlonsoFU/Balance-de-Potencia-Anual`
