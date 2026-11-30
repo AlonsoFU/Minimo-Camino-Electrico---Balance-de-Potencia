@@ -11,11 +11,13 @@
 ! Cada barra va con su carpeta (subestación o carpeta de la red), igual que en el
 ! Administrador de datos, para poder ubicarla sin ambigüedad.
 !
+! Cada instrucción debe ir en una sola línea (DPL no acepta continuarla en la siguiente).
 ! Si PowerFactory reclama un atributo desconocido en su versión, borrar ese campo de la
 ! línea fprintf correspondiente (y su encabezado). Si todo sale en una sola línea por
 ! archivo, agregar \n al final de cada formato de fprintf.
 ! =====================================================================================
 
+string sP1, sP2, sP3, sP4, sP5;
 string sDir, sNom, sA, sCA, sB, sCB, sM, sCM, sSub, sTip;
 int f;
 set S;
@@ -43,7 +45,10 @@ fclose(f);
 
 ! ------------------------------------------------------------------ líneas
 f = fopen(sprintf('%slineas.csv', sDir), 'w');
-fprintf(f, 'linea;carpeta;barra_a;carpeta_a;barra_b;carpeta_b;kv;largo_km;circuitos_paralelo;fuera_de_servicio;R1_ohm;X1_ohm;tipo;tipo_r_ohm_km;tipo_x_ohm_km');
+sP1 = 'linea;carpeta;barra_a;carpeta_a;barra_b;carpeta_b';
+sP2 = 'kv;largo_km;circuitos_paralelo;fuera_de_servicio;R1_ohm;X1_ohm';
+sP3 = 'tipo;tipo_r_ohm_km;tipo_x_ohm_km';
+fprintf(f, '%s;%s;%s', sP1, sP2, sP3);
 S = AllRelevant('*.ElmLne');
 for (o = S.First(); o; o = S.Next()) {
   p = o.GetParent();
@@ -55,14 +60,19 @@ for (o = S.First(); o; o = S.Next()) {
   sTip = ''; v1 = 0; v2 = 0;
   t = o:typ_id;
   if (t) { sTip = t:loc_name; v1 = t:rline; v2 = t:xline; }
-  fprintf(f, '%s;%s;%s;%s;%s;%s;%.3f;%.6f;%d;%d;%.8f;%.8f;%s;%.8f;%.8f',
-          o:loc_name, p:loc_name, sA, sCA, sB, sCB, kA, o:dline, o:nlnum, o:outserv, o:R1, o:X1, sTip, v1, v2);
+  sP1 = sprintf('%s;%s;%s;%s;%s;%s', o:loc_name, p:loc_name, sA, sCA, sB, sCB);
+  sP2 = sprintf('%.3f;%.6f;%d;%d;%.8f;%.8f', kA, o:dline, o:nlnum, o:outserv, o:R1, o:X1);
+  sP3 = sprintf('%s;%.8f;%.8f', sTip, v1, v2);
+  fprintf(f, '%s;%s;%s', sP1, sP2, sP3);
 }
 fclose(f);
 
 ! ------------------------------------------------------------------ trafos de 2 devanados
 f = fopen(sprintf('%strafos2.csv', sDir), 'w');
-fprintf(f, 'trafo;carpeta;barra_at;carpeta_at;barra_bt;carpeta_bt;kv_barra_at;kv_barra_bt;unidades_paralelo;fuera_de_servicio;tap;tipo;mva;kv_at;kv_bt;uk_pct;pcu_kw');
+sP1 = 'trafo;carpeta;barra_at;carpeta_at;barra_bt;carpeta_bt';
+sP2 = 'kv_barra_at;kv_barra_bt;unidades_paralelo;fuera_de_servicio;tap;tipo';
+sP3 = 'mva;kv_at;kv_bt;uk_pct;pcu_kw';
+fprintf(f, '%s;%s;%s', sP1, sP2, sP3);
 S = AllRelevant('*.ElmTr2');
 for (o = S.First(); o; o = S.Next()) {
   p = o.GetParent();
@@ -74,14 +84,21 @@ for (o = S.First(); o; o = S.Next()) {
   sTip = ''; v1 = 0; v2 = 0; v3 = 0; v4 = 0; v5 = 0;
   t = o:typ_id;
   if (t) { sTip = t:loc_name; v1 = t:strn; v2 = t:utrn_h; v3 = t:utrn_l; v4 = t:uktr; v5 = t:pcutr; }
-  fprintf(f, '%s;%s;%s;%s;%s;%s;%.3f;%.3f;%d;%d;%d;%s;%.4f;%.4f;%.4f;%.6f;%.4f',
-          o:loc_name, p:loc_name, sA, sCA, sB, sCB, kA, kB, o:ntnum, o:outserv, o:nntap, sTip, v1, v2, v3, v4, v5);
+  sP1 = sprintf('%s;%s;%s;%s;%s;%s', o:loc_name, p:loc_name, sA, sCA, sB, sCB);
+  sP2 = sprintf('%.3f;%.3f;%d;%d;%d;%s', kA, kB, o:ntnum, o:outserv, o:nntap, sTip);
+  sP3 = sprintf('%.4f;%.4f;%.4f;%.6f;%.4f', v1, v2, v3, v4, v5);
+  fprintf(f, '%s;%s;%s', sP1, sP2, sP3);
 }
 fclose(f);
 
 ! ------------------------------------------------------------------ trafos de 3 devanados
 f = fopen(sprintf('%strafos3.csv', sDir), 'w');
-fprintf(f, 'trafo;carpeta;barra_at;carpeta_at;barra_mt;carpeta_mt;barra_bt;carpeta_bt;kv_barra_at;kv_barra_mt;kv_barra_bt;unidades_paralelo;fuera_de_servicio;tipo;mva_at;mva_mt;mva_bt;kv_at;kv_mt;kv_bt;uk_at_mt_pct;uk_mt_bt_pct;uk_bt_at_pct;pcu_at_mt_kw;pcu_mt_bt_kw;pcu_bt_at_kw');
+sP1 = 'trafo;carpeta;barra_at;carpeta_at;barra_mt;carpeta_mt';
+sP2 = 'barra_bt;carpeta_bt;kv_barra_at;kv_barra_mt;kv_barra_bt;unidades_paralelo';
+sP3 = 'fuera_de_servicio;tipo;mva_at;mva_mt;mva_bt;kv_at';
+sP4 = 'kv_mt;kv_bt;uk_at_mt_pct;uk_mt_bt_pct;uk_bt_at_pct;pcu_at_mt_kw';
+sP5 = 'pcu_mt_bt_kw;pcu_bt_at_kw';
+fprintf(f, '%s;%s;%s;%s;%s', sP1, sP2, sP3, sP4, sP5);
 S = AllRelevant('*.ElmTr3');
 for (o = S.First(); o; o = S.Next()) {
   p = o.GetParent();
@@ -101,9 +118,12 @@ for (o = S.First(); o; o = S.Next()) {
     v7 = t:uktr3_h; v8 = t:uktr3_m; v9 = t:uktr3_l;
     v10 = t:pcut3_h; v11 = t:pcut3_m; v12 = t:pcut3_l;
   }
-  fprintf(f, '%s;%s;%s;%s;%s;%s;%s;%s;%.3f;%.3f;%.3f;%d;%d;%s;%.4f;%.4f;%.4f;%.4f;%.4f;%.4f;%.6f;%.6f;%.6f;%.4f;%.4f;%.4f',
-          o:loc_name, p:loc_name, sA, sCA, sM, sCM, sB, sCB, kA, kM, kB, o:nt3nm, o:outserv, sTip,
-          v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12);
+  sP1 = sprintf('%s;%s;%s;%s;%s;%s', o:loc_name, p:loc_name, sA, sCA, sM, sCM);
+  sP2 = sprintf('%s;%s;%.3f;%.3f;%.3f;%d', sB, sCB, kA, kM, kB, o:nt3nm);
+  sP3 = sprintf('%d;%s;%.4f;%.4f;%.4f;%.4f', o:outserv, sTip, v1, v2, v3, v4);
+  sP4 = sprintf('%.4f;%.4f;%.6f;%.6f;%.6f;%.4f', v5, v6, v7, v8, v9, v10);
+  sP5 = sprintf('%.4f;%.4f', v11, v12);
+  fprintf(f, '%s;%s;%s;%s;%s', sP1, sP2, sP3, sP4, sP5);
 }
 fclose(f);
 
