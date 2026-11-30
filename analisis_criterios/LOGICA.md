@@ -26,25 +26,26 @@ Estado al 2026-11-30. Ruta PowerFactory: [`POWERFACTORY.md`](POWERFACTORY.md). B
 - MM$/mes = Σ |Δ precio| × MW de inyección y retiro de las barras distintas a PN2604.
 - "Más cerca / más lejos" se cuenta solo entre las barras distintas a PN2604.
 
-**Tabla de trabajo: ENT (actuales → corregidos) y PowerFactory, con la diferencia de distancia por barra**
-(1.379 barras con resultado en ambas fuentes; Δ = km a la troncal del método − km a la de PN2604; "Ref + subestación"
-= anular los trafos de la subestación troncal; hoja "Tabla de trabajo" de `datos/minimo_camino_powerfactory.xlsx`):
+**Tabla de trabajo: todas las metodologías × fuente de datos, contra PN2604** (1376 barras con resultado en las
+tres fuentes; desde `datos/resultados_por_barra.csv`; hoja "Tabla de trabajo" de `datos/minimo_camino_powerfactory.xlsx`).
+Cada celda: barras distintas a PN2604 / MM$/mes (neto, + sube) / barras con Δ ≥50 km más cerca · más lejos.
 
-| Método | Datos | Distintas a PN2604 | Cambian al corregir (mismo método) | MM$/mes | Más cerca / más lejos | >100 km | Δ 50–100 km cerca / lejos | Δ >100 km cerca / lejos |
-|---|---|---|---|---|---|---|---|---|
-| PN2604 | — | 0 | — | 0 | — | 75 | — | — |
-| Actual, sin referir | ENT actual | 407 | — | 908 | 53/307 | 159 | 9/52 | 6/68 |
-| Referido, X | ENT actual | 319 | — | 623 | 90/188 | 82 | 20/21 | 6/8 |
-| Referido, R | ENT actual | 319 | — | 573 | 92/186 | 79 | 20/18 | 6/8 |
-| Ref + subestación, X | ENT actual → corregido | 235 → 257 | 173 | 468 → 612 | 54/133 → 96/101 | 71 → 72 | 13/7 → 25/12 | 6/8 → 6/8 |
-| Ref + subestación, R | ENT actual → corregido | 225 → 259 | 161 | 488 → 649 | 77/120 → 96/101 | 71 → 75 | 13/10 → 25/9 | 6/8 → 6/11 |
-| Referido, X | PowerFactory | 270 | — | 557 | 116/103 | 72 | 21/11 | 5/4 |
-| **Ref + subestación, X** | **PowerFactory** | 239 | — | 487 | 80/109 | 73 | 10/13 | 5/4 |
-| Ref + subestación, R | PowerFactory | 275 | — | 525 | 112/106 | 72 | 22/11 | 5/4 |
+| Método | ENT actual: distintas / MM$ (neto) / Δ≥50 cerca·lejos | ENT corregido | PowerFactory |
+|---|---|---|---|
+| Actual, sin referir | 407 / 908 (+467) / 15·120 | 502 / 1218 (+468) / 28·160 | 206 / 379 (+194) / 16·27 |
+| Referido, X | 319 / 623 (-9) / 26·29 | 374 / 800 (-334) / 29·52 | 270 / 557 (-162) / 26·15 |
+| Referido, R | 319 / 573 (-59) / 26·26 | 356 / 854 (-291) / 29·53 | 270 / 557 (-162) / 26·15 |
+| Ref + trafo troncal, X | 246 / 515 (+14) / 27·18 | 259 / 613 (-96) / 31·20 | 237 / 487 (-86) / 15·17 |
+| Ref + trafo troncal, R | 234 / 516 (-40) / 27·19 | 260 / 613 (-101) / 31·17 | 273 / 524 (-125) / 27·15 |
+| **Ref + subestación, X** | 235 / 468 (-22) / 19·15 | 257 / 612 (-96) / 31·20 | **239 / 487 (-86) / 15·17** |
+| Ref + subestación, R | 225 / 488 (-57) / 19·18 | 256 / 610 (-99) / 31·17 | 275 / 525 (-124) / 27·15 |
 
-- Las barras con Δ de 50 km o más se revisan una por una: hoja "Revisar ≥50 km" (60 barras).
-- PowerFactory queda entre el ENT actual y el ENT corregido: corregir el ENT y pasarse a PowerFactory van en la misma
-  dirección (más barras acercadas).
+- **Método actual con datos de PowerFactory: solo 206 barras distintas a PN2604** (contra 407 con el ENT). Buena parte de
+  la diferencia del código actual con PN2604 viene de los datos del ENT, no del método.
+- Con PowerFactory, Referido + subestación con X queda en 239, cerca del ENT actual (235), y el ENT corregido sube a 257.
+- Corregir el ENT con los valores sugeridos aleja todos los métodos de PN2604 (PN2604 se calculó con datos viejos).
+- Trafo troncal y misma subestación dan casi lo mismo; con PowerFactory, R sale peor que X.
+- Las barras con Δ de 50 km o más se revisan una por una: hoja "Revisar ≥50 km".
 
 **Qué decir:**
 - Referir y unir la subestación troncal es lo que más acerca el resultado a lo vigente: unas 250 barras distintas,

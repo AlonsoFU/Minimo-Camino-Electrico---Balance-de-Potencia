@@ -60,7 +60,7 @@ for r in T.itertuples():
     base = 220 ** 2 / r.mva / 100                       # Ω por % referido a 220 kV
     tr.append(('trafo2', r.trafo, r.ka, r.kb, ux * base / n, ur * base / n, ux / 100 * r.kv_at ** 2 / r.mva / n, r.kv_at))
 if TR3 is not None:
-    for c in ['mva_at', 'mva_mt', 'mva_bt', 'uk_at_mt_pct', 'uk_mt_bt_pct', 'uk_bt_at_pct', 'pcu_at_mt_kw', 'pcu_mt_bt_kw', 'pcu_bt_at_kw', 'unidades_paralelo', 'kv_at']: TR3[c] = num(TR3[c])
+    for c in ['mva_at', 'mva_mt', 'mva_bt', 'uk_at_mt_pct', 'uk_mt_bt_pct', 'uk_bt_at_pct', 'pcu_at_mt_kw', 'pcu_mt_bt_kw', 'pcu_bt_at_kw', 'unidades_paralelo', 'kv_at', 'kv_mt', 'kv_bt']: TR3[c] = num(TR3[c])
     T3 = TR3[(TR3.fuera_de_servicio == '0')].copy()
     for lado in ('at', 'mt', 'bt'): T3['k' + lado] = [clave(*x) for x in zip(T3['carpeta_' + lado], T3['barra_' + lado], col(T3, 'ruta_' + lado))]
     for r in T3.itertuples():
@@ -74,7 +74,8 @@ if TR3 is not None:
             if not (getattr(r, 'barra_' + i) and getattr(r, 'barra_' + j) and uk and uk > 0): continue
             sb = min(s[i], s[j]); ur = (pcu or 0) / (sb * 1000) * 100; ux = math.sqrt(max(uk ** 2 - ur ** 2, 0))
             base = 220 ** 2 / sb / 100
-            tr.append(('trafo3', r.trafo, cb[i], cb[j], ux * base / n, ur * base / n, np.nan, r.kv_at))
+            kvh = max(getattr(r, 'kv_' + i) or 0, getattr(r, 'kv_' + j) or 0)      # Ω propios, referidos al lado de alta del par
+            tr.append(('trafo3', r.trafo, cb[i], cb[j], ux * base / n, ur * base / n, ux / 100 * kvh ** 2 / sb / n, kvh))
 TRAMOS = pd.DataFrame(tr, columns=['clase', 'nombre', 'a', 'b', 'X220', 'R220', 'X_ohm_propio', 'kv'])
 TRAMOS['na'] = TRAMOS.a.map(raiz); TRAMOS['nb'] = TRAMOS.b.map(raiz)
 TRAMOS = TRAMOS[TRAMOS.na != TRAMOS.nb]

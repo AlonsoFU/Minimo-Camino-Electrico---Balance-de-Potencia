@@ -11,7 +11,15 @@ D = pd.DataFrame({'subsistema': E.subsistema, 'PN2604': PN, 'MW iny+ret': pd.Ser
                   'ENT Actual': ex['Hoy (módulo)'], 'ENT Referido X': ex['Referido (X)'], 'ENT Referido R': ex['Referido (|Z|)'],
                   'ENT Ref+Sub X': ex['Ref+Sub (X)'], 'ENT Ref+Sub R': ex['Ref+Sub (|Z|)'],
                   'ENT corregido Ref+Sub X': corregido(ex['Ref+Sub (X)'], 27236), 'ENT corregido Ref+Sub R': corregido(ex['Ref+Sub (|Z|)'], 42458)})
-for (modo, regla), s in S.items(): D[f'PF {nom[regla]} {"X" if modo == "X" else "R"}'] = s.reindex(E.index)
+for (modo, regla), s in S.items(): D['PF Actual' if modo == 'A' else f'PF {nom[regla]} {"X" if modo == "X" else "R"}'] = s.reindex(E.index)
 D['Ubicación en PF (cómo)'] = UB.como.reindex(E.index)
-D.index.name = 'barra'; D.to_csv(DATOS / 'resultados_por_barra.csv', encoding='utf-8-sig')
+D.index.name = 'barra'
+# se actualizan solo las columnas de PowerFactory; las del ENT (matriz_ent.py) se conservan
+CSV = DATOS / 'resultados_por_barra.csv'
+if CSV.exists():
+    V = pd.read_csv(CSV, index_col='barra')
+    for c in D.columns:
+        if c.startswith('PF ') or c == 'Ubicación en PF (cómo)' or c not in V.columns: V[c] = D[c].reindex(V.index)
+    D = V
+D.to_csv(CSV, encoding='utf-8-sig')
 print(D.shape, list(D.columns))

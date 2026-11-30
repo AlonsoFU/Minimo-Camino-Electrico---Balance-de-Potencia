@@ -1,5 +1,5 @@
 import pandas as pd, numpy as np, warnings; warnings.filterwarnings('ignore')
-U='/tmp/claude-0/-home-user-Minimo-Camino-Electrico---Balance-de-Potencia/aef6561c-d05e-5d6f-b069-1de59162b42e/scratchpad/up/bal.xlsm'
+import os; U=os.environ.get('BALANCE_XLSM', '/root/.claude/uploads/aef6561c-d05e-5d6f-b069-1de59162b42e/a1dcead4-Balance_2610_def.xlsm')   # MW y precios PN2604 (solo plata)
 f=pd.read_excel(U,sheet_name='05. BALANCE FÍSICO',header=None).iloc[6:][[7,13,14]]; f.columns=['barra','mw','tipo']
 f['mw']=pd.to_numeric(f.mw,errors='coerce').fillna(0); g=f[f.tipo!='Tx']
 iny=g[g.mw>0].groupby('barra').mw.sum(); ret=-g[g.mw<0].groupby('barra').mw.sum(); mw=iny.add(ret,fill_value=0)

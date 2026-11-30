@@ -18,9 +18,9 @@ for n in ['Tabla de trabajo', 'Revisar ≥50 km', 'Distancia vs PN2604', 'Distan
     ws.row_dimensions[1].height = 48; ws.freeze_panes = 'C2' if n == 'Tabla de trabajo' else 'B2'
     for col in ws.columns: ws.column_dimensions[col[0].column_letter].width = max(9, min(40, max(len(str(v.value or '')) for v in col[1:] or [col[0]]) + 2))
 ws = wb['Tabla de trabajo']; n = ws.max_row + 2
-for i, t in enumerate(['Barras con resultado en ENT y PowerFactory. Δ = km a la troncal del método − km a la de PN2604. "Ref + subestación" = anular los trafos de la subestación troncal.',
-                       'Datos corregidos = los tramos del ENT al valor sugerido de la validación ENT–CNE–Infotécnica (registro de pruebas, "todos juntos").',
-                       'Con todas las 1.442 barras (solo ENT): Actual 422 → 524 distintas, 946 → 1.257 MM$/mes; Referido X 341 → 399, 662 → 839; Referido R 341 → 379, 612 → 932.']):
+for i, t in enumerate([f'Barras con resultado en las tres fuentes ({T.attrs.get("n", "")}). Desde datos/resultados_por_barra.csv. MM$/mes = Σ |Δ precio| × MW; neto = con signo (+ sube).',
+                       'Ref+TT = anular solo el trafo que toca la barra troncal; Ref+Sub = anular los trafos de toda la subestación troncal. Δ≥50 km = barras cuya troncal queda 50 km o más más cerca / más lejos que la de PN2604.',
+                       'ENT corregido = los tramos del ENT que difieren de las fuentes, al valor sugerido de la validación ENT–CNE–Infotécnica. PowerFactory = modelo BD BPOT_2610_Def (ver POWERFACTORY.md).']):
     ws.cell(n + i, 1, t).font = Font(italic=True, color='5B7083')
 ws = wb['Revisar ≥50 km']; hdr = [c.value for c in ws[1]]
 for j, h in enumerate(hdr):

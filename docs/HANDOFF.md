@@ -792,6 +792,11 @@ resultados, cómo reproducir y pendientes). Aquí solo lo esencial para retomar:
   - Lista de revisión una por una: hoja "Revisar ≥50 km" (60 barras).
 - **Reproducir:** `scripts/powerfactory/correr_todo.sh` (rutas en `config.py`). La corrida desde cero (2026-11-30)
   reprodujo 239 / 487.
+- **Resultados por barra guardados** en `analisis_criterios/datos/resultados_por_barra.csv` (2026-11-30): todas las
+  metodologías (Actual, Referido, Ref+TT, Ref+Sub; X y |Z|) con ENT actual, ENT corregido y PowerFactory. El motor
+  del ENT se regeneró desde los insumos (`scripts/referido/regenerar_ent.sh`) y reproduce al 100 % lo guardado.
+  Hallazgo: el **método actual con datos de PowerFactory da solo 206 barras distintas a PN2604** (407 con el ENT).
+  Buena parte de la diferencia del código con PN2604 son datos del ENT, no el método.
 - **Decisiones del dueño en esta etapa:**
   - el mínimo camino solo usa X y topología;
   - "zona" = sector geográfico (se probó un radio; el de 200 km corta lo absurdo sin mover plata, pero requiere

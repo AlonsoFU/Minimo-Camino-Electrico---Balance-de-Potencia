@@ -39,7 +39,8 @@ def grafo(modo, cero=frozenset()):
     """aristas agregadas por par de nodos: paralelos 1/Xeq (X) o en complejo (|Z|)"""
     acc = collections.defaultdict(complex)
     for r in TRAMOS.itertuples():
-        x, rr = (0.0, 0.0) if r.id in cero else (r.X220, r.R220 if modo == 'Z' else 0.0)
+        if modo == 'A': x, rr = r.X_ohm_propio, 0.0          # método actual: Ω de cada tramo sin referir (trafos al lado de alta)
+        else: x, rr = (0.0, 0.0) if r.id in cero else (r.X220, r.R220 if modo == 'Z' else 0.0)
         z = complex(rr, x); k = (r.na, r.nb) if r.na < r.nb else (r.nb, r.na)
         acc[k] = complex(math.inf) if acc[k] == complex(math.inf) else acc[k]
         acc[k] += (1 / z) if abs(z) > 1e-12 else complex(math.inf)
@@ -96,6 +97,7 @@ if __name__ == '__main__':
     for modo in ['X', 'Z']:
         for regla in ['ref', 'TT', 'MS']:
             S[(modo, regla)] = correr(modo, regla)
+    S[('A', 'ref')] = correr('A', 'ref')
     comunes = S[('X', 'ref')].dropna().index
     alta = comunes.intersection(UB[UB.como.str.startswith(('topología', 'ancla'))].index)
     nom = {'ref': 'Referido', 'TT': 'Ref + trafo troncal', 'MS': 'Ref + misma subestación'}
@@ -103,7 +105,7 @@ if __name__ == '__main__':
         for c in ['Hoy (módulo)', 'Referido (X)', 'Referido (|Z|)', 'Ref+Sub (X)', 'Ref+Sub (|Z|)']:
             out.append({'Conjunto': cn, 'Fuente': 'ENT', 'Método': c, **metr(ENT[c].reindex(E.index), solo=conj)})
         for (modo, regla), s in S.items():
-            out.append({'Conjunto': cn, 'Fuente': 'PowerFactory', 'Método': f'{nom[regla]}, {modo}', **metr(s, solo=conj)})
+            out.append({'Conjunto': cn, 'Fuente': 'PowerFactory', 'Método': 'Actual, sin referir' if modo == 'A' else f'{nom[regla]}, {modo}', **metr(s, solo=conj)})
         out.append({'Conjunto': cn, 'Fuente': 'PN2604', 'Método': 'vigente', **metr(PN, solo=conj)})
     R = pd.DataFrame(out); pd.set_option('display.width', 220); print(R.to_string(index=False))
     pd.to_pickle({'R': R, 'S': S}, 'minimo_pf.pkl')
