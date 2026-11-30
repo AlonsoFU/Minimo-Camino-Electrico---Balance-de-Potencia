@@ -46,7 +46,7 @@ def grafo(modo, cero=frozenset()):
     G = nx.Graph()
     for (a, b), y in acc.items(): G.add_edge(a, b, w=0.0 if math.isinf(y.real) else (abs(1 / y) if modo == 'Z' else (1 / y).imag))
     return G
-def correr(modo, regla):
+def correr(modo, regla, radio=None, usar_zona=False):
     dist = {}
     base = grafo(modo) if regla == 'ref' else None
     for t in TRON:
@@ -64,8 +64,11 @@ def correr(modo, regla):
     for b in E.index:
         nb = nodo.get(b)
         if nb is None: continue
-        zb = zona(b)
+        zb = zona(b) if usar_zona else None
         op = [(round(d[nb], 9), t) for t, d in dist.items() if sub_tr[t] == E.subsistema[b] and nb in d and (zb is None or zona_tr[t] is None or zona_tr[t] == zb)]
+        if radio:   # sector geográfico: solo troncales a <= radio km de la barra (si no hay ninguna, se deja libre)
+            dentro = [o for o in op if km(src(b), o[1]) <= radio]
+            op = dentro or op
         if op: res[b] = min(op)[1]
     return pd.Series(res)
 # métricas contra PN2604

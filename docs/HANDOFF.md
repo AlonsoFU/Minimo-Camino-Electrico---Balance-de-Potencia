@@ -867,6 +867,14 @@ variantes.
     | PF Referido X | 49,8 | 30,4 | 76 | 987 | 59 |
     | Geográfica más cercana | 41,3 | 21,9 | 42 | 1.378 | 0 |
 
+    **Radio geográfico** en vez de las 3 zonas del archivo (dueño: "zona" = sector geográfico): solo troncales a
+    ≤ R km de la barra, mismo subsistema (S1/S2); si no hay ninguna, queda libre (`distancia.py`, hoja Distancia):
+    - Sin radio, PF Ref+Sub X: 241 distintas, 489 MM$/mes, 960 (69 %) en su troncal más cercana; 12 barras >100 km
+      más lejos que la más cercana y 5 >200 km.
+    - Radio 200 km: 239 distintas, 486 MM$/mes, 70 %; >100 km más lejos 5, >200 km 2.
+    - Radio 100 km: 243 distintas, 578 MM$/mes; 41 barras a >100 km (contra 74).
+    - PN2604: 976 (71 %) en la más cercana; 12 barras >100 km más lejos.
+
     Las 18 de PowerFactory: un grupo Ancoa → Charrúa (Parral, Cauquenes, La Vega, Retiro, S.Gregorio; 100–136
     km, ~4 MM$/mes) y 3 errores de ubicación (Nahuelbuta 23 → L.Vilos, T.San Joaquín 110 → C.Chena, Damascal 110 →
     Nogales).
