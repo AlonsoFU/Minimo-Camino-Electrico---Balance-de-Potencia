@@ -806,17 +806,29 @@ variantes.
     repiten entre subestaciones (11 se llaman "Single Busbar"), y sin ruta la red quedaba con atajos falsos.
   - Red: 4.879 nodos eléctricos. Los trafos de 3 devanados van como tres pares con su uk. La regla "misma
     subestación" usa el sitio (ElmSite) por ruta.
-  - Resultado preliminar, sobre las mismas 1.382 barras (ENT → PowerFactory):
+  - **Ubicación de barras por topología** (`topo_homolog.py`, `combinar.py`): desde las 50 troncales se avanza por
+    las líneas y trafos del ENT. El otro extremo se busca solo entre los vecinos eléctricos del nodo PF ya ubicado
+    y se elige por nombre, con penalización por saltos y por nodos ya usados.
+    - Ubica 1.200 barras por topología (1.140 + 60 anclas).
+    - Otras 173 van por nombre, solo si el nodo queda cerca de sus vecinos ya ubicados (o con confianza alta si
+      no tiene vecinos).
+    - 72 quedan sin ubicar.
+    - Reemplaza la homologación solo por nombre, que ponía barras en otra parte del país (Andes 13 kV en Andes 345).
+  - Resultado, sobre las mismas 1.363 barras (ENT → PowerFactory):
 
-    | Método | Distintas a PN2604 | MM$/mes | >100 km |
-    |---|---|---|---|
-    | Referido, X | 322 → 306 | 590 → 809 | 90 → 115 |
-    | Ref + subestación, X | 236 → 274–276 | 472 → 755 | 76 → 116 |
-    | Ref + subestación, \|Z\| | 232 → 310–312 | 492 → 793 | 78 → 115 |
+    | Método | Distintas a PN2604 | MM$/mes | Más cerca / más lejos | >100 km |
+    |---|---|---|---|---|
+    | Referido, X | 313 → 265 | 572 → 557 | 90/184 → 114/110 | 84 → 81 |
+    | Ref + subestación, X | 230 → 229 | 437 → 486 | 54/129 → 79/112 | 71 → 80 |
+    | Ref + subestación, \|Z\| | 221 → 267 | 447 → 524 | 77/117 → 110/112 | 73 → 81 |
 
-  - PowerFactory difiere del ENT (mismo método) en 286 barras: en 107 PowerFactory coincide con PN2604 y en 145 el
-    ENT. Hay **56 barras con troncal a más de 100 km en PowerFactory y no en el ENT**, casi todas por errores de
-    homologación (por ejemplo, Andes 13 kV quedó en Andes 345 del norte). Hay que revisarlas antes de concluir.
+    En las 1.196 barras ubicadas por topología, Ref + subestación X: ENT 191 distintas / 246 MM$ → PowerFactory
+    182 / 284.
+  - PowerFactory y el ENT (mismo método, Ref + subestación X) difieren en 236 barras. En 107 coincide
+    PowerFactory con PN2604 y en 106 el ENT. PowerFactory deja más cerca 118 y más lejos 79. Quedan 23 barras a
+    revisar (troncal a más de 100 km en PF y no en el ENT).
+  - Próximo paso: exportar cargas y generadores (ya en el DPL) y cruzarlos con el Base_Potencia (5.578 cargas con
+    su barra de facturación), para confirmar la ubicación de las barras de retiro.
   - Las rutas de la exportación incluyen el usuario de PowerFactory: los CSV no se suben al repo.
 
 ## 5. Issues en `AlonsoFU/Balance-de-Potencia-Anual`

@@ -8,7 +8,8 @@ E = pd.read_pickle('/home/user/Minimo-Camino-Electrico---Balance-de-Potencia/ana
 ENT = pd.read_csv('/home/user/Minimo-Camino-Electrico---Balance-de-Potencia/analisis_criterios/datos/criterios_con_resistencia_por_barra.csv').set_index('barra')
 precio = dict(zip(E.PN2604, E.precio_PN2604)); MW = ENT['iny+ret (MW)'].to_dict()
 TRON = sorted(set(E.PN2604)); sub_tr = {t: E.subsistema.get(t, 'S1') for t in TRON}
-nodo = H.nodo.to_dict()
+UB = pd.read_pickle('ubicacion_final.pkl').set_index('barra')
+nodo = {b: n for b, n in UB.nodo.items() if isinstance(n, (str, tuple))}   # ubicación final (topología + nombre acotado)
 # tramos con identidad de trafo y subestación
 TRAMOS['id'] = TRAMOS.clase + '|' + TRAMOS.nombre
 _grupo = collections.defaultdict(collections.Counter)
@@ -83,9 +84,9 @@ if __name__ == '__main__':
         for regla in ['ref', 'TT', 'MS']:
             S[(modo, regla)] = correr(modo, regla)
     comunes = S[('X', 'ref')].dropna().index
-    alta = comunes.intersection(H[H.confianza == 'Alta'].index)
+    alta = comunes.intersection(UB[UB.como.str.startswith(('topología', 'ancla'))].index)
     nom = {'ref': 'Referido', 'TT': 'Ref + trafo troncal', 'MS': 'Ref + misma subestación'}
-    for conj, cn in [(comunes, 'barras con resultado en PF'), (alta, 'solo homologación alta')]:
+    for conj, cn in [(comunes, 'barras con resultado en PF'), (alta, 'solo ubicadas por topología')]:
         for c in ['Hoy (módulo)', 'Referido (X)', 'Referido (|Z|)', 'Ref+Sub (X)', 'Ref+Sub (|Z|)']:
             out.append({'Conjunto': cn, 'Fuente': 'ENT', 'Método': c, **metr(ENT[c].reindex(E.index), solo=conj)})
         for (modo, regla), s in S.items():
