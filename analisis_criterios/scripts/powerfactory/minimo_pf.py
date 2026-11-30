@@ -1,0 +1,81 @@
+"""Mínimo camino eléctrico con la red de PowerFactory: Dijkstra desde cada troncal (mismo subsistema, desempate
+alfabético), con X o |Z| referidas a 220 kV, en tres variantes: Referido, Ref + trafo troncal (TT) y Ref + misma
+subestación (MS). Compara contra PN2604 y contra el mismo método con los datos del ENT."""
+import math, collections, networkx as nx
+exec(open('red_pf.py').read().split("if __name__")[0])
+H = pd.read_pickle('homolog2.pkl').set_index('barra')
+E = pd.read_pickle('/home/user/Minimo-Camino-Electrico---Balance-de-Potencia/analisis_criterios/datos/criterios_ev.pkl').set_index('barra')
+ENT = pd.read_csv('/home/user/Minimo-Camino-Electrico---Balance-de-Potencia/analisis_criterios/datos/criterios_con_resistencia_por_barra.csv').set_index('barra')
+precio = dict(zip(E.PN2604, E.precio_PN2604)); MW = ENT['iny+ret (MW)'].to_dict()
+TRON = sorted(set(E.PN2604)); sub_tr = {t: E.subsistema.get(t, 'S1') for t in TRON}
+nodo = H.nodo.to_dict()
+# tramos con identidad de trafo y subestación
+TRAMOS['id'] = TRAMOS.clase + '|' + TRAMOS.nombre
+def sub_nodo(n): return sub_de.get(n, n[0]) if n and n[0] != '_estrella_' else None
+subs_tr = collections.defaultdict(set)
+for r in TRAMOS[TRAMOS.clase != 'linea'].itertuples():
+    for n in (r.na, r.nb):
+        s = sub_nodo(n)
+        if s: subs_tr[r.id].add(s)
+toca_tr = collections.defaultdict(set)
+for r in TRAMOS[TRAMOS.clase != 'linea'].itertuples():
+    for n in (r.na, r.nb):
+        if n[0] != '_estrella_': toca_tr[r.id].add(n)
+def grafo(modo, cero=frozenset()):
+    """aristas agregadas por par de nodos: paralelos 1/Xeq (X) o en complejo (|Z|)"""
+    acc = collections.defaultdict(complex)
+    for r in TRAMOS.itertuples():
+        x, rr = (0.0, 0.0) if r.id in cero else (r.X220, r.R220 if modo == 'Z' else 0.0)
+        z = complex(rr, x); k = (r.na, r.nb) if r.na < r.nb else (r.nb, r.na)
+        acc[k] = complex(math.inf) if acc[k] == complex(math.inf) else acc[k]
+        acc[k] += (1 / z) if abs(z) > 1e-12 else complex(math.inf)
+    G = nx.Graph()
+    for (a, b), y in acc.items(): G.add_edge(a, b, w=0.0 if math.isinf(y.real) else (abs(1 / y) if modo == 'Z' else (1 / y).imag))
+    return G
+def correr(modo, regla):
+    dist = {}
+    base = grafo(modo) if regla == 'ref' else None
+    for t in TRON:
+        nt = nodo.get(t)
+        if nt is None: continue
+        if regla == 'ref': G = base
+        else:
+            st = sub_nodo(nt)
+            cero = {i for i, ns in toca_tr.items() if nt in ns} if regla == 'TT' else {i for i, ss in subs_tr.items() if st in ss}
+            G = grafo(modo, frozenset(cero))
+        if nt not in G: continue
+        dist[t] = nx.single_source_dijkstra_path_length(G, nt, weight='w')
+    res = {}
+    for b in E.index:
+        nb = nodo.get(b)
+        if nb is None: continue
+        op = [(round(d[nb], 9), t) for t, d in dist.items() if sub_tr[t] == E.subsistema[b] and nb in d]
+        if op: res[b] = min(op)[1]
+    return pd.Series(res)
+# métricas contra PN2604
+cdf = pd.read_excel('/home/user/balance-de-potencia-anual/data/minimo_camino/inputs/2025/pre/conversor_coordenadas_Nodos.xlsx', sheet_name=0, header=None)
+cdf.columns = cdf.iloc[3].values; cdf = cdf.iloc[4:]
+coord = {r['BarraFacturación']: (float(r['Latitud']), float(r['Longitud'])) for _, r in cdf[['BarraFacturación', 'Latitud', 'Longitud']].dropna().iterrows()}
+def km(a, b):
+    if a not in coord or b not in coord: return math.nan
+    la1, lo1 = map(math.radians, coord[a]); la2, lo2 = map(math.radians, coord[b])
+    return 2 * 6371 * math.asin(math.sqrt(math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2))
+def src(b): return b if b in coord else (E.sustituta.get(b) or b)
+PN = E.PN2604
+def metr(a, ref=PN):
+    a = a.dropna(); comun = a.index.intersection(ref.dropna().index); a = a[comun]; r_ = ref[comun]
+    ch = a[a != r_]; mm = sum(abs(precio.get(ch[b], 0) - precio.get(r_[b], 0)) * MW.get(b, 0) for b in ch.index) / 1000
+    dk = pd.Series({b: km(src(b), ch[b]) - km(src(b), r_[b]) for b in ch.index}, dtype=float)
+    k100 = pd.Series({b: km(src(b), a[b]) for b in a.index}, dtype=float)
+    return {'barras con resultado': len(a), 'distintas a PN2604': len(ch), 'MM$/mes': round(mm), 'más cerca': int((dk < -5).sum()), 'más lejos': int((dk > 5).sum()), '>100 km': int((k100 > 100).sum())}
+if __name__ == '__main__':
+    out, S = [], {}
+    for modo in ['X', 'Z']:
+        for regla in ['ref', 'TT', 'MS']:
+            s = correr(modo, regla); S[(modo, regla)] = s
+            out.append({'Fuente': 'PowerFactory', 'Método': {'ref': 'Referido', 'TT': 'Ref + trafo troncal', 'MS': 'Ref + misma subestación'}[regla] + f', {modo}', **metr(s)})
+    for c in ['Hoy (módulo)', 'Referido (X)', 'Referido (|Z|)', 'Ref+Sub (X)', 'Ref+Sub (|Z|)']:
+        out.append({'Fuente': 'ENT', 'Método': c, **metr(ENT[c].reindex(E.index))})
+    out.append({'Fuente': 'PN2604', 'Método': 'vigente', **metr(PN)})
+    R = pd.DataFrame(out); pd.set_option('display.width', 220); print(R.to_string(index=False))
+    pd.to_pickle({'R': R, 'S': S}, 'minimo_pf.pkl')
