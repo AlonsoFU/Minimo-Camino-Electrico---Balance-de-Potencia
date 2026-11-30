@@ -27,9 +27,9 @@ def buscar(b, tope=0.04):
     m = max(r for r, _ in res); refs = set()
     for r, rf in res:
         if r >= m - tope: refs |= rf
-    # nodo eléctrico: el que junta más barras candidatas y, a igualdad, el más conectado
+    # nodo eléctrico: el de la barra principal (el más conectado entre los candidatos) y, a igualdad, el que junta más candidatas
     cnt = collections.Counter(raiz(x) for x in refs)
-    nodo = max(cnt, key=lambda n: (cnt[n], grado.get(n, 0)))
+    nodo = max(cnt, key=lambda n: (grado.get(n, 0), cnt[n]))
     otros = len([n for n in cnt if grado.get(n, 0) > 0 and n != nodo])
     return nodo, round(m, 3), otros, ' | '.join(sorted({carpeta_de[x] for x in refs})[:3])
 objetivo = sorted(set(E.barra) | set(E.PN2604))

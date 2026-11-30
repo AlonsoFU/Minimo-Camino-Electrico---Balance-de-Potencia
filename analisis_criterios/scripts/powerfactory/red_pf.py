@@ -30,7 +30,15 @@ for k in BAR.k: raiz(k)
 ac = ACO[(ACO.cerrado == '1') & (ACO.fuera_de_servicio == '0') & (ACO.barra_a != '') & (ACO.barra_b != '')]
 for ca_, ba_, ra_, cb_, bb_, rb_ in zip(ac.carpeta_a, ac.barra_a, col(ac, 'ruta_a'), ac.carpeta_b, ac.barra_b, col(ac, 'ruta_b')): unir(clave(ca_, ba_, ra_), clave(cb_, bb_, rb_))
 kv_de = dict(zip(BAR.k, BAR.kv)); carpeta_de = dict(zip(BAR.k, BAR.carpeta)); nombre_de = dict(zip(BAR.k, BAR.barra))
-sub_de = {k: (s or None) for k, s in zip(BAR.k, BAR.subestacion)}   # solo subestaciones reales (cpSubstat)
+import re as _re
+def _sitio(ruta, s):
+    """instalación de la barra: el ElmSite de su ruta si existe (agrupa las subestaciones de cada tensión); si no, su ElmSubstat"""
+    # se devuelve la ruta hasta el sitio: hay sitios con el mismo nombre en distintas partes ("Single Busbar")
+    m = _re.search(r'^(.*?\.ElmSite)\\', ruta or '')
+    if m: return m.group(1)
+    m = _re.search(r'^(.*?\.ElmSubstat)\\', ruta or '')
+    return m.group(1) if m else (s or None)
+sub_de = {k: _sitio(r, s) for k, r, s in zip(BAR.k, BAR.ruta if 'ruta' in BAR.columns else [''] * len(BAR), BAR.subestacion)}
 # --- tramos
 tr = []
 L = LIN[(LIN.fuera_de_servicio == '0') & (LIN.barra_a != '') & (LIN.barra_b != '')].copy()

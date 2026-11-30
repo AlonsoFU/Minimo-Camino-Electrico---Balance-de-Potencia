@@ -800,6 +800,25 @@ variantes.
 - Solo hay que homologar los extremos (troncales y barras a asignar); la red se arma con los nombres de
   PowerFactory.
 
+- **Mínimo camino con la red PowerFactory** (2026-11-30; `datos/minimo_camino_powerfactory.xlsx`; scripts
+  `red_pf.py`, `homolog2.py`, `minimo_pf.py`, `revision_pf.py`):
+  - Exportación con el DPL `exportar_red.dpl`, que exporta la **ruta completa** de cada barra: los nombres se
+    repiten entre subestaciones (11 se llaman "Single Busbar"), y sin ruta la red quedaba con atajos falsos.
+  - Red: 4.879 nodos eléctricos. Los trafos de 3 devanados van como tres pares con su uk. La regla "misma
+    subestación" usa el sitio (ElmSite) por ruta.
+  - Resultado preliminar, sobre las mismas 1.382 barras (ENT → PowerFactory):
+
+    | Método | Distintas a PN2604 | MM$/mes | >100 km |
+    |---|---|---|---|
+    | Referido, X | 322 → 306 | 590 → 809 | 90 → 115 |
+    | Ref + subestación, X | 236 → 274–276 | 472 → 755 | 76 → 116 |
+    | Ref + subestación, \|Z\| | 232 → 310–312 | 492 → 793 | 78 → 115 |
+
+  - PowerFactory difiere del ENT (mismo método) en 286 barras: en 107 PowerFactory coincide con PN2604 y en 145 el
+    ENT. Hay **56 barras con troncal a más de 100 km en PowerFactory y no en el ENT**, casi todas por errores de
+    homologación (por ejemplo, Andes 13 kV quedó en Andes 345 del norte). Hay que revisarlas antes de concluir.
+  - Las rutas de la exportación incluyen el usuario de PowerFactory: los CSV no se suben al repo.
+
 ## 5. Issues en `AlonsoFU/Balance-de-Potencia-Anual`
 
 - **#287: numeración del ENT.**

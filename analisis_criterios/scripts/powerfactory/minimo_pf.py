@@ -11,7 +11,13 @@ TRON = sorted(set(E.PN2604)); sub_tr = {t: E.subsistema.get(t, 'S1') for t in TR
 nodo = H.nodo.to_dict()
 # tramos con identidad de trafo y subestación
 TRAMOS['id'] = TRAMOS.clase + '|' + TRAMOS.nombre
-def sub_nodo(n): return sub_de.get(n)
+_grupo = collections.defaultdict(collections.Counter)
+for k in BAR.k:
+    s = sub_de.get(k)
+    if s: _grupo[raiz(k)][s] += 1
+def sub_nodo(n):
+    """sitio del nodo eléctrico: el que más se repite entre las barras que lo forman"""
+    c = _grupo.get(n); return c.most_common(1)[0][0] if c else None
 subs_tr = collections.defaultdict(set)
 for r in TRAMOS[TRAMOS.clase != 'linea'].itertuples():
     for n in (r.na, r.nb):
@@ -63,8 +69,10 @@ def km(a, b):
     return 2 * 6371 * math.asin(math.sqrt(math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2))
 def src(b): return b if b in coord else (E.sustituta.get(b) or b)
 PN = E.PN2604
-def metr(a, ref=PN):
-    a = a.dropna(); comun = a.index.intersection(ref.dropna().index); a = a[comun]; r_ = ref[comun]
+def metr(a, ref=PN, solo=None):
+    a = a.dropna(); comun = a.index.intersection(ref.dropna().index)
+    if solo is not None: comun = comun.intersection(solo)
+    a = a[comun]; r_ = ref[comun]
     ch = a[a != r_]; mm = sum(abs(precio.get(ch[b], 0) - precio.get(r_[b], 0)) * MW.get(b, 0) for b in ch.index) / 1000
     dk = pd.Series({b: km(src(b), ch[b]) - km(src(b), r_[b]) for b in ch.index}, dtype=float)
     k100 = pd.Series({b: km(src(b), a[b]) for b in a.index}, dtype=float)
@@ -73,10 +81,15 @@ if __name__ == '__main__':
     out, S = [], {}
     for modo in ['X', 'Z']:
         for regla in ['ref', 'TT', 'MS']:
-            s = correr(modo, regla); S[(modo, regla)] = s
-            out.append({'Fuente': 'PowerFactory', 'Método': {'ref': 'Referido', 'TT': 'Ref + trafo troncal', 'MS': 'Ref + misma subestación'}[regla] + f', {modo}', **metr(s)})
-    for c in ['Hoy (módulo)', 'Referido (X)', 'Referido (|Z|)', 'Ref+Sub (X)', 'Ref+Sub (|Z|)']:
-        out.append({'Fuente': 'ENT', 'Método': c, **metr(ENT[c].reindex(E.index))})
-    out.append({'Fuente': 'PN2604', 'Método': 'vigente', **metr(PN)})
+            S[(modo, regla)] = correr(modo, regla)
+    comunes = S[('X', 'ref')].dropna().index
+    alta = comunes.intersection(H[H.confianza == 'Alta'].index)
+    nom = {'ref': 'Referido', 'TT': 'Ref + trafo troncal', 'MS': 'Ref + misma subestación'}
+    for conj, cn in [(comunes, 'barras con resultado en PF'), (alta, 'solo homologación alta')]:
+        for c in ['Hoy (módulo)', 'Referido (X)', 'Referido (|Z|)', 'Ref+Sub (X)', 'Ref+Sub (|Z|)']:
+            out.append({'Conjunto': cn, 'Fuente': 'ENT', 'Método': c, **metr(ENT[c].reindex(E.index), solo=conj)})
+        for (modo, regla), s in S.items():
+            out.append({'Conjunto': cn, 'Fuente': 'PowerFactory', 'Método': f'{nom[regla]}, {modo}', **metr(s, solo=conj)})
+        out.append({'Conjunto': cn, 'Fuente': 'PN2604', 'Método': 'vigente', **metr(PN, solo=conj)})
     R = pd.DataFrame(out); pd.set_option('display.width', 220); print(R.to_string(index=False))
     pd.to_pickle({'R': R, 'S': S}, 'minimo_pf.pkl')
