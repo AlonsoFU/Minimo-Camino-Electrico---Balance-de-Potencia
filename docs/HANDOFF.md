@@ -895,6 +895,23 @@ variantes.
     - Distancia (PF Ref+Sub X): 239 distintas a PN2604, 487 MM$/mes, 956 (69 %) en la más cercana; 11 barras
       >100 km más lejos (PN2604: 11; 6 son las mismas) y 4 >200 km (PN2604: 8).
 
+    **Distancia por barra contra PN2604** (`dist_vs_pn.py`, hoja "Distancia vs PN2604"; km a la troncal del
+    método − km a la de PN2604):
+
+    | | PF Ref+Sub X | ENT Ref+Sub X | ENT código actual |
+    |---|---|---|---|
+    | Misma troncal | 1.140 | 1.144 | 972 |
+    | Distinta, ±10 km | 72 | 74 | 90 |
+    | 10–50 km más cerca / más lejos | 53 / 82 | 24 / 103 | 26 / 156 |
+    | 50–100 km más cerca / más lejos | 10 / 13 | 13 / 7 | 9 / 52 |
+    | >100 km más cerca / más lejos | 5 / 4 | 6 / 8 | 6 / 68 |
+
+    Las 9 de PF con más de 100 km de diferencia:
+    - 5 son PN2604 raras, con 0 MW: S.Andrés 154 → Itahue (885 km), Los Ángeles 12 → Quillota, L.Maquis 66 →
+      Itahue, T.Off Arica y T.Vitor → P.Almonte.
+    - 4 son PF lejanas: Kallpa, Jadresic 220/500 y Cumbres 500 → Cardones (el ENT también; PN2604 →
+      D.Almagro).
+
     Las 18 de PowerFactory: un grupo Ancoa → Charrúa (Parral, Cauquenes, La Vega, Retiro, S.Gregorio; 100–136
     km, ~4 MM$/mes) y 3 errores de ubicación (Nahuelbuta 23 → L.Vilos, T.San Joaquín 110 → C.Chena, Damascal 110 →
     Nogales).
