@@ -86,13 +86,14 @@ Se validó el código de comparación: con los datos del ENT reproduce los núme
 ## 6. Resultados
 
 **Tabla de trabajo** (`tabla_trabajo.py`; también en `LOGICA.md` §2): ENT actual → corregido y PowerFactory, contra
-PN2604, con la diferencia de distancia por barra. Lo principal, sobre 1.379 barras comunes:
+PN2604, con la diferencia de distancia por barra. Lo principal, sobre 1.376 barras comunes:
 
-| Método | Distintas a PN2604 | MM$/mes | Δ 50–100 km cerca / lejos | Δ >100 km cerca / lejos |
-|---|---|---|---|---|
-| ENT Ref+Sub X, actual → corregido | 235 → 257 | 468 → 612 | 13/7 → 25/12 | 6/8 → 6/8 |
-| **PowerFactory Ref+Sub X** | **239** | **487** | **10/13** | **5/4** |
-| PowerFactory Referido X | 270 | 557 | 21/11 | 5/4 |
+| Método (con X) | Distintas a PN2604 | MM$/mes | Δ ≥50 km respecto a PN2604 (cerca / lejos) |
+|---|---|---|---|
+| ENT Ref+Sub, actual → corregido | 235 → 257 | 468 → 612 | 19/15 → 31/20 |
+| **PowerFactory Ref+Sub** | **239** | **487** | **15/17** |
+| PowerFactory Referido | 270 | 557 | 26/15 |
+| PowerFactory Actual, sin referir | 206 | 379 | 16/27 |
 
 - PowerFactory queda entre el ENT actual y el ENT corregido: corregir los datos y pasarse a PowerFactory van en la misma
   dirección.
