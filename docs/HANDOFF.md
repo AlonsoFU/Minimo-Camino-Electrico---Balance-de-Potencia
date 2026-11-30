@@ -603,7 +603,10 @@ en 4 variantes: TT (anula solo el trafo que toca la barra troncal) o MS (toda la
 metodología final la decide el dueño. Los datos corregidos son el valor sugerido de su validación
 (`revision/output/homologacion_clasificada.xlsx`).
 
-**Tabla comparativa clave (contra PN2604; datos actuales → corregidos):**
+**Tabla comparativa clave (contra PN2604; datos actuales → corregidos).** La versión vigente, con PowerFactory y con
+la diferencia de distancia por barra (Δ 50–100 km y Δ >100 km), es la "Tabla de trabajo" de `analisis_criterios/LOGICA.md`
+§2 y de `datos/minimo_camino_powerfactory.xlsx` (`tabla_trabajo.py`, 1.379 barras comunes). La de abajo es con todas las
+barras y solo ENT:
 
 | Método | Distintas a PN2604 | Barras que cambian al corregir (mismo método) | MM$/mes | Más cerca / más lejos que PN2604 | >100 km |
 |---|---|---|---|---|---|
