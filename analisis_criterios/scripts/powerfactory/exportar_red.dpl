@@ -4,14 +4,15 @@
 !
 ! Antes de ejecutar:
 !   1. Activar el proyecto, el caso de estudio y el escenario de operación del período.
-!   2. Crear la carpeta de salida (sDir, más abajo) y ajustar la ruta si hace falta.
+!   2. Crear la carpeta C:\red_powerfactory (o cambiar sDir más abajo, con / y no \).
 !   3. Crear un objeto DPL (ComDpl) en la carpeta Scripts, pegar este código y ejecutar.
 !
 ! Salida: barras.csv, lineas.csv, trafos2.csv, trafos3.csv, acoplamientos.csv, info.csv
 ! Cada barra va con su carpeta (subestación o carpeta de la red), igual que en el
 ! Administrador de datos, para poder ubicarla sin ambigüedad.
 !
-! Cada instrucción debe ir en una sola línea (DPL no acepta continuarla en la siguiente).
+! Cada instrucción debe ir en una sola línea, y las funciones no se anidan: el resultado
+! de sprintf se guarda en una variable antes de pasarlo a fopen. fopen lleva 3 argumentos.
 ! Si PowerFactory reclama un atributo desconocido en su versión, borrar ese campo de la
 ! línea fprintf correspondiente (y su encabezado). Si todo sale en una sola línea por
 ! archivo, agregar \n al final de cada formato de fprintf.
@@ -24,14 +25,12 @@ set S;
 object o, t, c, b, p, s, pr, ca;
 double kA, kB, kM, v1, v2, v3, v4, v5, v6, v7, v8, v9, v10, v11, v12;
 
-sDir = 'C:\red_powerfactory\';
+sDir = 'C:/red_powerfactory/';   ! con / para evitar que \r se lea como un carácter especial
+f = 0;   ! número de archivo (DPL usa un número fijo: fopen(nombre, modo, número))
 
 ! ------------------------------------------------------------------ barras
-f = fopen(sprintf('%sbarras.csv', sDir), 'w');
-if (f < 0) {
-  Error('No se pudo abrir la carpeta de salida: %s', sDir);
-  exit();
-}
+sNom = sprintf('%sbarras.csv', sDir);
+fopen(sNom, 'w', f);
 fprintf(f, 'barra;carpeta;subestacion;kv;fuera_de_servicio;uso');
 S = AllRelevant('*.ElmTerm');
 for (o = S.First(); o; o = S.Next()) {
@@ -44,7 +43,8 @@ for (o = S.First(); o; o = S.Next()) {
 fclose(f);
 
 ! ------------------------------------------------------------------ líneas
-f = fopen(sprintf('%slineas.csv', sDir), 'w');
+sNom = sprintf('%slineas.csv', sDir);
+fopen(sNom, 'w', f);
 sP1 = 'linea;carpeta;barra_a;carpeta_a;barra_b;carpeta_b';
 sP2 = 'kv;largo_km;circuitos_paralelo;fuera_de_servicio;R1_ohm;X1_ohm';
 sP3 = 'tipo;tipo_r_ohm_km;tipo_x_ohm_km';
@@ -68,7 +68,8 @@ for (o = S.First(); o; o = S.Next()) {
 fclose(f);
 
 ! ------------------------------------------------------------------ trafos de 2 devanados
-f = fopen(sprintf('%strafos2.csv', sDir), 'w');
+sNom = sprintf('%strafos2.csv', sDir);
+fopen(sNom, 'w', f);
 sP1 = 'trafo;carpeta;barra_at;carpeta_at;barra_bt;carpeta_bt';
 sP2 = 'kv_barra_at;kv_barra_bt;unidades_paralelo;fuera_de_servicio;tap;tipo';
 sP3 = 'mva;kv_at;kv_bt;uk_pct;pcu_kw';
@@ -92,7 +93,8 @@ for (o = S.First(); o; o = S.Next()) {
 fclose(f);
 
 ! ------------------------------------------------------------------ trafos de 3 devanados
-f = fopen(sprintf('%strafos3.csv', sDir), 'w');
+sNom = sprintf('%strafos3.csv', sDir);
+fopen(sNom, 'w', f);
 sP1 = 'trafo;carpeta;barra_at;carpeta_at;barra_mt;carpeta_mt';
 sP2 = 'barra_bt;carpeta_bt;kv_barra_at;kv_barra_mt;kv_barra_bt;unidades_paralelo';
 sP3 = 'fuera_de_servicio;tipo;mva_at;mva_mt;mva_bt;kv_at';
@@ -128,7 +130,8 @@ for (o = S.First(); o; o = S.Next()) {
 fclose(f);
 
 ! ------------------------------------------------------------------ acoplamientos (interruptores entre barras)
-f = fopen(sprintf('%sacoplamientos.csv', sDir), 'w');
+sNom = sprintf('%sacoplamientos.csv', sDir);
+fopen(sNom, 'w', f);
 fprintf(f, 'acoplamiento;carpeta;barra_a;carpeta_a;barra_b;carpeta_b;cerrado;fuera_de_servicio');
 S = AllRelevant('*.ElmCoup');
 for (o = S.First(); o; o = S.Next()) {
@@ -143,7 +146,8 @@ for (o = S.First(); o; o = S.Next()) {
 fclose(f);
 
 ! ------------------------------------------------------------------ identificación del modelo
-f = fopen(sprintf('%sinfo.csv', sDir), 'w');
+sNom = sprintf('%sinfo.csv', sDir);
+fopen(sNom, 'w', f);
 pr = GetActiveProject();
 o = GetActiveStudyCase();
 fprintf(f, 'proyecto;caso_de_estudio');
