@@ -9,7 +9,7 @@
 !   3. Crear un objeto DPL (ComDpl) en la carpeta Scripts, pegar este código y ejecutar.
 !
 ! Salida: barras.csv, lineas.csv, trafos2.csv, trafos3.csv, acoplamientos.csv, info.csv
-! Cada barra va con su carpeta (subestación o carpeta de la red), igual que en el
+! Cada barra va con su ruta completa (única en el modelo) y con su carpeta (subestación o carpeta de la red), igual que en el
 ! Administrador de datos, para poder ubicarla sin ambigüedad.
 !
 ! Cada instrucción debe ir en una sola línea, y las funciones no se anidan: el resultado
@@ -20,6 +20,7 @@
 ! =====================================================================================
 
 string sP1, sP2, sP3, sP4, sP5;
+string sRA, sRB, sRM;
 string sDir, sNom, sA, sCA, sB, sCB, sM, sCM, sSub, sTip;
 int f;
 set S;
@@ -32,14 +33,15 @@ f = 0;   ! número de archivo (DPL usa un número fijo: fopen(nombre, modo, núm
 ! ------------------------------------------------------------------ barras
 sNom = sprintf('%sbarras.csv', sDir);
 fopen(sNom, 'w', f);
-fprintf(f, 'barra;carpeta;subestacion;kv;fuera_de_servicio;uso');
+fprintf(f, 'barra;carpeta;subestacion;kv;fuera_de_servicio;uso;ruta');
 S = AllRelevant('*.ElmTerm');
 for (o = S.First(); o; o = S.Next()) {
   p = o.GetParent();
   sSub = '';
   s = o:cpSubstat;
   if (s) { sSub = s:loc_name; }
-  fprintf(f, '%s;%s;%s;%.3f;%d;%d', o:loc_name, p:loc_name, sSub, o:uknom, o:outserv, o:iUsage);
+  sRA = o.GetFullName();
+  fprintf(f, '%s;%s;%s;%.3f;%d;%d;%s', o:loc_name, p:loc_name, sSub, o:uknom, o:outserv, o:iUsage, sRA);
 }
 fclose(f);
 
@@ -49,22 +51,23 @@ fopen(sNom, 'w', f);
 sP1 = 'linea;carpeta;barra_a;carpeta_a;barra_b;carpeta_b';
 sP2 = 'kv;largo_km;circuitos_paralelo;fuera_de_servicio;R1_ohm;X1_ohm';
 sP3 = 'tipo';
-fprintf(f, '%s;%s;%s', sP1, sP2, sP3);
+sRA = 'ruta_a;ruta_b';
+fprintf(f, '%s;%s;%s;%s', sP1, sP2, sP3, sRA);
 S = AllRelevant('*.ElmLne');
 for (o = S.First(); o; o = S.Next()) {
   p = o.GetParent();
-  sA = ''; sCA = ''; sB = ''; sCB = ''; kA = 0;
+  sRA = ''; sRB = ''; sRM = ''; sA = ''; sCA = ''; sB = ''; sCB = ''; kA = 0;
   c = o:bus1;
-  if (c) { b = c:cterm; if (b) { sA = b:loc_name; ca = b.GetParent(); sCA = ca:loc_name; kA = b:uknom; } }
+  if (c) { b = c:cterm; if (b) { sRA = b.GetFullName(); sA = b:loc_name; ca = b.GetParent(); sCA = ca:loc_name; kA = b:uknom; } }
   c = o:bus2;
-  if (c) { b = c:cterm; if (b) { sB = b:loc_name; ca = b.GetParent(); sCB = ca:loc_name; } }
+  if (c) { b = c:cterm; if (b) { sRB = b.GetFullName(); sB = b:loc_name; ca = b.GetParent(); sCB = ca:loc_name; } }
   sTip = '';
   t = o:typ_id;   ! puede ser TypLne, TypTow, TypGeo o TypCabsys: solo se usa el nombre
   if (t) { sTip = t:loc_name; }
   sP1 = sprintf('%s;%s;%s;%s;%s;%s', o:loc_name, p:loc_name, sA, sCA, sB, sCB);
   sP2 = sprintf('%.3f;%.6f;%d;%d;%.8f;%.8f', kA, o:dline, o:nlnum, o:outserv, o:R1, o:X1);
   sP3 = sTip;
-  fprintf(f, '%s;%s;%s', sP1, sP2, sP3);
+  fprintf(f, '%s;%s;%s;%s;%s', sP1, sP2, sP3, sRA, sRB);
 }
 fclose(f);
 
@@ -74,22 +77,23 @@ fopen(sNom, 'w', f);
 sP1 = 'trafo;carpeta;barra_at;carpeta_at;barra_bt;carpeta_bt';
 sP2 = 'kv_barra_at;kv_barra_bt;unidades_paralelo;fuera_de_servicio;tap;tipo';
 sP3 = 'mva;kv_at;kv_bt;uk_pct;pcu_kw';
-fprintf(f, '%s;%s;%s', sP1, sP2, sP3);
+sRA = 'ruta_at;ruta_bt';
+fprintf(f, '%s;%s;%s;%s', sP1, sP2, sP3, sRA);
 S = AllRelevant('*.ElmTr2');
 for (o = S.First(); o; o = S.Next()) {
   p = o.GetParent();
-  sA = ''; sCA = ''; sB = ''; sCB = ''; kA = 0; kB = 0;
+  sRA = ''; sRB = ''; sRM = ''; sA = ''; sCA = ''; sB = ''; sCB = ''; kA = 0; kB = 0;
   c = o:bushv;
-  if (c) { b = c:cterm; if (b) { sA = b:loc_name; ca = b.GetParent(); sCA = ca:loc_name; kA = b:uknom; } }
+  if (c) { b = c:cterm; if (b) { sRA = b.GetFullName(); sA = b:loc_name; ca = b.GetParent(); sCA = ca:loc_name; kA = b:uknom; } }
   c = o:buslv;
-  if (c) { b = c:cterm; if (b) { sB = b:loc_name; ca = b.GetParent(); sCB = ca:loc_name; kB = b:uknom; } }
+  if (c) { b = c:cterm; if (b) { sRB = b.GetFullName(); sB = b:loc_name; ca = b.GetParent(); sCB = ca:loc_name; kB = b:uknom; } }
   sTip = ''; v1 = 0; v2 = 0; v3 = 0; v4 = 0; v5 = 0;
   t = o:typ_id;
   if (t) { sTip = t:loc_name; v1 = t:strn; v2 = t:utrn_h; v3 = t:utrn_l; v4 = t:uktr; v5 = t:pcutr; }
   sP1 = sprintf('%s;%s;%s;%s;%s;%s', o:loc_name, p:loc_name, sA, sCA, sB, sCB);
   sP2 = sprintf('%.3f;%.3f;%d;%d;%d;%s', kA, kB, o:ntnum, o:outserv, o:nntap, sTip);
   sP3 = sprintf('%.4f;%.4f;%.4f;%.6f;%.4f', v1, v2, v3, v4, v5);
-  fprintf(f, '%s;%s;%s', sP1, sP2, sP3);
+  fprintf(f, '%s;%s;%s;%s;%s', sP1, sP2, sP3, sRA, sRB);
 }
 fclose(f);
 
@@ -101,17 +105,18 @@ sP2 = 'barra_bt;carpeta_bt;kv_barra_at;kv_barra_mt;kv_barra_bt;unidades_paralelo
 sP3 = 'fuera_de_servicio;tipo;mva_at;mva_mt;mva_bt;kv_at';
 sP4 = 'kv_mt;kv_bt;uk_at_mt_pct;uk_mt_bt_pct;uk_bt_at_pct;pcu_at_mt_kw';
 sP5 = 'pcu_mt_bt_kw;pcu_bt_at_kw';
-fprintf(f, '%s;%s;%s;%s;%s', sP1, sP2, sP3, sP4, sP5);
+sRA = 'ruta_at;ruta_mt;ruta_bt';
+fprintf(f, '%s;%s;%s;%s;%s;%s', sP1, sP2, sP3, sP4, sP5, sRA);
 S = AllRelevant('*.ElmTr3');
 for (o = S.First(); o; o = S.Next()) {
   p = o.GetParent();
-  sA = ''; sCA = ''; sM = ''; sCM = ''; sB = ''; sCB = ''; kA = 0; kM = 0; kB = 0;
+  sRA = ''; sRB = ''; sRM = ''; sA = ''; sCA = ''; sM = ''; sCM = ''; sB = ''; sCB = ''; kA = 0; kM = 0; kB = 0;
   c = o:bushv;
-  if (c) { b = c:cterm; if (b) { sA = b:loc_name; ca = b.GetParent(); sCA = ca:loc_name; kA = b:uknom; } }
+  if (c) { b = c:cterm; if (b) { sRA = b.GetFullName(); sA = b:loc_name; ca = b.GetParent(); sCA = ca:loc_name; kA = b:uknom; } }
   c = o:busmv;
-  if (c) { b = c:cterm; if (b) { sM = b:loc_name; ca = b.GetParent(); sCM = ca:loc_name; kM = b:uknom; } }
+  if (c) { b = c:cterm; if (b) { sRM = b.GetFullName(); sM = b:loc_name; ca = b.GetParent(); sCM = ca:loc_name; kM = b:uknom; } }
   c = o:buslv;
-  if (c) { b = c:cterm; if (b) { sB = b:loc_name; ca = b.GetParent(); sCB = ca:loc_name; kB = b:uknom; } }
+  if (c) { b = c:cterm; if (b) { sRB = b.GetFullName(); sB = b:loc_name; ca = b.GetParent(); sCB = ca:loc_name; kB = b:uknom; } }
   sTip = ''; v1 = 0; v2 = 0; v3 = 0; v4 = 0; v5 = 0; v6 = 0; v7 = 0; v8 = 0; v9 = 0; v10 = 0; v11 = 0; v12 = 0;
   t = o:typ_id;
   if (t) {
@@ -126,23 +131,23 @@ for (o = S.First(); o; o = S.Next()) {
   sP3 = sprintf('%d;%s;%.4f;%.4f;%.4f;%.4f', o:outserv, sTip, v1, v2, v3, v4);
   sP4 = sprintf('%.4f;%.4f;%.6f;%.6f;%.6f;%.4f', v5, v6, v7, v8, v9, v10);
   sP5 = sprintf('%.4f;%.4f', v11, v12);
-  fprintf(f, '%s;%s;%s;%s;%s', sP1, sP2, sP3, sP4, sP5);
+  fprintf(f, '%s;%s;%s;%s;%s;%s;%s;%s', sP1, sP2, sP3, sP4, sP5, sRA, sRM, sRB);
 }
 fclose(f);
 
 ! ------------------------------------------------------------------ acoplamientos (interruptores entre barras)
 sNom = sprintf('%sacoplamientos.csv', sDir);
 fopen(sNom, 'w', f);
-fprintf(f, 'acoplamiento;carpeta;barra_a;carpeta_a;barra_b;carpeta_b;cerrado;fuera_de_servicio');
+fprintf(f, 'acoplamiento;carpeta;barra_a;carpeta_a;barra_b;carpeta_b;cerrado;fuera_de_servicio;ruta_a;ruta_b');
 S = AllRelevant('*.ElmCoup');
 for (o = S.First(); o; o = S.Next()) {
   p = o.GetParent();
-  sA = ''; sCA = ''; sB = ''; sCB = '';
+  sRA = ''; sRB = ''; sRM = ''; sA = ''; sCA = ''; sB = ''; sCB = '';
   c = o:bus1;
-  if (c) { b = c:cterm; if (b) { sA = b:loc_name; ca = b.GetParent(); sCA = ca:loc_name; } }
+  if (c) { b = c:cterm; if (b) { sRA = b.GetFullName(); sA = b:loc_name; ca = b.GetParent(); sCA = ca:loc_name; } }
   c = o:bus2;
-  if (c) { b = c:cterm; if (b) { sB = b:loc_name; ca = b.GetParent(); sCB = ca:loc_name; } }
-  fprintf(f, '%s;%s;%s;%s;%s;%s;%d;%d', o:loc_name, p:loc_name, sA, sCA, sB, sCB, o:on_off, o:outserv);
+  if (c) { b = c:cterm; if (b) { sRB = b.GetFullName(); sB = b:loc_name; ca = b.GetParent(); sCB = ca:loc_name; } }
+  fprintf(f, '%s;%s;%s;%s;%s;%s;%d;%d;%s;%s', o:loc_name, p:loc_name, sA, sCA, sB, sCB, o:on_off, o:outserv, sRA, sRB);
 }
 fclose(f);
 
