@@ -26,23 +26,30 @@ Estado al 2026-11-30. Ruta PowerFactory: [`POWERFACTORY.md`](POWERFACTORY.md). B
 - MM$/mes = Σ |Δ precio| × MW de inyección y retiro de las barras distintas a PN2604.
 - "Más cerca / más lejos" se cuenta solo entre las barras distintas a PN2604.
 
-**Tabla de trabajo: todas las metodologías × fuente de datos, contra PN2604** (1376 barras con resultado en las
-tres fuentes; desde `datos/resultados_por_barra.csv`; hoja "Tabla de trabajo" de `datos/minimo_camino_powerfactory.xlsx`).
-Cada celda: barras distintas a PN2604 / MM$/mes (neto, + sube) / barras con Δ ≥50 km más cerca · más lejos.
+**Tabla de trabajo: todas las metodologías, con ENT (actual → corregido) y con PowerFactory, contra PN2604**
+(1376 barras con resultado en las tres fuentes; desde `datos/resultados_por_barra.csv`; hoja "Tabla de trabajo" de
+`datos/minimo_camino_powerfactory.xlsx`). Δ = km a la troncal del método − km a la de PN2604.
 
-| Método | ENT actual: distintas / MM$ (neto) / Δ≥50 cerca·lejos | ENT corregido | PowerFactory |
-|---|---|---|---|
-| Actual, sin referir | 407 / 908 (+467) / 15·120 | 502 / 1218 (+468) / 28·160 | 206 / 379 (+194) / 16·27 |
-| Referido, X | 319 / 623 (-9) / 26·29 | 374 / 800 (-334) / 29·52 | 270 / 557 (-162) / 26·15 |
-| Referido, R | 319 / 573 (-59) / 26·26 | 356 / 854 (-291) / 29·53 | 270 / 557 (-162) / 26·15 |
-| Ref + trafo troncal, X | 246 / 515 (+14) / 27·18 | 259 / 613 (-96) / 31·20 | 237 / 487 (-86) / 15·17 |
-| Ref + trafo troncal, R | 234 / 516 (-40) / 27·19 | 260 / 613 (-101) / 31·17 | 273 / 524 (-125) / 27·15 |
-| **Ref + subestación, X** | 235 / 468 (-22) / 19·15 | 257 / 612 (-96) / 31·20 | **239 / 487 (-86) / 15·17** |
-| Ref + subestación, R | 225 / 488 (-57) / 19·18 | 256 / 610 (-99) / 31·17 | 275 / 525 (-124) / 27·15 |
+| Método | Datos | Distintas a PN2604 | Cambian al corregir (mismo método) | MM$/mes | Más cerca / más lejos | >100 km | Δ 50–100 km cerca / lejos | Δ >100 km cerca / lejos |
+|---|---|---|---|---|---|---|---|---|
+| PN2604 | — | 0 | — | 0 | — | 75 | — | — |
+| Actual, sin referir | ENT actual → corregido | 407 → 502 | 206 | 908 → 1218 | 53/307 → 58/392 | 159 → 152 | 9/52 → 22/100 | 6/68 → 6/60 |
+| Referido, X | ENT actual → corregido | 319 → 374 | 164 | 623 → 800 | 90/188 → 96/218 | 82 → 81 | 20/21 → 23/43 | 6/8 → 6/9 |
+| Referido, R | ENT actual → corregido | 319 → 356 | 173 | 573 → 854 | 92/186 → 94/202 | 79 → 83 | 20/18 → 23/45 | 6/8 → 6/8 |
+| Ref + trafo troncal, X | ENT actual → corregido | 246 → 259 | 170 | 515 → 613 | 62/136 → 98/101 | 74 → 72 | 21/10 → 25/12 | 6/8 → 6/8 |
+| Ref + trafo troncal, R | ENT actual → corregido | 234 → 260 | 155 | 516 → 613 | 85/121 → 100/98 | 72 → 72 | 21/11 → 25/9 | 6/8 → 6/8 |
+| Ref + subestación, X | ENT actual → corregido | 235 → 257 | 173 | 468 → 612 | 54/133 → 96/101 | 71 → 72 | 13/7 → 25/12 | 6/8 → 6/8 |
+| Ref + subestación, R | ENT actual → corregido | 225 → 256 | 158 | 488 → 610 | 77/120 → 96/98 | 71 → 72 | 13/10 → 25/9 | 6/8 → 6/8 |
+| Actual, sin referir | PowerFactory | 206 | — | 379 | 64/114 | 79 | 11/27 | 5/0 |
+| Referido, X | PowerFactory | 270 | — | 557 | 116/103 | 72 | 21/11 | 5/4 |
+| Referido, R | PowerFactory | 270 | — | 557 | 116/103 | 72 | 21/11 | 5/4 |
+| Ref + trafo troncal, X | PowerFactory | 237 | — | 487 | 80/109 | 73 | 10/13 | 5/4 |
+| Ref + trafo troncal, R | PowerFactory | 273 | — | 524 | 112/106 | 72 | 22/11 | 5/4 |
+| **Ref + subestación, X** | **PowerFactory** | **239** | **—** | **487** | **80/109** | **73** | **10/13** | **5/4** |
+| Ref + subestación, R | PowerFactory | 275 | — | 525 | 112/106 | 72 | 22/11 | 5/4 |
 
-- **Método actual con datos de PowerFactory: solo 206 barras distintas a PN2604** (contra 407 con el ENT). Buena parte de
-  la diferencia del código actual con PN2604 viene de los datos del ENT, no del método.
-- Con PowerFactory, Referido + subestación con X queda en 239, cerca del ENT actual (235), y el ENT corregido sube a 257.
+- **Método actual con datos de PowerFactory: solo 206 barras distintas a PN2604** (407 con el ENT). Buena parte de la
+  diferencia del código actual con PN2604 viene de los datos del ENT, no del método.
 - Corregir el ENT con los valores sugeridos aleja todos los métodos de PN2604 (PN2604 se calculó con datos viejos).
 - Trafo troncal y misma subestación dan casi lo mismo; con PowerFactory, R sale peor que X.
 - Las barras con Δ de 50 km o más se revisan una por una: hoja "Revisar ≥50 km".
