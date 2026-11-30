@@ -8,7 +8,7 @@
 !      salida, terminada en \ (por ejemplo C:\Github DiGsilent\Datos\). La carpeta debe existir.
 !   3. Crear un objeto DPL (ComDpl) en la carpeta Scripts, pegar este código y ejecutar.
 !
-! Salida: barras.csv, lineas.csv, trafos2.csv, trafos3.csv, acoplamientos.csv, info.csv
+! Salida: barras.csv, lineas.csv, trafos2.csv, trafos3.csv, acoplamientos.csv, cargas.csv, generadores.csv, info.csv
 ! Cada barra va con su ruta completa (única en el modelo) y con su carpeta (subestación o carpeta de la red), igual que en el
 ! Administrador de datos, para poder ubicarla sin ambigüedad.
 !
@@ -148,6 +148,48 @@ for (o = S.First(); o; o = S.Next()) {
   c = o:bus2;
   if (c) { b = c:cterm; if (b) { sRB = b.GetFullName(); sB = b:loc_name; ca = b.GetParent(); sCB = ca:loc_name; } }
   fprintf(f, '%s;%s;%s;%s;%s;%s;%d;%d;%s;%s', o:loc_name, p:loc_name, sA, sCA, sB, sCB, o:on_off, o:outserv, sRA, sRB);
+}
+fclose(f);
+
+! ------------------------------------------------------------------ cargas y generadores (para cruzar con el Base_Potencia)
+sNom = sprintf('%scargas.csv', sDir);
+fopen(sNom, 'w', f);
+fprintf(f, 'carga;barra;carpeta_barra;fuera_de_servicio;ruta_elemento;ruta_barra');
+S = AllRelevant('*.ElmLod');
+for (o = S.First(); o; o = S.Next()) {
+  sRA = ''; sRB = ''; sA = ''; sCA = '';
+  sRB = o.GetFullName();
+  c = o:bus1;
+  if (c) { b = c:cterm; if (b) { sRA = b.GetFullName(); sA = b:loc_name; ca = b.GetParent(); sCA = ca:loc_name; } }
+  fprintf(f, '%s;%s;%s;%d;%s;%s', o:loc_name, sA, sCA, o:outserv, sRB, sRA);
+}
+fclose(f);
+sNom = sprintf('%sgeneradores.csv', sDir);
+fopen(sNom, 'w', f);
+fprintf(f, 'generador;clase;barra;carpeta_barra;fuera_de_servicio;ruta_elemento;ruta_barra');
+S = AllRelevant('*.ElmSym');
+for (o = S.First(); o; o = S.Next()) {
+  sRA = ''; sRB = ''; sA = ''; sCA = '';
+  sRB = o.GetFullName();
+  c = o:bus1;
+  if (c) { b = c:cterm; if (b) { sRA = b.GetFullName(); sA = b:loc_name; ca = b.GetParent(); sCA = ca:loc_name; } }
+  fprintf(f, '%s;ElmSym;%s;%s;%d;%s;%s', o:loc_name, sA, sCA, o:outserv, sRB, sRA);
+}
+S = AllRelevant('*.ElmGenstat');
+for (o = S.First(); o; o = S.Next()) {
+  sRA = ''; sRB = ''; sA = ''; sCA = '';
+  sRB = o.GetFullName();
+  c = o:bus1;
+  if (c) { b = c:cterm; if (b) { sRA = b.GetFullName(); sA = b:loc_name; ca = b.GetParent(); sCA = ca:loc_name; } }
+  fprintf(f, '%s;ElmGenstat;%s;%s;%d;%s;%s', o:loc_name, sA, sCA, o:outserv, sRB, sRA);
+}
+S = AllRelevant('*.ElmPvsys');
+for (o = S.First(); o; o = S.Next()) {
+  sRA = ''; sRB = ''; sA = ''; sCA = '';
+  sRB = o.GetFullName();
+  c = o:bus1;
+  if (c) { b = c:cterm; if (b) { sRA = b.GetFullName(); sA = b:loc_name; ca = b.GetParent(); sCA = ca:loc_name; } }
+  fprintf(f, '%s;ElmPvsys;%s;%s;%d;%s;%s', o:loc_name, sA, sCA, o:outserv, sRB, sRA);
 }
 fclose(f);
 
