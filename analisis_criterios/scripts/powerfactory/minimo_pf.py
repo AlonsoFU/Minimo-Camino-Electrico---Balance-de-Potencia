@@ -88,7 +88,9 @@ def metr(a, ref=PN, solo=None):
     ch = a[a != r_]; mm = sum(abs(precio.get(ch[b], 0) - precio.get(r_[b], 0)) * MW.get(b, 0) for b in ch.index) / 1000
     dk = pd.Series({b: km(src(b), ch[b]) - km(src(b), r_[b]) for b in ch.index}, dtype=float)
     k100 = pd.Series({b: km(src(b), a[b]) for b in a.index}, dtype=float)
-    return {'barras con resultado': len(a), 'distintas a PN2604': len(ch), 'MM$/mes': round(mm), 'más cerca': int((dk < -5).sum()), 'más lejos': int((dk > 5).sum()), '>100 km': int((k100 > 100).sum())}
+    return {'barras con resultado': len(a), 'distintas a PN2604': len(ch), 'MM$/mes': round(mm), 'más cerca': int((dk < -5).sum()), 'más lejos': int((dk > 5).sum()), '>100 km': int((k100 > 100).sum()),
+            'Δ 50–100 km más cerca': int(dk.between(-100, -50, inclusive='left').sum()), 'Δ 50–100 km más lejos': int(dk.between(50, 100, inclusive='right').sum()),
+            'Δ >100 km más cerca': int((dk < -100).sum()), 'Δ >100 km más lejos': int((dk > 100).sum())}
 if __name__ == '__main__':
     out, S = [], {}
     for modo in ['X', 'Z']:

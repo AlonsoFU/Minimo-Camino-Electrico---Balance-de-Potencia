@@ -26,6 +26,28 @@ Estado al 2026-11-20. El detalle está en `docs/HANDOFF.md` §4k–§4l.
 - MM$/mes = Σ |Δ precio| × MW de inyección y retiro de las barras distintas a PN2604.
 - "Más cerca / más lejos" se cuenta solo entre las barras distintas a PN2604.
 
+**Misma comparación con PowerFactory y con la diferencia de distancia por barra** (1.379 barras con resultado en
+ambas fuentes; Δ = km a la troncal del método − km a la de PN2604; `datos/minimo_camino_powerfactory.xlsx`):
+
+| Método | Distintas a PN2604 | MM$/mes | Δ 50–100 km más cerca / más lejos | Δ >100 km más cerca / más lejos |
+|---|---|---|---|---|
+| ENT, código actual | 407 | 908 | 9 / 52 | 6 / 68 |
+| ENT, Referido X | 319 | 623 | 20 / 21 | 6 / 8 |
+| ENT, Ref+Sub X | 235 | 468 | 13 / 7 | 6 / 8 |
+| ENT, Ref+Sub \|Z\| | 225 | 488 | 13 / 10 | 6 / 8 |
+| PowerFactory, Referido X | 272 | 557 | 21 / 13 | 5 / 4 |
+| **PowerFactory, Ref+Sub X** | **239** | **487** | **10 / 13** | **5 / 4** |
+| PowerFactory, Ref+Sub \|Z\| | 277 | 525 | 22 / 13 | 5 / 4 |
+
+- **Las barras con Δ de 50 km o más se revisan una por una:** hoja "Revisar ≥50 km", con 60 barras (PowerFactory
+  o ENT). Cada una trae su troncal en PN2604, PowerFactory y ENT, los km, los MW, la plata, un motivo preliminar
+  y columnas para marcar.
+- Motivos preliminares:
+  - 10 son PN2604 lejana y el método cerca.
+  - 10 son PowerFactory y ENT coinciden entre sí.
+  - 1 es coordenada mala (#309).
+  - 39 están por revisar.
+
 **Qué decir:**
 - Referir y unir la subestación troncal es lo que más acerca el resultado a lo vigente: unas 250 barras distintas,
   contra 422 del código actual.

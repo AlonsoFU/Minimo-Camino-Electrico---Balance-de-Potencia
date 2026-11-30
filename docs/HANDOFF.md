@@ -912,6 +912,10 @@ variantes.
     - 4 son PF lejanas: Kallpa, Jadresic 220/500 y Cumbres 500 → Cardones (el ENT también; PN2604 →
       D.Almagro).
 
+    **Lista de trabajo ≥50 km** (dueño: "50 para adelante hay que analizarlas una a una"): hoja "Revisar ≥50 km" de
+    `minimo_camino_powerfactory.xlsx` (`revisar_50.py`), con 60 barras. La tabla de comparación (hoja Comparación y
+    `LOGICA.md` §2) lleva ahora las columnas Δ 50–100 km y Δ >100 km, más cerca y más lejos.
+
     Las 18 de PowerFactory: un grupo Ancoa → Charrúa (Parral, Cauquenes, La Vega, Retiro, S.Gregorio; 100–136
     km, ~4 MM$/mes) y 3 errores de ubicación (Nahuelbuta 23 → L.Vilos, T.San Joaquín 110 → C.Chena, Damascal 110 →
     Nogales).
