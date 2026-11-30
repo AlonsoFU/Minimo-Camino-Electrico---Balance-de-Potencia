@@ -834,11 +834,14 @@ variantes.
       Mejillones 110). Por eso solo llenan barras sin ubicación (26, entre ellas **Cautín 220 = S/E Nueva Temuco**)
       y reemplazan 4 que venían por nombre.
     - Usarlas para reemplazar la topología empeoraba el resultado (movía la troncal Candelaria a otra sección).
-    - Los generadores quedan pendientes: falta la hoja 05 del Balance (clave → barra).
-  - **Resultado vigente** (1.389 barras comunes, ENT → PowerFactory):
-    - Referido X: 321 → 280 distintas a PN2604; 611 → 593 MM$/mes; 84 → 81 a >100 km.
-    - Ref + subestación X: 234 → 245; 456 → 523; 71 → 80.
-    - Ref + subestación |Z|: 227 → 282; 476 → 561.
+    - **Generadores** (`generadores_bp.py`): PF → Base_Potencia hoja 02 (Nombre DS → clave) → Balance 2610 def hoja
+      05 (clave → barra). 1.402 de 1.414 cruzan y ubican 493 barras (138 que las cargas no cubrían). Con cargas y
+      generadores: 811 barras, que confirman la topología en 526, llenan 27 y reemplazan 5 que venían por nombre.
+      El resultado casi no cambia (abajo).
+  - **Resultado vigente** (1.390 barras comunes, ENT → PowerFactory):
+    - Referido X: 322 → 281 distintas a PN2604; 625 → 607 MM$/mes; 85 → 82 a >100 km.
+    - Ref + subestación X: 235 → 246; 470 → 537; 72 → 81.
+    - Ref + subestación |Z|: 228 → 283; 490 → 575.
     - En las 1.196 ubicadas por topología, Ref + subestación X da 191 → 188 distintas y 246 → 297 MM$/mes.
   - Las rutas de la exportación incluyen el usuario de PowerFactory: los CSV no se suben al repo.
 
