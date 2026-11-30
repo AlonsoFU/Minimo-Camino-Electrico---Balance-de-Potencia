@@ -48,7 +48,7 @@ sNom = sprintf('%slineas.csv', sDir);
 fopen(sNom, 'w', f);
 sP1 = 'linea;carpeta;barra_a;carpeta_a;barra_b;carpeta_b';
 sP2 = 'kv;largo_km;circuitos_paralelo;fuera_de_servicio;R1_ohm;X1_ohm';
-sP3 = 'tipo;tipo_r_ohm_km;tipo_x_ohm_km';
+sP3 = 'tipo';
 fprintf(f, '%s;%s;%s', sP1, sP2, sP3);
 S = AllRelevant('*.ElmLne');
 for (o = S.First(); o; o = S.Next()) {
@@ -58,12 +58,12 @@ for (o = S.First(); o; o = S.Next()) {
   if (c) { b = c:cterm; if (b) { sA = b:loc_name; ca = b.GetParent(); sCA = ca:loc_name; kA = b:uknom; } }
   c = o:bus2;
   if (c) { b = c:cterm; if (b) { sB = b:loc_name; ca = b.GetParent(); sCB = ca:loc_name; } }
-  sTip = ''; v1 = 0; v2 = 0;
-  t = o:typ_id;
-  if (t) { sTip = t:loc_name; v1 = t:rline; v2 = t:xline; }
+  sTip = '';
+  t = o:typ_id;   ! puede ser TypLne, TypTow, TypGeo o TypCabsys: solo se usa el nombre
+  if (t) { sTip = t:loc_name; }
   sP1 = sprintf('%s;%s;%s;%s;%s;%s', o:loc_name, p:loc_name, sA, sCA, sB, sCB);
   sP2 = sprintf('%.3f;%.6f;%d;%d;%.8f;%.8f', kA, o:dline, o:nlnum, o:outserv, o:R1, o:X1);
-  sP3 = sprintf('%s;%.8f;%.8f', sTip, v1, v2);
+  sP3 = sTip;
   fprintf(f, '%s;%s;%s', sP1, sP2, sP3);
 }
 fclose(f);
