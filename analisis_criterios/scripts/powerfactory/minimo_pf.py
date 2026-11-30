@@ -11,7 +11,7 @@ TRON = sorted(set(E.PN2604)); sub_tr = {t: E.subsistema.get(t, 'S1') for t in TR
 nodo = H.nodo.to_dict()
 # tramos con identidad de trafo y subestación
 TRAMOS['id'] = TRAMOS.clase + '|' + TRAMOS.nombre
-def sub_nodo(n): return sub_de.get(n, n[0]) if n and n[0] != '_estrella_' else None
+def sub_nodo(n): return sub_de.get(n)
 subs_tr = collections.defaultdict(set)
 for r in TRAMOS[TRAMOS.clase != 'linea'].itertuples():
     for n in (r.na, r.nb):
@@ -20,7 +20,7 @@ for r in TRAMOS[TRAMOS.clase != 'linea'].itertuples():
 toca_tr = collections.defaultdict(set)
 for r in TRAMOS[TRAMOS.clase != 'linea'].itertuples():
     for n in (r.na, r.nb):
-        if n[0] != '_estrella_': toca_tr[r.id].add(n)
+        toca_tr[r.id].add(n)
 def grafo(modo, cero=frozenset()):
     """aristas agregadas por par de nodos: paralelos 1/Xeq (X) o en complejo (|Z|)"""
     acc = collections.defaultdict(complex)
@@ -41,7 +41,8 @@ def correr(modo, regla):
         if regla == 'ref': G = base
         else:
             st = sub_nodo(nt)
-            cero = {i for i, ns in toca_tr.items() if nt in ns} if regla == 'TT' else {i for i, ss in subs_tr.items() if st in ss}
+            tt = {i for i, ns in toca_tr.items() if nt in ns}
+            cero = tt if (regla == 'TT' or st is None) else tt | {i for i, ss in subs_tr.items() if st in ss}
             G = grafo(modo, frozenset(cero))
         if nt not in G: continue
         dist[t] = nx.single_source_dijkstra_path_length(G, nt, weight='w')

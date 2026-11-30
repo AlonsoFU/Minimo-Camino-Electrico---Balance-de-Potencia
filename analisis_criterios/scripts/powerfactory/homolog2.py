@@ -3,11 +3,11 @@ exec(open('homolog_funcs.py').read())
 exec(open('red_pf.py').read().split("if __name__")[0])
 E = pd.read_pickle('/home/user/Minimo-Camino-Electrico---Balance-de-Potencia/analisis_criterios/datos/criterios_ev.pkl')
 cand = collections.defaultdict(set)
-for f, n, v in zip(BAR.carpeta, BAR.barra, BAR.kv):
+for f, n, v, k in zip(BAR.carpeta, BAR.barra, BAR.kv, BAR.k):
     if pd.isna(v): continue
     for s in (f, n):
         for x in formas_pf(norm_pf(s)):
-            if len(x) >= 3: cand[(x, round(v, 2))].add((f, n))
+            if len(x) >= 3: cand[(x, round(v, 2))].add(k)
 idx = collections.defaultdict(list)
 def tri(s): return {s[i:i + 3] for i in range(len(s) - 2)} if len(s) > 2 else {s}
 for (x, v), refs in cand.items(): idx[v].append((x, tri(x), refs))
@@ -31,7 +31,7 @@ def buscar(b, tope=0.04):
     cnt = collections.Counter(raiz(x) for x in refs)
     nodo = max(cnt, key=lambda n: (cnt[n], grado.get(n, 0)))
     otros = len([n for n in cnt if grado.get(n, 0) > 0 and n != nodo])
-    return nodo, round(m, 3), otros, ' | '.join(sorted({f for f, _ in refs})[:3])
+    return nodo, round(m, 3), otros, ' | '.join(sorted({carpeta_de[x] for x in refs})[:3])
 objetivo = sorted(set(E.barra) | set(E.PN2604))
 rows = []
 for b in objetivo:
