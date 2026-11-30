@@ -893,7 +893,7 @@ variantes.
     - Red, igual que el ENT: Cochrane → Encuentro, Cumbres 500 → Cardones, L.Changos 500 → Crucero, Jadresic
       y Kallpa → Cardones (PN2604: D.Almagro; con radio 200 km, D.Almagro).
     - Distancia (PF Ref+Sub X): 239 distintas a PN2604, 487 MM$/mes, 956 (69 %) en la más cercana; 11 barras
-      >100 km más lejos (PN2604: 11) y 4 >200 km (PN2604: 8).
+      >100 km más lejos (PN2604: 11; 6 son las mismas) y 4 >200 km (PN2604: 8).
 
     Las 18 de PowerFactory: un grupo Ancoa → Charrúa (Parral, Cauquenes, La Vega, Retiro, S.Gregorio; 100–136
     km, ~4 MM$/mes) y 3 errores de ubicación (Nahuelbuta 23 → L.Vilos, T.San Joaquín 110 → C.Chena, Damascal 110 →
@@ -926,6 +926,7 @@ variantes.
 
 - #307: mínimo camino con los datos del modelo PowerFactory en vez del ENT.
 - #308: completar la minuta con la metodología referida y la revisión de datos.
+- #309: coordenadas erróneas en `conversor_coordenadas_Nodos.xlsx` (S.Codegua, Tap Loma Alta, Sol del Desierto, Los Ángeles 44).
 
 ## 6. Pendientes / ofrecidos (sin confirmar por el dueño)
 
