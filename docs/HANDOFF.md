@@ -875,16 +875,25 @@ variantes.
     - Radio 100 km: 243 distintas, 578 MM$/mes; 41 barras a >100 km (contra 74).
     - PN2604: 976 (71 %) en la más cercana; 12 barras >100 km más lejos.
 
-    **Barras a >100 km más lejos que la troncal más cercana** (PF Ref+Sub X, 12 casos; `investigar.py`, con el camino):
-    - Coordenadas malas en `conversor_coordenadas_Nodos.xlsx` (la asignación está bien y coincide con ENT y
-      PN2604): S.Codegua 110/66 (sale a 7.377 km), Tap Loma Alta 220 (queda cerca de Hualpén, pero está en el
-      Maule) y Sol del Desierto 220 (queda cerca de Cardones, pero está en María Elena). Ojo: con malas
-      coordenadas el radio empeora el resultado (Tap Loma Alta pasa de Ancoa a Charrúa).
-    - Ubicación mala en PowerFactory: Esperanza 23 (quedó en Esperanza 220 de Sierra Gorda) y T.San Joaquín 110
-      (quedó en San Joaquín de Santiago; es la de Coquimbo, como en #288).
-    - Resultado de la red, igual que con el ENT: Cochrane 220 → Encuentro (también PN2604), Cumbres 500 →
-      Cardones, L.Changos 500 → Crucero por Kimal, Jadresic 220/500 y Kallpa 220 → Cardones (PN2604 las da a
-      D.Almagro; con radio 200 km quedan en D.Almagro).
+    **Sustitutas del ENT** (`ajuste_sustitutas.py`): el ENT simplifica, y 116 barras que no tiene usan una
+    sustituta (otra tensión u otra subestación). En PowerFactory esas barras existen.
+    - Las 49 con nombre propio de confianza alta se ubican por su nombre: Antuco 13 (antes Antuco 220), Los
+      Olmos (antes Mulchén), T.San Joaquín 110 (ahora la de Coquimbo; antes Santiago, #288), Kallpa (antes
+      Jadresic), Futuro (antes Andes) y otras.
+    - Manuales: S.Codegua 110/66 (antes A.Jahuel/Graneros) y Sol del Desierto (antes María Elena).
+    - Esperanza 23 queda sin ubicar: hay 4 Esperanza en el modelo; probablemente La Esperanza 23 de Charrúa
+      (PN2604 la da a Charrúa). Confirmar.
+    **Lejanas que quedan** (`investigar.py`):
+    - Coordenadas malas en el conversor; la asignación coincide con ENT y PN2604, o es coherente:
+      - S.Codegua: longitud +18, fuera de Chile.
+      - Tap Loma Alta: está en el Maule, no en Hualpén.
+      - Sol del Desierto: está en el norte, no en Copiapó.
+      - Los Ángeles 44: es la de Aconcagua, por la línea Chagres–Los Ángeles 44 kV. PN2604 la da a Quillota;
+        la sustituta del ENT era la de Biobío.
+    - Red, igual que el ENT: Cochrane → Encuentro, Cumbres 500 → Cardones, L.Changos 500 → Crucero, Jadresic
+      y Kallpa → Cardones (PN2604: D.Almagro; con radio 200 km, D.Almagro).
+    - Distancia (PF Ref+Sub X): 239 distintas a PN2604, 487 MM$/mes, 956 (69 %) en la más cercana; 11 barras
+      >100 km más lejos (PN2604: 11) y 4 >200 km (PN2604: 8).
 
     Las 18 de PowerFactory: un grupo Ancoa → Charrúa (Parral, Cauquenes, La Vega, Retiro, S.Gregorio; 100–136
     km, ~4 MM$/mes) y 3 errores de ubicación (Nahuelbuta 23 → L.Vilos, T.San Joaquín 110 → C.Chena, Damascal 110 →
