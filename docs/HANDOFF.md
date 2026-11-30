@@ -855,6 +855,18 @@ variantes.
     | Nuevas a >100 km | 18 | 7 |
     | Fuera de zona | 0 | 6 |
 
+    **Distancia geográfica** a la troncal asignada (1.378 barras; "más cercana" = troncal más cercana en línea recta
+    del mismo subsistema y zona):
+
+    | Método | km promedio | km mediana | >100 km | = más cercana | >50 km más lejos que la más cercana |
+    |---|---|---|---|---|---|
+    | PN2604 | 50,0 | 28,6 | 76 | 971 | 68 |
+    | ENT código actual | 61,1 | 32,9 | 159 | 773 | 182 |
+    | ENT Ref+Sub X | 52,8 | 31,6 | 71 | 870 | 63 |
+    | PF Ref+Sub X | 50,6 | 31,6 | 75 | 957 | 69 |
+    | PF Referido X | 49,8 | 30,4 | 76 | 987 | 59 |
+    | Geográfica más cercana | 41,3 | 21,9 | 42 | 1.378 | 0 |
+
     Las 18 de PowerFactory: un grupo Ancoa → Charrúa (Parral, Cauquenes, La Vega, Retiro, S.Gregorio; 100–136
     km, ~4 MM$/mes) y 3 errores de ubicación (Nahuelbuta 23 → L.Vilos, T.San Joaquín 110 → C.Chena, Damascal 110 →
     Nogales).
