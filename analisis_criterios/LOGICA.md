@@ -26,34 +26,41 @@ Estado al 2026-11-30. Ruta PowerFactory: [`POWERFACTORY.md`](POWERFACTORY.md). B
 - MM$/mes = Σ |Δ precio| × MW de inyección y retiro de las barras distintas a PN2604.
 - "Más cerca / más lejos" se cuenta solo entre las barras distintas a PN2604.
 
-**Tabla de trabajo: todos los métodos, con ENT (actual → corregido) y con PowerFactory, contra PN2604**
+**Tabla de trabajo: todos los métodos, con ENT (datos actuales y corregidos) y con PowerFactory, contra PN2604**
 (1376 barras con resultado en las tres fuentes; desde `datos/resultados_por_barra.csv`; hoja "Tabla de trabajo" de
 `datos/minimo_camino_powerfactory.xlsx`).
 
-| Método | Magnitud | Datos | Barras con troncal distinta a PN2604 | Barras que cambian de troncal al corregir el ENT | MM$/mes movidos (Σ \|Δ precio\| × MW, sin signo) | Distintas: troncal más cerca / más lejos que la de PN2604 (±5 km) | Distintas: troncal ≥50 km más cerca / más lejos que la de PN2604 | Barras a >100 km de su troncal |
+| Fuente de datos | Método | Magnitud | Barras con troncal distinta a PN2604 | Barras que cambian de troncal respecto al ENT con datos actuales | MM$/mes movidos (Σ \|Δ precio\| × MW, sin signo) | Distintas: troncal más cerca / más lejos que la de PN2604 (±5 km) | Distintas: troncal ≥50 km más cerca / más lejos que la de PN2604 | Barras a >100 km de su troncal |
 |---|---|---|---|---|---|---|---|---|
 | PN2604 (vigente) | — | — | — | — | — | — | — | 75 |
-| Actual, sin referir | X | ENT actual → corregido | 407 → 502 | 206 | 908 → 1218 | 53/307 → 58/392 | 15/120 → 28/160 | 159 → 152 |
-| Referido | X | ENT actual → corregido | 319 → 374 | 164 | 623 → 800 | 90/188 → 96/218 | 26/29 → 29/52 | 82 → 81 |
-| Referido | \|Z\| | ENT actual → corregido | 319 → 356 | 173 | 573 → 854 | 92/186 → 94/202 | 26/26 → 29/53 | 79 → 83 |
-| Ref + trafo troncal | X | ENT actual → corregido | 246 → 259 | 170 | 515 → 613 | 62/136 → 98/101 | 27/18 → 31/20 | 74 → 72 |
-| Ref + trafo troncal | \|Z\| | ENT actual → corregido | 234 → 260 | 155 | 516 → 613 | 85/121 → 100/98 | 27/19 → 31/17 | 72 → 72 |
-| Ref + subestación | X | ENT actual → corregido | 235 → 257 | 173 | 468 → 612 | 54/133 → 96/101 | 19/15 → 31/20 | 71 → 72 |
-| Ref + subestación | \|Z\| | ENT actual → corregido | 225 → 256 | 158 | 488 → 610 | 77/120 → 96/98 | 19/18 → 31/17 | 71 → 72 |
-| Actual, sin referir | X | PowerFactory | 206 | — | 379 | 64/114 | 16/27 | 79 |
-| Referido | X | PowerFactory | 270 | — | 557 | 116/103 | 26/15 | 72 |
-| Referido | \|Z\| | PowerFactory | 270 | — | 557 | 116/103 | 26/15 | 72 |
-| Ref + trafo troncal | X | PowerFactory | 237 | — | 487 | 80/109 | 15/17 | 73 |
-| Ref + trafo troncal | \|Z\| | PowerFactory | 273 | — | 524 | 112/106 | 27/15 | 72 |
-| **Ref + subestación** | **X** | **PowerFactory** | **239** | **—** | **487** | **80/109** | **15/17** | **73** |
-| Ref + subestación | \|Z\| | PowerFactory | 275 | — | 525 | 112/106 | 27/15 | 72 |
+| ENT, datos actuales | Actual, sin referir | X | 407 | — | 908 | 53/307 | 15/120 | 159 |
+| ENT, datos actuales | Referido | X | 319 | — | 623 | 90/188 | 26/29 | 82 |
+| ENT, datos actuales | Referido | \|Z\| | 319 | — | 573 | 92/186 | 26/26 | 79 |
+| ENT, datos actuales | Ref + trafo troncal | X | 246 | — | 515 | 62/136 | 27/18 | 74 |
+| ENT, datos actuales | Ref + trafo troncal | \|Z\| | 234 | — | 516 | 85/121 | 27/19 | 72 |
+| ENT, datos actuales | Ref + subestación | X | 235 | — | 468 | 54/133 | 19/15 | 71 |
+| ENT, datos actuales | Ref + subestación | \|Z\| | 225 | — | 488 | 77/120 | 19/18 | 71 |
+| ENT, datos corregidos | Actual, sin referir | X | 502 | 206 | 1218 | 58/392 | 28/160 | 152 |
+| ENT, datos corregidos | Referido | X | 374 | 164 | 800 | 96/218 | 29/52 | 81 |
+| ENT, datos corregidos | Referido | \|Z\| | 356 | 173 | 854 | 94/202 | 29/53 | 83 |
+| ENT, datos corregidos | Ref + trafo troncal | X | 259 | 170 | 613 | 98/101 | 31/20 | 72 |
+| ENT, datos corregidos | Ref + trafo troncal | \|Z\| | 260 | 155 | 613 | 100/98 | 31/17 | 72 |
+| ENT, datos corregidos | Ref + subestación | X | 257 | 173 | 612 | 96/101 | 31/20 | 72 |
+| ENT, datos corregidos | Ref + subestación | \|Z\| | 256 | 158 | 610 | 96/98 | 31/17 | 72 |
+| PowerFactory | Actual, sin referir | X | 206 | — | 379 | 64/114 | 16/27 | 79 |
+| PowerFactory | Referido | X | 270 | — | 557 | 116/103 | 26/15 | 72 |
+| PowerFactory | Referido | \|Z\| | 270 | — | 557 | 116/103 | 26/15 | 72 |
+| PowerFactory | Ref + trafo troncal | X | 237 | — | 487 | 80/109 | 15/17 | 73 |
+| PowerFactory | Ref + trafo troncal | \|Z\| | 273 | — | 524 | 112/106 | 27/15 | 72 |
+| **PowerFactory** | **Ref + subestación** | **X** | **239** | **—** | **487** | **80/109** | **15/17** | **73** |
+| PowerFactory | Ref + subestación | \|Z\| | 275 | — | 525 | 112/106 | 27/15 | 72 |
 
 Cómo leerla:
-- **Flechas (filas del ENT):** resultado con los datos actuales del ENT → con los datos corregidos (los tramos que difieren,
-  al valor sugerido de la validación ENT–CNE–Infotécnica).
+- **Tres bloques de datos:** ENT tal como está, ENT con los tramos corregidos (los que difieren de CNE o Infotécnica, al
+  valor sugerido de la validación) y PowerFactory. Mismos métodos en cada bloque.
 - **X** = solo reactancia; **|Z|** = impedancia, con R y X.
-- **Barras que cambian de troncal al corregir el ENT:** cuántas barras quedan con otra troncal en el mismo método al pasar de
-  datos actuales a corregidos.
+- **Barras que cambian de troncal respecto al ENT con datos actuales:** solo en el bloque corregido; cuántas barras cambian
+  de troncal por corregir los datos, con el mismo método.
 - **MM$/mes movidos:** Σ |Δ precio| × MW de inyección y retiro de las barras con troncal distinta a PN2604. Es en valor
   absoluto: mide cuánta plata cambia de precio, no si sube o baja.
 - **Más cerca / más lejos:** entre las barras distintas, cuántas quedan con una troncal más cerca (o más lejos) de la barra que

@@ -15,11 +15,11 @@ wb = load_workbook(X); az = PatternFill('solid', fgColor='30849B'); am = Pattern
 for n in ['Tabla de trabajo', 'Revisar ≥50 km', 'Distancia vs PN2604', 'Distancia']:
     ws = wb[n]
     for c in ws[1]: c.font = Font(bold=True, color='FFFFFF'); c.fill = az; c.alignment = Alignment(wrap_text=True, vertical='center')
-    ws.row_dimensions[1].height = 75; ws.freeze_panes = 'C2' if n == 'Tabla de trabajo' else 'B2'
+    ws.row_dimensions[1].height = 75; ws.freeze_panes = 'D2' if n == 'Tabla de trabajo' else 'B2'
     for col in ws.columns: ws.column_dimensions[col[0].column_letter].width = max(9, min(40, max(len(str(v.value or '')) for v in col[1:] or [col[0]]) + 2))
 ws = wb['Tabla de trabajo']; n = ws.max_row + 2
 for i, t in enumerate([f'Barras con resultado en las tres fuentes ({T.attrs.get("n", "")}). Desde datos/resultados_por_barra.csv.',
-                       '"a → b" en las filas del ENT = resultado con los datos actuales del ENT → con los datos corregidos (tramos que difieren, al valor sugerido de la validación ENT–CNE–Infotécnica).',
+                       'ENT, datos corregidos = los tramos del ENT que difieren de CNE o Infotécnica, al valor sugerido de la validación ENT–CNE–Infotécnica. "Barras que cambian de troncal" compara ese bloque con el de datos actuales, mismo método.',
                        'X = solo reactancia. |Z| = impedancia, con R y X (paralelos combinados en complejo).',
                        'MM$/mes movidos = Σ |Δ precio| × MW de inyección y retiro de las barras con troncal distinta a PN2604; en valor absoluto, no dice si sube o baja.',
                        'Más cerca / más lejos: entre las barras distintas, cuántas quedan con una troncal más cerca (o más lejos) de la barra que la de PN2604, por más de 5 km (o por 50 km o más).',
