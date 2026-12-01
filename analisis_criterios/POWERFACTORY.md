@@ -127,8 +127,9 @@ PN2604, con la diferencia de distancia por barra. Lo principal, sobre 1.376 barr
 
 - La diferencia entre fuentes es sobre todo dato, no topología.
 - Caso mayor, Santiago oriente: el trafo Los Almendros 220/110 tiene 38,0 Ω en el ENT (el patrón ×3), 12,7 Ω en la
-  validación y 12,7 Ω en PowerFactory. Con el valor corregido, La Reina, Apoquindo, Los Dominicos, A. de Córdova, Andes y
-  Vitacura dejan C.Navia y pasan a A.Jahuel, igual que con PowerFactory (+107 MM$/mes para `SUM_CHILECTRA_R_C`).
+  validación y 12,7 Ω en PowerFactory. Con el valor corregido, La Reina, Apoquindo, Los Dominicos, A. de Córdova y Andes
+  dejan C.Navia y pasan a A.Jahuel, igual que con PowerFactory (Vitacura también deja C.Navia: A.Jahuel con el ENT
+  corregido, Polpaico con PowerFactory, casi empate). Para `SUM_CHILECTRA_R_C` son +107 MM$/mes con PowerFactory.
 - **Casi empates** (margen < 5 % entre la primera y la segunda troncal): 30 % de las barras con PowerFactory (22 % de los
   MW) y 47 % con el ENT (43 % de los MW). En esas barras un cambio menor de un dato cambia la troncal.
 - Sin explicar (12): Altonorte, El Negro, Antofagasta y Negra (PowerFactory = PN2604 = Atacama; ENT = O'Higgins); Zaldívar

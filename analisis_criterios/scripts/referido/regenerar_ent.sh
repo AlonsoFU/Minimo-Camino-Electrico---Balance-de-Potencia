@@ -5,4 +5,4 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 mkdir -p /tmp/claude-0/-home-user/aef6561c-d05e-5d6f-b069-1de59162b42e/scratchpad/c3
-for f in banco.py con_r.py subest_niveles.py decisivos.py matriz_ent.py; do echo "== $f"; python3 "$f" > /dev/null; done
+for f in banco.py con_r.py subest_niveles.py decisivos.py matriz_ent.py margen_ent.py; do echo "== $f"; python3 "$f" > /dev/null; done
