@@ -9,8 +9,9 @@ from openpyxl.styles import Alignment, Font, PatternFill
 
 from config import DATOS
 
+exec(open('minimo_pf.py').read().split("\nif __name__ == '__main__'")[0])   # red, troncales y subsistemas
+
 R = pd.read_csv(DATOS / 'resultados_por_barra.csv', index_col='barra', encoding='utf-8-sig')
-H = pd.read_pickle('homolog2.pkl').set_index('barra')
 s = R[R['PF Ref+Sub X'].isna()].assign(mw=R['MW iny+ret'].fillna(0)).sort_values('mw', ascending=False)
 
 
@@ -28,6 +29,21 @@ L = pd.DataFrame({
     'Por qué no se usó': s['Ubicación en PF (cómo)'].fillna('sin ubicar').values,
     'Candidato por nombre en PowerFactory': [corto(H.nodo.get(b)) for b in s.index],
     'Puntaje del nombre (0 a 1)': [H.puntaje.get(b) for b in s.index]})
+# qué troncal daría PowerFactory si la barra estuviera en el candidato (distancias de margen_pf.py)
+dist = pd.read_pickle('dist_pf_ms.pkl'); _barras = set(BAR.k)
+
+
+def con_candidato(b):
+    n = H.nodo.get(b)
+    if not isinstance(n, str):
+        return ''
+    n = raiz(n) if n in _barras else n
+    op = sorted((round(d[n], 9), t) for t, d in dist.items() if sub_tr[t] == E.subsistema[b] and n in d)
+    return op[0][1] if op else 'sin camino a una troncal'
+
+
+L['Troncal que daría PowerFactory con el candidato'] = [con_candidato(b) for b in L.Barra]
+L['¿Coincide con PN2604?'] = ['' if not t else ('Sí' if t == p else 'No') for t, p in zip(L['Troncal que daría PowerFactory con el candidato'], L['Troncal PN2604'])]
 L['¿El candidato es correcto? (Sí/No)'] = ''
 L['Ubicación correcta en PowerFactory (si no)'] = ''
 L['Comentario'] = ''
@@ -47,6 +63,7 @@ for i, t in enumerate([
         f'{len(L)} barras sin resultado con PowerFactory; {int((L["MW iny+ret"] > 0).sum())} tienen MW '
         f'({L["MW iny+ret"].sum():.0f} MW). Ordenadas por MW.',
         'Llenar las columnas amarillas: con la ubicación confirmada se agregan a la tabla de ubicación y entran al cálculo.',
+        'Si el candidato da otra troncal que PN2604 y que el ENT, lo más probable es que sea un homónimo de otra zona.',
         'Mientras no se confirmen, usar el resultado del ENT como respaldo para estas barras.']):
     ws.cell(n + i, 1, t).font = Font(italic=True, color='5B7083')
 wb.save(X)

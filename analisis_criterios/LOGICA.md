@@ -129,14 +129,15 @@ sus efectos (las zonas son independientes entre sí).
   - casos #287, #288 y Tap Pulelfu;
   - cuál es Esperanza 23 (probable: La Esperanza 23 de Charrúa).
 - **Minuta por completar** (#308): metodología propuesta, tabla de trabajo, revisión de datos y recomendación de fuente.
-- **PowerFactory** (#307): revisar la lista ≥50 km; guardar la ubicación de barras como tabla mantenida; separar el
-  efecto de la topología del efecto del dato.
+- **PowerFactory** (#307): revisar las 22 barras ≥50 km sin motivo; guardar la ubicación de barras como tabla mantenida.
   - Confirmar la ubicación de las 66 barras sin resultado con PowerFactory (15 con MW, 243 MW; 13 sin candidato y el resto
     con candidato por nombre descartado por prudencia): `datos/barras_sin_ubicar_powerfactory.xlsx`. Mientras tanto, para
     esas barras vale el resultado del ENT.
-  - Revisar Santiago oriente: con Ref+Sub X, PowerFactory pasa 14 barras de `SUM_CHILECTRA_R_C` (La Reina, Apoquindo,
-    Santa Raquel, Los Dominicos…) de C.Navia/C.Chena a A.Jahuel (+107 MM$/mes para esa empresa); el ENT las deja en
-    C.Navia (+14). Es la mayor diferencia entre las dos fuentes (PF vs ENT: 247 barras, 399 MM$/mes).
+  - PowerFactory contra ENT (mismo método, 247 barras, 399 MM$/mes): 53 % de la plata es dato del ENT (al corregirlo
+    coincide con PowerFactory; caso mayor: trafo Los Almendros 220/110, ×3 en el ENT), 36 % son casi empates (< 5 % de
+    margen), 7 % ubicación solo por nombre y 4 % (12 barras) queda sin explicar. Detalle en `POWERFACTORY.md` §6 y
+    `datos/pf_vs_ent.csv`.
+  - Casi empates: 30 % de las barras con PowerFactory y 47 % con el ENT (`datos/margen_pf.csv`, `datos/margen_ent.csv`).
 - **Efecto por empresa** (primera estimación a precio de nudo, sin reliquidación del Balance): `datos/efecto_por_empresa.csv`
   (`scripts/powerfactory/por_empresa.py`). Falta llevarlo al Balance completo.
 - **Coordenadas erróneas** en el conversor (#309).

@@ -113,6 +113,35 @@ PN2604, con la diferencia de distancia por barra. Lo principal, sobre 1.376 barr
 **Lista de trabajo** (`revisar_50.py`): hoja "Revisar ≥50 km", 60 barras con 50 km o más de diferencia contra PN2604
 (PowerFactory o ENT), para revisar una por una.
 
+**PowerFactory contra ENT, mismo método** (`margen_pf.py`, `../referido/margen_ent.py`, `pf_vs_ent.py`; detalle en
+`datos/pf_vs_ent.csv` y hoja "PF vs ENT (causa)"). Con Ref + subestación (X) las dos fuentes asignan distinta troncal a
+247 barras (399 MM$/mes); contra el ENT corregido, a 184 (311). Causa de las 247:
+
+| Causa | Barras | MM$/mes | % de la plata |
+|---|---|---|---|
+| Dato del ENT: al corregirlo coincide con PowerFactory | 114 | 211 | 53 % |
+| Casi empate: menos de 5 % de margen entre dos troncales | 94 | 142 | 36 % |
+| Ubicación en PowerFactory solo por nombre | 17 | 29 | 7 % |
+| El ENT no tiene la barra (usa una sustituta) | 10 | 0 | 0 % |
+| Sin explicar: revisar | 12 | 17 | 4 % |
+
+- La diferencia entre fuentes es sobre todo dato, no topología.
+- Caso mayor, Santiago oriente: el trafo Los Almendros 220/110 tiene 38,0 Ω en el ENT (el patrón ×3), 12,7 Ω en la
+  validación y 12,7 Ω en PowerFactory. Con el valor corregido, La Reina, Apoquindo, Los Dominicos, A. de Córdova, Andes y
+  Vitacura dejan C.Navia y pasan a A.Jahuel, igual que con PowerFactory (+107 MM$/mes para `SUM_CHILECTRA_R_C`).
+- **Casi empates** (margen < 5 % entre la primera y la segunda troncal): 30 % de las barras con PowerFactory (22 % de los
+  MW) y 47 % con el ENT (43 % de los MW). En esas barras un cambio menor de un dato cambia la troncal.
+- Sin explicar (12): Altonorte, El Negro, Antofagasta y Negra (PowerFactory = PN2604 = Atacama; ENT = O'Higgins); Zaldívar
+  y N.Zaldívar (PF Laberinto); El Salto, La Dehesa y Tap La Dehesa (PF Polpaico); Tap Talinay; TS.Gorda E.
+
+**Efecto por empresa** (`por_empresa.py`, `datos/efecto_por_empresa.csv`): Δ precio de nudo de la barra × MW de cada fila de
+la hoja 05 (inyección y retiro, sin Tx). Con PowerFactory Ref+Sub X, 51 empresas cambian más de 0,5 MM$/mes (31 mejoran,
+20 empeoran); con el cálculo actual y el ENT, 100. Es una primera estimación: no pasa por la reliquidación del Balance.
+
+**Barras sin resultado con PowerFactory** (`sin_ubicar.py`, `datos/barras_sin_ubicar_powerfactory.xlsx`): 66 (15 con MW,
+243 MW). La lista trae el candidato por nombre y la troncal que daría: si coincide con PN2604 (La Higuera, Guardiamarina),
+la ubicación es casi segura; si da una troncal de otra zona (Totoral CMP, San Pedro, Esperanza), es un homónimo.
+
 ## 7. Reproducir
 
 ```bash
@@ -129,9 +158,10 @@ resultados se escriben en `datos/`. Los scripts de la primera exportación (desd
 ## 8. Pendiente
 
 - Confirmar Esperanza 23 (¿La Esperanza 23 de Charrúa?).
-- Revisar la lista ≥50 km, empezando por las 39 sin motivo claro.
+- Revisar la lista ≥50 km: 38 ya tienen motivo (solo el ENT difiere, casi empate, PN2604 la asigna lejos, coordenada);
+  quedan 22 por revisar una a una.
 - Corregir las coordenadas del conversor (#309).
 - Decidir si se usa radio geográfico (sirve solo con coordenadas buenas).
-- Separar el efecto de la topología del efecto del dato: red del ENT con la X de PowerFactory en los tramos comunes.
+- Confirmar la ubicación de las 66 barras sin resultado (15 con MW) y revisar las 12 diferencias con el ENT sin explicar.
 - Guardar la ubicación de barras como tabla mantenida (tipo `alias_barras.csv`) e incorporar PowerFactory como fuente en
   el módulo `minimo_camino` del Balance, después de una marcha blanca en paralelo con el ENT.

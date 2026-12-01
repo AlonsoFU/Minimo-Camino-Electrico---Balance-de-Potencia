@@ -23,7 +23,28 @@ for b in E.index:
     r['Ubicación en PF'] = f(nodo.get(b)); r['Cómo se ubicó'] = UB.como.get(b, '')
     r['Motivo (preliminar)'] = mot; r['¿Tiene sentido? (Sí/No)'] = ''; r['Comentario'] = ''
     rows.append(r)
-L = pd.DataFrame(rows).sort_values(['Motivo (preliminar)', 'MW iny+ret'], ascending=[True, False])
+L = pd.DataFrame(rows)
+# márgenes (margen_pf.py y referido/margen_ent.py): ¿la troncal de PN2604 es un casi empate con la elegida?
+MP = pd.read_csv(DATOS / 'margen_pf.csv', index_col='barra', encoding='utf-8-sig')
+ME = pd.read_csv(DATOS / 'margen_ent.csv', index_col='barra', encoding='utf-8-sig')
+L['PF: PN2604 queda a +% (distancia eléctrica)'] = L.Barra.map(MP['PN2604 queda a +%'])
+L['PF: margen con la 2ª troncal %'] = L.Barra.map(MP['margen %'])
+L['ENT: margen con la 2ª troncal %'] = L.Barra.map(ME['actual: margen %'])
+def afinar(r):
+    m = r['Motivo (preliminar)']
+    if m.startswith(('Coordenada', 'PN2604 la asigna lejos')):
+        return m
+    e = r['PF: PN2604 queda a +% (distancia eléctrica)']
+    if r['Troncal PF'] == r['PN2604']:
+        return 'Solo el ENT difiere de PN2604; PowerFactory coincide con PN2604'
+    if e == e and e < 5:
+        return f'Casi empate en PowerFactory: la troncal de PN2604 queda solo {e:.1f} % más lejos'
+    if e == e and e >= 5:
+        return f'{m} (en PowerFactory la troncal de PN2604 queda {e:.0f} % más lejos)'
+    return m
+L['Motivo (preliminar)'] = L.apply(afinar, axis=1)
+cols = [c for c in L.columns if c not in ('¿Tiene sentido? (Sí/No)', 'Comentario')] + ['¿Tiene sentido? (Sí/No)', 'Comentario']
+L = L[cols].sort_values(['Motivo (preliminar)', 'MW iny+ret'], ascending=[True, False])
 pd.to_pickle(L, 'revisar_50.pkl')
-print('barras a revisar (≥50 km de diferencia con PN2604 en PF o ENT):', len(L)); print(L['Motivo (preliminar)'].value_counts().to_dict())
+print('barras a revisar (≥50 km de diferencia con PN2604 en PF o ENT):', len(L)); print(L['Motivo (preliminar)'].str.replace(r'[\d,.]+ %', 'x %', regex=True).str[:70].value_counts().to_dict())
 print('solo por PF:', int(((L['Δ km PF'].abs() >= 50) & ~(L['Δ km ENT'].abs() >= 50)).sum()), '| solo por ENT:', int((~(L['Δ km PF'].abs() >= 50) & (L['Δ km ENT'].abs() >= 50)).sum()), '| ambos:', int(((L['Δ km PF'].abs() >= 50) & (L['Δ km ENT'].abs() >= 50)).sum()))

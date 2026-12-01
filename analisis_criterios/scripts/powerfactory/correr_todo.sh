@@ -22,10 +22,12 @@ paso minimo_pf.py         # mínimo camino en las variantes (X / |Z|; referido, 
 paso revision_pf.py       # PF contra ENT, barra por barra
 paso distancia.py         # distancia geográfica y radio
 paso dist_vs_pn.py        # diferencia de distancia contra PN2604
+paso margen_pf.py         # margen de cada barra (casi empates) → datos/margen_pf.csv
 paso revisar_50.py        # lista de revisión ≥50 km
 paso tabla_trabajo.py     # tabla de trabajo (ENT actual → corregido y PF)
 paso excel_pf.py          # libro minimo_camino_powerfactory.xlsx
 paso excel_extra.py       # hojas Tabla de trabajo, Revisar ≥50 km y distancias
+paso pf_vs_ent.py         # por qué difieren PowerFactory y ENT (necesita datos/margen_ent.csv de referido/margen_ent.py)
 paso guardar_por_barra.py  # troncal por barra en todos los métodos → datos/resultados_por_barra.csv
 paso sin_ubicar.py          # barras sin resultado con PowerFactory → datos/barras_sin_ubicar_powerfactory.xlsx
 paso por_empresa.py         # efecto por empresa a precio de nudo → datos/efecto_por_empresa.csv
