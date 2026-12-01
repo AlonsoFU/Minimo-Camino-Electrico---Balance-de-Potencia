@@ -131,6 +131,14 @@ sus efectos (las zonas son independientes entre sí).
 - **Minuta por completar** (#308): metodología propuesta, tabla de trabajo, revisión de datos y recomendación de fuente.
 - **PowerFactory** (#307): revisar la lista ≥50 km; guardar la ubicación de barras como tabla mantenida; separar el
   efecto de la topología del efecto del dato.
+  - Confirmar la ubicación de las 66 barras sin resultado con PowerFactory (15 con MW, 243 MW; 13 sin candidato y el resto
+    con candidato por nombre descartado por prudencia): `datos/barras_sin_ubicar_powerfactory.xlsx`. Mientras tanto, para
+    esas barras vale el resultado del ENT.
+  - Revisar Santiago oriente: con Ref+Sub X, PowerFactory pasa 14 barras de `SUM_CHILECTRA_R_C` (La Reina, Apoquindo,
+    Santa Raquel, Los Dominicos…) de C.Navia/C.Chena a A.Jahuel (+107 MM$/mes para esa empresa); el ENT las deja en
+    C.Navia (+14). Es la mayor diferencia entre las dos fuentes (PF vs ENT: 247 barras, 399 MM$/mes).
+- **Efecto por empresa** (primera estimación a precio de nudo, sin reliquidación del Balance): `datos/efecto_por_empresa.csv`
+  (`scripts/powerfactory/por_empresa.py`). Falta llevarlo al Balance completo.
 - **Coordenadas erróneas** en el conversor (#309).
 - **Tramos del ENT a revisar** (#306) y **casos raros** (#305).
 
