@@ -30,7 +30,7 @@ Estado al 2026-11-30. Ruta PowerFactory: [`POWERFACTORY.md`](POWERFACTORY.md). B
 (1376 barras con resultado en las tres fuentes; desde `datos/resultados_por_barra.csv`; hoja "Tabla de trabajo" de
 `datos/minimo_camino_powerfactory.xlsx`).
 
-| Fuente de datos | Método | Magnitud | Barras con troncal distinta a PN2604 | MM$/mes movidos (Σ \|Δ precio\| × MW, sin signo) | Troncal más cerca / más lejos que la de PN2604, por más de 5 km | Troncal más cerca / más lejos que la de PN2604, por 50 km o más | Barras a >100 km de su troncal |
+| Fuente de datos | Método | Magnitud | Barras con troncal distinta a PN2604 | MM$/mes movidos (Σ \|Δ precio\| × MW, sin signo) | Troncal más cerca / más lejos que la de PN2604, por más de 5 km | Troncal más cerca / más lejos que la de PN2604, por más de 50 km | Barras a >100 km de su troncal |
 |---|---|---|---|---|---|---|---|
 | PN2604 (vigente) | — | — | — | — | — | — | 75 |
 | ENT (actual → corregido) | Actual, sin referir | X | 407 → 502 | 908 → 1218 | 53/307 → 58/392 | 15/120 → 28/160 | 159 → 152 |
@@ -55,7 +55,7 @@ Cómo leerla:
 - **MM$/mes movidos:** Σ |Δ precio| × MW de inyección y retiro de las barras con troncal distinta a PN2604. Es en valor
   absoluto: mide cuánta plata cambia de precio, no si sube o baja.
 - **Más cerca / más lejos:** entre las barras distintas, cuántas quedan con una troncal más cerca (o más lejos) de la barra que
-  la de PN2604, por más de 5 km; la columna siguiente cuenta solo las de 50 km o más.
+  la de PN2604, por más de 5 km; la columna siguiente cuenta solo las de más de 50 km.
 - **Barras a >100 km de su troncal:** distancia en línea recta entre la barra y la troncal que le asigna el método, sobre
   todas las barras (también PN2604 tiene 75).
 
