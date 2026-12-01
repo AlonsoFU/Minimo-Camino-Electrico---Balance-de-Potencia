@@ -27,3 +27,4 @@ paso tabla_trabajo.py     # tabla de trabajo (ENT actual → corregido y PF)
 paso excel_pf.py          # libro minimo_camino_powerfactory.xlsx
 paso excel_extra.py       # hojas Tabla de trabajo, Revisar ≥50 km y distancias
 paso guardar_por_barra.py  # troncal por barra en todos los métodos → datos/resultados_por_barra.csv
+paso sin_ubicar.py          # barras sin resultado con PowerFactory → datos/barras_sin_ubicar_powerfactory.xlsx
