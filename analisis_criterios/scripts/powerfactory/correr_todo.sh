@@ -32,3 +32,4 @@ paso guardar_por_barra.py  # troncal por barra en todos los métodos → datos/r
 paso sin_ubicar.py          # barras sin resultado con PowerFactory → datos/barras_sin_ubicar_powerfactory.xlsx
 paso por_empresa.py         # efecto por empresa a precio de nudo → datos/efecto_por_empresa.csv
 paso precio_medio.py        # nivel del precio de nudo por opción → datos/precio_medio_por_opcion.csv
+paso plata_lados.py         # plata por lado (inyecciones reciben, retiros pagan) → datos/plata_por_lado.csv

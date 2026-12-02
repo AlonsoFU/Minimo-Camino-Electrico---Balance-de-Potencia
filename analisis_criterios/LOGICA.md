@@ -33,26 +33,27 @@ Estado al 2026-11-30. Ruta PowerFactory: [`POWERFACTORY.md`](POWERFACTORY.md). B
 | Fuente de datos | Método | Magnitud | Barras con troncal distinta a PN2604 | MM$/mes movidos (Σ \|Δ precio\| × MW, sin signo) | Troncal más cerca / más lejos que la de PN2604, por más de 5 km | Troncal más cerca / más lejos que la de PN2604, por más de 50 km | Barras a >100 km de su troncal |
 |---|---|---|---|---|---|---|---|
 | PN2604 (vigente) | — | — | — | — | — | — | 75 |
-| ENT (actual → corregido) | Actual, sin referir | X | 407 → 502 | 908 → 1218 | 53/307 → 58/392 | 15/120 → 28/160 | 159 → 152 |
-| ENT (actual → corregido) | Referido | X | 319 → 374 | 623 → 800 | 90/188 → 96/218 | 26/29 → 29/52 | 82 → 81 |
-| ENT (actual → corregido) | Referido | \|Z\| | 319 → 356 | 573 → 854 | 92/186 → 94/202 | 26/26 → 29/53 | 79 → 83 |
-| ENT (actual → corregido) | Ref + trafo troncal | X | 246 → 259 | 515 → 613 | 62/136 → 98/101 | 27/18 → 31/20 | 74 → 72 |
-| ENT (actual → corregido) | Ref + trafo troncal | \|Z\| | 234 → 260 | 516 → 613 | 85/121 → 100/98 | 27/19 → 31/17 | 72 → 72 |
-| ENT (actual → corregido) | Ref + subestación | X | 235 → 257 | 468 → 612 | 54/133 → 96/101 | 19/15 → 31/20 | 71 → 72 |
-| ENT (actual → corregido) | Ref + subestación | \|Z\| | 225 → 256 | 488 → 610 | 77/120 → 96/98 | 19/18 → 31/17 | 71 → 72 |
-| PowerFactory | Actual, sin referir | X | 206 | 379 | 64/114 | 16/27 | 79 |
-| PowerFactory | Referido | X | 270 | 557 | 116/103 | 26/15 | 72 |
-| PowerFactory | Referido | \|Z\| | 270 | 557 | 116/103 | 26/15 | 72 |
-| PowerFactory | Ref + trafo troncal | X | 237 | 487 | 80/109 | 15/17 | 73 |
-| PowerFactory | Ref + trafo troncal | \|Z\| | 273 | 524 | 112/106 | 27/15 | 72 |
-| **PowerFactory** | **Ref + subestación** | **X** | **239** | **487** | **80/109** | **15/17** | **73** |
-| PowerFactory | Ref + subestación | \|Z\| | 275 | 525 | 112/106 | 27/15 | 72 |
+| ENT (actual → corregido) | Actual, sin referir | X | 407 → 502 | 900 → 1208 | 53/307 → 58/392 | 15/120 → 28/160 | 159 → 152 |
+| ENT (actual → corregido) | Referido | X | 319 → 374 | 618 → 794 | 90/188 → 96/218 | 26/29 → 29/52 | 82 → 81 |
+| ENT (actual → corregido) | Referido | \|Z\| | 319 → 356 | 568 → 848 | 92/186 → 94/202 | 26/26 → 29/53 | 79 → 83 |
+| ENT (actual → corregido) | Ref + trafo troncal | X | 246 → 259 | 512 → 608 | 62/136 → 98/101 | 27/18 → 31/20 | 74 → 72 |
+| ENT (actual → corregido) | Ref + trafo troncal | \|Z\| | 234 → 260 | 513 → 608 | 85/121 → 100/98 | 27/19 → 31/17 | 72 → 72 |
+| ENT (actual → corregido) | Ref + subestación | X | 235 → 257 | 465 → 608 | 54/133 → 96/101 | 19/15 → 31/20 | 71 → 72 |
+| ENT (actual → corregido) | Ref + subestación | \|Z\| | 225 → 256 | 485 → 606 | 77/120 → 96/98 | 19/18 → 31/17 | 71 → 72 |
+| PowerFactory | Actual, sin referir | X | 206 | 375 | 64/114 | 16/27 | 79 |
+| PowerFactory | Referido | X | 270 | 553 | 116/103 | 26/15 | 72 |
+| PowerFactory | Referido | \|Z\| | 270 | 553 | 116/103 | 26/15 | 72 |
+| PowerFactory | Ref + trafo troncal | X | 237 | 484 | 80/109 | 15/17 | 73 |
+| PowerFactory | Ref + trafo troncal | \|Z\| | 273 | 522 | 112/106 | 27/15 | 72 |
+| **PowerFactory** | **Ref + subestación** | **X** | **239** | **485** | **80/109** | **15/17** | **73** |
+| PowerFactory | Ref + subestación | \|Z\| | 275 | 522 | 112/106 | 27/15 | 72 |
 
 Cómo leerla:
 - **Filas del ENT, "a → b":** resultado con los datos actuales del ENT → con los datos corregidos (los tramos que difieren
   de CNE o Infotécnica, al valor sugerido de la validación).
 - **X** = solo reactancia; **|Z|** = impedancia, con R y X.
-- **MM$/mes movidos:** Σ |Δ precio| × MW de inyección y retiro de las barras con troncal distinta a PN2604. Es en valor
+- **MM$/mes movidos:** Σ |Δ precio de nudo| × MW de inyección y retiro (hoja 05 del Balance 2610 def, sin Tx; precios PN2604)
+  de las barras con troncal distinta a PN2604. Es en valor
   absoluto: mide cuánta plata cambia de precio, no si sube o baja.
 - **Más cerca / más lejos:** entre las barras distintas, cuántas quedan con una troncal más cerca (o más lejos) de la barra que
   la de PN2604, por más de 5 km; la columna siguiente cuenta solo las de más de 50 km.
@@ -133,9 +134,9 @@ sus efectos (las zonas son independientes entre sí).
   - Confirmar la ubicación de las 66 barras sin resultado con PowerFactory (15 con MW, 243 MW; 13 sin candidato y el resto
     con candidato por nombre descartado por prudencia): `datos/barras_sin_ubicar_powerfactory.xlsx`. Mientras tanto, para
     esas barras vale el resultado del ENT.
-  - PowerFactory contra ENT (mismo método, 247 barras, 399 MM$/mes): 53 % de la plata es dato del ENT (al corregirlo
-    coincide con PowerFactory; caso mayor: trafo Los Almendros 220/110, ×3 en el ENT), 36 % son casi empates (< 5 % de
-    margen), 7 % ubicación solo por nombre y 4 % (12 barras) queda sin explicar. Detalle en `POWERFACTORY.md` §6 y
+  - PowerFactory contra ENT (mismo método, 247 barras, 398 MM$/mes): 53 % de la plata es dato del ENT (al corregirlo
+    coincide con PowerFactory; caso mayor: trafo Los Almendros 220/110, ×3 en el ENT), 35 % son casi empates (< 5 % de
+    margen), 7 % ubicación solo por nombre y 5 % (12 barras) queda sin explicar. Detalle en `POWERFACTORY.md` §6 y
     `datos/pf_vs_ent.csv`.
   - Casi empates: 30 % de las barras con PowerFactory y 47 % con el ENT (`datos/margen_pf.csv`, `datos/margen_ent.csv`).
 - **Efecto por empresa** (primera estimación a precio de nudo, sin reliquidación del Balance): `datos/efecto_por_empresa.csv`

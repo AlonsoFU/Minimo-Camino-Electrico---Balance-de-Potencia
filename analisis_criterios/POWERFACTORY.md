@@ -90,10 +90,10 @@ PN2604, con la diferencia de distancia por barra. Lo principal, sobre 1.376 barr
 
 | Método (con X) | Distintas a PN2604 | MM$/mes | Δ ≥50 km respecto a PN2604 (cerca / lejos) |
 |---|---|---|---|
-| ENT Ref+Sub, actual → corregido | 235 → 257 | 468 → 612 | 19/15 → 31/20 |
-| **PowerFactory Ref+Sub** | **239** | **487** | **15/17** |
-| PowerFactory Referido | 270 | 557 | 26/15 |
-| PowerFactory Actual, sin referir | 206 | 379 | 16/27 |
+| ENT Ref+Sub, actual → corregido | 235 → 257 | 465 → 608 | 19/15 → 31/20 |
+| **PowerFactory Ref+Sub** | **239** | **485** | **15/17** |
+| PowerFactory Referido | 270 | 553 | 26/15 |
+| PowerFactory Actual, sin referir | 206 | 375 | 16/27 |
 
 - PowerFactory queda entre el ENT actual y el ENT corregido: corregir los datos y pasarse a PowerFactory van en la misma
   dirección.
@@ -115,15 +115,15 @@ PN2604, con la diferencia de distancia por barra. Lo principal, sobre 1.376 barr
 
 **PowerFactory contra ENT, mismo método** (`margen_pf.py`, `../referido/margen_ent.py`, `pf_vs_ent.py`; detalle en
 `datos/pf_vs_ent.csv` y hoja "PF vs ENT (causa)"). Con Ref + subestación (X) las dos fuentes asignan distinta troncal a
-247 barras (399 MM$/mes); contra el ENT corregido, a 184 (311). Causa de las 247:
+247 barras (398 MM$/mes); contra el ENT corregido, a 184 (308). Causa de las 247:
 
 | Causa | Barras | MM$/mes | % de la plata |
 |---|---|---|---|
 | Dato del ENT: al corregirlo coincide con PowerFactory | 114 | 211 | 53 % |
-| Casi empate: menos de 5 % de margen entre dos troncales | 94 | 142 | 36 % |
-| Ubicación en PowerFactory solo por nombre | 17 | 29 | 7 % |
+| Casi empate: menos de 5 % de margen entre dos troncales | 94 | 141 | 35 % |
+| Ubicación en PowerFactory solo por nombre | 17 | 28 | 7 % |
 | El ENT no tiene la barra (usa una sustituta) | 10 | 0 | 0 % |
-| Sin explicar: revisar | 12 | 17 | 4 % |
+| Sin explicar: revisar | 12 | 18 | 5 % |
 
 - La diferencia entre fuentes es sobre todo dato, no topología.
 - Caso mayor, Santiago oriente: el trafo Los Almendros 220/110 tiene 38,0 Ω en el ENT (el patrón ×3), 12,7 Ω en la
@@ -134,6 +134,17 @@ PN2604, con la diferencia de distancia por barra. Lo principal, sobre 1.376 barr
   MW) y 47 % con el ENT (43 % de los MW). En esas barras un cambio menor de un dato cambia la troncal.
 - Sin explicar (12): Altonorte, El Negro, Antofagasta y Negra (PowerFactory = PN2604 = Atacama; ENT = O'Higgins); Zaldívar
   y N.Zaldívar (PF Laberinto); El Salto, La Dehesa y Tap La Dehesa (PF Polpaico); Tap Talinay; TS.Gorda E.
+
+**Plata: de dónde sale y cómo leerla.** MW por barra de la hoja 05 del Balance 2610 def (Cons + Perd; inyección Gx y retiro
+Bfact en valor absoluto, sin Tx); precios de nudo de la fijación PN2604 (hoja 03). Hasta el 2026-12-02 los MW venían de una
+tabla guardada con un Balance anterior (~1 % de diferencia); `minimo_pf.py` ahora los lee del Balance. Tres miradas:
+- *Plata movida* (tabla de trabajo): Σ |Δ precio| × MW, sin signo. Total del sistema: 186.300 MM$/mes.
+- *Por lado* (`plata_lados.py`, `datos/plata_por_lado.csv`): inyecciones reciben más o menos, retiros pagan más o menos. Con
+  PowerFactory Ref+Sub X la generación recibe +29 MM$/mes en neto y los retiros pagan 115 menos; con el cálculo actual y
+  el ENT, +216 y +245.
+- *Nivel del precio* (`precio_medio.py`, `datos/precio_medio_por_opcion.csv`): promedio simple y ponderado por MW.
+- Pendiente: 3.278 de 9.790 filas de la hoja 05 no cubren enero–octubre completo; sumarlas enteras sobrecuenta ~5 % (485 →
+  464 ponderando por meses de vigencia). Falta decidir si se pondera.
 
 **Efecto por empresa** (`por_empresa.py`, `datos/efecto_por_empresa.csv`): Δ precio de nudo de la barra × MW de cada fila de
 la hoja 05 (inyección y retiro, sin Tx). Con PowerFactory Ref+Sub X, 51 empresas cambian más de 0,5 MM$/mes (31 mejoran,

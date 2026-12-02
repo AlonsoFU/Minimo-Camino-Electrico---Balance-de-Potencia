@@ -6,7 +6,11 @@ exec(open('red_pf.py').read().split("if __name__")[0])
 H = pd.read_pickle('homolog2.pkl').set_index('barra')
 E = pd.read_pickle(DATOS / 'criterios_ev.pkl').set_index('barra')
 ENT = pd.read_csv(DATOS / 'criterios_con_resistencia_por_barra.csv').set_index('barra')
-precio = dict(zip(E.PN2604, E.precio_PN2604)); MW = ENT['iny+ret (MW)'].to_dict()
+precio = dict(zip(E.PN2604, E.precio_PN2604))
+# MW por barra del Balance vigente (hoja 05, Cons + Perd): inyección (Gx) + retiro (Bfact) en valor absoluto, sin Tx
+_b = pd.read_excel(BALANCE_XLSM, sheet_name='05. BALANCE FÍSICO', header=None).iloc[6:][[7, 13, 14]]
+_b.columns = ['barra', 'mw', 'tipo']; _b['mw'] = pd.to_numeric(_b.mw, errors='coerce').fillna(0)
+MW = _b[_b.tipo != 'Tx'].assign(mw=lambda d: d.mw.abs()).groupby('barra').mw.sum().to_dict()
 TRON = sorted(set(E.PN2604)); sub_tr = {t: E.subsistema.get(t, 'S1') for t in TRON}
 # zonas (barras Zonas y bloques): la troncal debe estar en la misma zona que la barra
 _Z = pd.read_excel(INSUMOS / 'barras Zonas y bloques 1.xlsm', sheet_name='Zonas en BD').iloc[:, :3]

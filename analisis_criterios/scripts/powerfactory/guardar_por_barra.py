@@ -19,7 +19,7 @@ CSV = DATOS / 'resultados_por_barra.csv'
 if CSV.exists():
     V = pd.read_csv(CSV, index_col='barra')
     for c in D.columns:
-        if c.startswith('PF ') or c == 'Ubicación en PF (cómo)' or c not in V.columns: V[c] = D[c].reindex(V.index)
+        if c.startswith('PF ') or c in ('Ubicación en PF (cómo)', 'MW iny+ret') or c not in V.columns: V[c] = D[c].reindex(V.index)
     D = V
 D.to_csv(CSV, encoding='utf-8-sig')
 print(D.shape, list(D.columns))
