@@ -348,7 +348,7 @@ escribe('ap-empresas', f'''<section id="ap-empresas" data-transition="fade">
 </div>
 <div class="chart">
 <div class="cab-e">
-<p class="c-h">Las 5 que más suben y más bajan</p><p class="c-hb">← Baja</p><p class="c-hs">Sube → MM$/mes</p><p class="c-hk">Viene de</p>
+<p class="c-h">Las 5 que más suben y más bajan</p><p class="c-hb">← Baja</p><p class="c-hs">Sube = paga menos o recibe más →</p><p class="c-hk">Viene de</p>
 </div>
 {chr(10).join(filas)}
 </div>
