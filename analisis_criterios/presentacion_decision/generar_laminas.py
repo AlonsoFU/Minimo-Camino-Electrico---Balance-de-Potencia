@@ -104,6 +104,7 @@ def barra_der(v, esc, txt=None):
 
 
 def escribe(nombre, html):
+    html = html.replace(' · ', ' / ')   # separador entre cifras de una misma celda: slash
     (SAL / f'{nombre}.html').write_text(html, encoding='utf-8'); print('→', nombre)
 
 
