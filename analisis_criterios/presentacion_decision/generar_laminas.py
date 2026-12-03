@@ -298,7 +298,7 @@ escribe('lectura', f'''<section id="lectura" data-transition="fade">
 </div>
 <div class="hz">
 <div class="hz-num"><p class="hz-n">{es(n50)} barras</p><p class="hz-u">con la troncal más de 50 km más cerca o más lejos</p></div>
-<div class="hz-tx"><h3>Cambios de más de 50 km</h3><p class="hz-p">{pc(100 * rec.plata50 / rec["abs"])} del monto con la recomendada.</p></div>
+<div class="hz-tx"><h3>Cambios de más de 50 km</h3><p class="hz-p">{pc(100 * rec.plata50 / rec["abs"])} del monto con PowerFactory, Ref + subestación.</p></div>
 </div>
 </div>
 <aside>Primera lectura: buena parte de la diferencia con lo vigente viene de los datos del ENT, no solo del método. Segunda: con el ENT el método propuesto baja la plata a cerca de la mitad, y da un total parecido con las dos fuentes ({es(ers["abs"])} y {es(rec["abs"])}), aunque no en las mismas barras. Con PowerFactory el método actual mueve menos plata ({es(pfa["abs"])}) que el propuesto ({es(rec["abs"])}): el propuesto se recomienda por su base física, no por mover menos. Tercera: corregir el ENT aleja de PN2604 porque PN2604 se hizo con datos viejos; no es un error. Cuarta: las barras cuya distancia a la troncal cambia en más de 50 km, más cerca o más lejos, son {es(n50)} y mueven poca plata.</aside>
