@@ -1,6 +1,6 @@
 <section id="ap-fuentes" data-transition="fade">
 <p class="eyebrow">MATERIAL COMPLEMENTARIO</p>
-<h2>PowerFactory y ENT actual: parecidos en cuántas barras cambian, pero no son las mismas barras</h2>
+<h2>PowerFactory y ENT cambian un número parecido de barras, pero no las mismas</h2>
 <div class="ap">
 <div class="ap-izq">
 <div class="cab-a">
@@ -13,7 +13,7 @@
 <p class="c-t">Referido</p><p class="c-n">325 / 774</p><p class="c-n">333 / 742</p>
 </div>
 <div class="fila-a">
-<p class="c-t">Ref + trafo troncal</p><p class="c-n">277 / 488</p><p class="c-n">199 / 340</p>
+<p class="c-t">Ref + trafo</p><p class="c-n">277 / 488</p><p class="c-n">199 / 340</p>
 </div>
 <div class="fila-a rec">
 <p class="c-tf">Ref + subestación</p><p class="c-nf">262 / 422</p><p class="c-nf">195 / 339</p>
@@ -21,11 +21,11 @@
 <p class="nota ap-nota">Barras con troncal distinta entre las dos fuentes / MM$/mes (MW × diferencia de precio de nudo). 1.412 barras, con X.</p>
 </div>
 <div class="ap-der">
-<p class="punto"><b>Por qué difieren las 262 barras</b> (Ref + subestación, PowerFactory vs ENT actual):</p>
-<p class="punto"><b>118 / 47 % de la plata:</b> dato del ENT. Al corregirlo, esas barras coinciden con PowerFactory.</p>
-<p class="punto"><b>43 / 4 %:</b> casi empate entre las dos troncales (menos de 5 % de margen).</p>
-<p class="punto"><b>38 / 17 %:</b> ubicación de la barra (25 sin confirmar por topología en PowerFactory, 13 que el ENT no tiene).</p>
-<p class="punto"><b>63 / 31 %:</b> sin explicar. Parte es por interruptores: PowerFactory respeta los abiertos; el ENT cuenta todo tramo como cerrado.</p>
+<p class="punto"><b>Por qué difieren las 262 barras</b> (Ref + subestación)</p>
+<p class="punto"><b>118 / 47 % de la plata:</b> dato del ENT. Corregido, coincide.</p>
+<p class="punto"><b>43 / 4 %:</b> casi empate (menos de 5 % de margen).</p>
+<p class="punto"><b>38 / 17 %:</b> ubicación de la barra.</p>
+<p class="punto"><b>63 / 31 %:</b> sin explicar. Parte, interruptores abiertos.</p>
 </div>
 </div>
 <aside>Con el mismo método, PowerFactory difiere de PN2604 en 242 barras y el ENT actual en 240: un número parecido, pero no son las mismas. Entre sí asignan distinta troncal a 262 barras. Cerca de 47 % de la plata de esa diferencia es dato del ENT: son barras que, al corregir el ENT con los valores validados contra CNE e Infotécnica, quedan igual que con PowerFactory. El ejemplo más grande es el transformador Los Almendros 220/110: el ENT lo tiene con el triple de reactancia; con el valor validado, que coincide con el de PowerFactory, varias barras de Santiago oriente pasan a A.Jahuel. Solo 4 % de la plata son casi empates entre las dos troncales en disputa. Queda 31 % sin explicar: ahí puede haber diferencias de topología entre las dos redes. Corregir todo el ENT no elimina la diferencia: baja de 262 a 195 barras y de 422 a 339 millones al mes, y con el ENT corregido el total respecto de PN2604 sube a 594. Hay además una diferencia de red: PowerFactory respeta los interruptores abiertos del caso de estudio y el ENT trata todo tramo como cerrado. Un interruptor abierto corta un camino, así que la distancia eléctrica a cada troncal cambia y la barra puede quedar con otra troncal. Prueba: si en PowerFactory se cierran todos los interruptores, 109 barras cambian de troncal; 31 pasan a la troncal que les da el ENT, y de esas 109 las que coinciden con PN2604 bajan de 78 a 12. Ejemplo: San Bernardo 13 queda en C.Chena con los interruptores reales, igual que PN2604, y en A.Jahuel con todo cerrado, igual que el ENT.</aside>
