@@ -330,7 +330,8 @@ for e, v in top.items():
     filas.append(f'<div class="fila-e">\n<p class="c-t">{e}</p>\n{b}\n<p class="c-m">{de}</p>\n</div>')
 cu = lambda col: (int((EMP[col] > .5).sum()), int((EMP[col] < -.5).sum()))
 poco = int(((ne.abs() <= .5) & (ne != 0)).sum()); nada = int((ne == 0).sum())
-me, em = cu(f'{pre}: neto (MM$/mes)'); mh, eh = cu('ENT Actual: neto (MM$/mes)')
+_re = pd.read_csv(DATOS / 'efecto_por_empresa_resumen.csv', index_col='opción', encoding='utf-8-sig')
+me, em = int(_re.loc[REC].iloc[1]), int(_re.loc[REC].iloc[3]); mh, eh = int(_re.loc[HOY].iloc[1]), int(_re.loc[HOY].iloc[3])
 escribe('ap-empresas', f'''<section id="ap-empresas" data-transition="fade">
 <p class="eyebrow">MATERIAL COMPLEMENTARIO</p>
 <h2>Quién mejora y quién empeora con la opción recomendada</h2>
@@ -348,6 +349,35 @@ escribe('ap-empresas', f'''<section id="ap-empresas" data-transition="fade">
 <aside>Por empresa, usando la hoja 05 del {BAL}: cada inyección y cada retiro se multiplica por el cambio de precio de nudo de su barra. Positivo es que la empresa queda mejor: recibe más por lo que inyecta o paga menos por lo que retira. Es una primera estimación a precio de nudo: el Balance real reliquida, así que los montos finales cambian. Con el cálculo actual y el ENT cambiarían {mh + eh} empresas: {mh} mejoran y {eh} empeoran. El detalle de todas las empresas está en efecto_por_empresa.csv.</aside>
 </section>
 ''')
+
+# ------------------------------------------------------------------ complementario: empresas por opción
+RE = pd.read_csv(DATOS / 'efecto_por_empresa_resumen.csv', index_col='opción', encoding='utf-8-sig')
+cm, ce, pm, pe_, cp = 'mejoran (> 0,5 MM$/mes)', 'empeoran (< −0,5 MM$/mes)', 'MM$/mes de las que mejoran', 'MM$/mes de las que empeoran', 'cambian menos de 0,5'
+e9 = min(escala(RE[ce].max(), 290, 45), escala(RE[cm].max(), 400, 45)); NE = int(RE['empresas'].iloc[0])
+filas = [f'<div class="fila-em tot">\n<p class="c-tf">Total del sistema</p><p class="c-tf">{es(NE)} empresas</p>\n</div>']
+for c in ORDEN:
+    r = RE.loc[c]; ct, cn, rc = clases(c)
+    filas.append(f'<div class="fila-em{rc}">\n<p class="{ct}">{NOM[c][0]}</p><p class="{ct}">{NOM[c][1]}</p>\n{barra_izq(r[ce], e9, es(r[ce]))}\n{barra_der(r[cm], e9, es(r[cm]))}\n'
+                 f'<p class="{cn}">{sg(r[pe_])}</p><p class="{cn}">{sg(r[pm])}</p><p class="{cn}">{es(r[cp])}</p>\n</div>')
+rr, rh = RE.loc[REC], RE.loc[HOY]
+escribe('ap-empresas-met', f"""<section id="ap-empresas-met" data-transition="fade">
+<p class="eyebrow">MATERIAL COMPLEMENTARIO</p>
+<h2>Cuántas empresas mejoran y empeoran con cada opción</h2>
+<div class="chart">
+<div class="grp-em">
+<div></div><p class="g-pn">Empresas que cambian más de 0,5 MM$/mes</p><p class="g-tr">MM$/mes de cada grupo · resto</p>
+</div>
+<div class="cab-em">
+<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hb">← Empeoran</p><p class="c-hs">Mejoran →</p><p class="c-hn">Empeoran</p><p class="c-hn">Mejoran</p><p class="c-hn">Cambian menos</p>
+</div>
+{chr(10).join(filas)}
+</div>
+<div class="pie-chart">
+<p class="nota">Mejora = recibe más por su inyección o paga menos por sus retiros. Primera estimación a precio de nudo, sin reliquidación.</p>
+</div>
+<aside>Por cada opción, cuántas empresas quedan mejor y cuántas peor que con la asignación vigente, contando solo las que cambian más de medio millón de pesos al mes, y cuánta plata suma cada grupo. La última columna son las empresas que cambian menos que eso. Con la opción recomendada mejoran {es(rr[cm])} empresas ({sg(rr[pm])} millones al mes) y empeoran {es(rr[ce])} ({sg(rr[pe_])}). Con el cálculo actual y el ENT mejoran {es(rh[cm])} y empeoran {es(rh[ce])}. Son pocas empresas frente a las barras que cambian porque la mitad de esas barras no tiene inyección ni retiro, y porque muchas empresas cambian montos muy chicos. {BAL}.</aside>
+</section>
+""")
 
 # ------------------------------------------------------------------ complementario: PowerFactory vs ENT
 mwc = mw

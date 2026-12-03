@@ -4,7 +4,7 @@
   "lists": "css",
   "format": {"v": 1, "shared": ["project/deck.css"]},
   "title": "Mínimo camino eléctrico: qué decidir",
-  "order": ["portada", "problema", "opciones", "plata", "lados", "precios", "nivel", "distancia", "lectura", "decision", "ap-empresas", "ap-fuentes", "ap-pendientes"],
+  "order": ["portada", "problema", "opciones", "plata", "lados", "precios", "nivel", "distancia", "lectura", "decision", "ap-empresas", "ap-empresas-met", "ap-fuentes", "ap-pendientes"],
   "cover": "portada",
   "sections": {
     "s1": {"description": "El problema: la norma no dice cómo calcular la distancia eléctrica, y el método y los datos actuales tienen fallas.", "start": "portada"},
