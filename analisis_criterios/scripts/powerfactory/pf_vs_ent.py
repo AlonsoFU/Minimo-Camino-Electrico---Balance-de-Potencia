@@ -2,8 +2,8 @@
 Usa los márgenes de margen_pf.py y referido/margen_ent.py. Clasifica cada barra en que PowerFactory y el ENT actual dan distinta troncal:
    - dato del ENT: al corregir el ENT (valores sugeridos de la validación) pasa a coincidir con PowerFactory;
    - sustituta: el ENT no tiene la barra y usa otra en su lugar (diferencia de topología);
-   - ubicación por nombre: en PowerFactory la barra se ubicó solo por nombre (ubicación menos segura);
-   - casi empate: margen < 5 % entre la primera y la segunda troncal en alguna de las dos fuentes;
+   - ubicación: en PowerFactory la barra no se ubicó por topología (nombre, cargas o generadores: menos segura);
+   - casi empate: la troncal de la otra fuente es la segunda de esta, a menos de 5 % de la primera;
    - sin explicar: el resto.
 Escribe datos/pf_vs_ent.csv y la hoja "PF vs ENT (causa)" de minimo_camino_powerfactory.xlsx."""
 exec(open('minimo_pf.py').read().split("\nif __name__ == '__main__'")[0])
@@ -15,7 +15,7 @@ comun = R[[c for c in R.columns if c.startswith(('ENT ', 'PF '))]].dropna().inde
 pf, ea, ec = R['PF Ref+Sub X'][comun], R['ENT Ref+Sub X'][comun], R['ENT corregido Ref+Sub X'][comun]
 D = pd.DataFrame({'PN2604': PN[comun], 'PowerFactory': pf, 'ENT actual': ea, 'ENT corregido': ec, 'MW iny+ret': pd.Series(MW).reindex(comun).fillna(0).round(1)})
 D['MM$/mes PF vs ENT actual'] = [abs(precio.get(a, 0) - precio.get(b, 0)) * m / 1000 for a, b, m in zip(D['PowerFactory'], D['ENT actual'], D['MW iny+ret'])]
-D = D.join(MP[['PF: troncal 2', 'PF: margen %']]).join(ME[['actual: margen %', 'corregido: margen %']].rename(columns=lambda c: 'ENT ' + c))
+D = D.join(MP[['PF: troncal 2', 'PF: margen %']]).join(ME[['actual: troncal 2', 'actual: margen %', 'corregido: margen %']].rename(columns=lambda c: 'ENT ' + c))
 D['Sustituta en el ENT'] = E.sustituta.reindex(comun).where(E.sustituta.reindex(comun).notna(), '')
 D['Ubicación en PF'] = UB.como.reindex(comun)
 D = D[D['PowerFactory'] != D['ENT actual']].copy()
@@ -27,9 +27,10 @@ def causa(r):
     if isinstance(r['Sustituta en el ENT'], str) and r['Sustituta en el ENT']:
         return '2. El ENT no tiene la barra (usa una sustituta)'
     if not str(r['Ubicación en PF']).startswith(('topología', 'ancla')):
-        return '3. Ubicación en PowerFactory solo por nombre'
-    if min(x for x in (r['PF: margen %'], r['ENT actual: margen %'], r['ENT corregido: margen %'], 999) if x == x) < UMBRAL:
-        return f'4. Casi empate (margen < {UMBRAL:.0f} %)'
+        return '3. Ubicación en PowerFactory no confirmada por topología'
+    # casi empate: la troncal que eligió la otra fuente es la segunda de esta, a menos del umbral
+    if (r['PF: troncal 2'] == r['ENT actual'] and r['PF: margen %'] < UMBRAL) or (r['ENT actual: troncal 2'] == r['PowerFactory'] and r['ENT actual: margen %'] < UMBRAL):
+        return f'4. Casi empate entre las dos troncales (margen < {UMBRAL:.0f} %)'
     return '5. Sin explicar: revisar'
 
 

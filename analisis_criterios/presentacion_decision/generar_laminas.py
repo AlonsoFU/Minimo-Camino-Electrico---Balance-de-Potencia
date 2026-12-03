@@ -41,6 +41,7 @@ iny_t = bf[bf.mw > 0].groupby('barra').mw.sum(); ret_t = -bf[bf.mw < 0].groupby(
 MWTOT = float(iny_t.sum() + ret_t.sum())
 iny = iny_t.reindex(comun).fillna(0); ret = ret_t.reindex(comun).fillna(0); mw = iny + ret
 PN = R.PN2604; pv = PN[comun].map(precio)
+COB, COB_I, COB_R = 100 * mw.sum() / MWTOT, 100 * iny.sum() / iny_t.sum(), 100 * ret.sum() / ret_t.sum()   # % de los MW del Balance en las barras comparadas
 TOT = float((pv * mw).sum() / 1000); TOT_I = float((pv * iny).sum() / 1000); TOT_R = float((pv * ret).sum() / 1000)
 cdf = pd.read_excel(INSUMOS / 'conversor_coordenadas_Nodos.xlsx', sheet_name=0, header=None)
 cdf.columns = cdf.iloc[3].values; cdf = cdf.iloc[4:]
@@ -95,12 +96,12 @@ def escala(maximo, ancho, texto=60):
     return (ancho - texto - 10) / maximo if maximo else 0
 
 
-def barra_izq(v, esc, txt=None):
-    return f'<div class="z-b"><p class="nb">{txt or sg(v)}</p><div class="bb" style="width:{max(2, round(abs(v) * esc))}px"></div></div>'
+def barra_izq(v, esc, txt=None, cb='bb', cn='nb'):
+    return f'<div class="z-b"><p class="{cn}">{txt or sg(v)}</p><div class="{cb}" style="width:{max(2, round(abs(v) * esc))}px"></div></div>'
 
 
-def barra_der(v, esc, txt=None):
-    return f'<div class="z-s"><div class="bs" style="width:{max(2, round(abs(v) * esc))}px"></div><p class="ns">{txt or sg(v)}</p></div>'
+def barra_der(v, esc, txt=None, cb='bs', cn='ns'):
+    return f'<div class="z-s"><div class="{cb}" style="width:{max(2, round(abs(v) * esc))}px"></div><p class="{cn}">{txt or sg(v)}</p></div>'
 
 
 def escribe(nombre, html):
@@ -113,27 +114,27 @@ rec, hoy = M.loc[REC], M.loc[HOY]
 
 # ------------------------------------------------------------------ lámina: plata
 eb, esu = escala(-M.baja.min(), 320, 70), escala(M.sube.max(), 444, 70); e1 = min(eb, esu)
-filas = [f'<div class="fila tot">\n<p class="c-tf">Total del sistema</p><p class="c-tf">{es(N)} barras</p><div class="z-b"></div><div class="z-s"></div><p class="c-nf">{miles(TOT)}</p><p class="c-nf">100 %</p>\n</div>']
+filas = [f'<div class="fila tot">\n<p class="c-tf">Total comparado</p><p class="c-tf">{es(N)} barras</p><div class="z-b"></div><div class="z-s"></div><p class="c-nf">{miles(TOT)}</p><p class="c-nf">100 %</p>\n</div>']
 for c in ORDEN:
     r = M.loc[c]; ct, cn, rc = clases(c)
     filas.append(f'<div class="fila{rc}">\n<p class="{ct}">{NOM[c][0]}</p><p class="{ct}">{NOM[c][1]}</p>\n{barra_izq(r.baja, e1)}\n{barra_der(r.sube, e1)}\n'
                  f'<p class="{cn}">{es(r["abs"])}</p><p class="{cn}">{pc(100 * r["abs"] / TOT, 2)}</p>\n</div>')
 escribe('plata', f'''<section id="plata" data-transition="fade">
 <h2>Cuánta plata mueve cada opción</h2>
-<p class="lead">MW de cada barra × cambio de su precio de nudo respecto de PN2604, de menor a mayor MM$/mes.</p>
+<p class="lead">MW × cambio del precio de nudo de cada barra respecto de PN2604, de menor a mayor. Destacada: la recomendada.</p>
 <div class="chart">
 <div class="grp-p">
 <div></div><p class="g-pn">MM$/mes = MW × cambio de precio de nudo</p><p class="g-tr">% del total</p>
 </div>
 <div class="cab">
-<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hb">← Baja el precio</p><p class="c-hs">Sube el precio →</p><p class="c-hn">Total</p><p class="c-hn">del sistema</p>
+<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hb">← Baja el precio</p><p class="c-hs">Sube el precio →</p><p class="c-hn">Total</p><p class="c-hn">comparado</p>
 </div>
 {chr(10).join(filas)}
 </div>
 <div class="pie-chart">
-<p class="nota">MW del {BAL}: inyección + retiro, en positivo. Precios: PN2604. Destacada: la recomendada.</p>
+<p class="nota">MW del Balance 2610 def (octubre 2026): inyección + retiro, en positivo. Total comparado: {es(N)} de {es(NTOT)} barras, {pc(COB)} de los MW.</p>
 </div>
-<aside>Cada fila es una combinación de datos y método. Azul a la izquierda: plata de barras cuyo precio baja. Naranjo a la derecha: plata de barras cuyo precio sube. Total es la suma sin signo, y al lado va qué porcentaje es de toda la potencia valorizada (inyección más retiro a precio vigente, unos {es(TOT / 1000)} mil millones al mes). El cálculo actual con el ENT mueve {es(hoy["abs"])} millones al mes, {pc(100 * hoy["abs"] / TOT, 2)} de la plata. La opción recomendada mueve {es(rec["abs"])}, {pc(100 * rec["abs"] / TOT, 2)}. Quién gana y quién pierde va en la lámina siguiente. Con |Z| (R y X) los resultados son parecidos o peores; el detalle está en el Excel.</aside>
+<aside>Cada fila es una combinación de datos y método. Azul a la izquierda: plata de barras cuyo precio baja. Naranjo a la derecha: plata de barras cuyo precio sube. Total es la suma sin signo, y al lado va qué porcentaje es de la potencia valorizada de las barras comparadas (inyección más retiro a precio vigente, unos {es(TOT / 1000)} mil millones al mes). Se comparan {es(N)} de las {es(NTOT)} barras del Balance, que tienen {pc(COB)} de los MW. El cálculo actual con el ENT mueve {es(hoy["abs"])} millones al mes, {pc(100 * hoy["abs"] / TOT, 2)} de la plata. La opción recomendada mueve {es(rec["abs"])}, {pc(100 * rec["abs"] / TOT, 2)}. Quién gana y quién pierde va en la lámina siguiente. Con |Z| (R y X) los resultados son parecidos en la mayoría de las opciones y peores con PowerFactory; el detalle está en el Excel.</aside>
 </section>
 ''')
 
@@ -144,10 +145,10 @@ ei = min(escala(max(-gi.min(), 1), 200, 50), escala(max(gi.max(), 1), 200, 70));
 
 def neto(v, esc):
     t = es(abs(v))
-    return (barra_izq(v, esc, t) + '<div class="z-s"></div>') if v < 0 else ('<div class="z-b"></div>' + barra_der(v, esc, t))
+    return (barra_izq(v, esc, t, 'bm', 'nm') + '<div class="z-s"></div>') if v < 0 else ('<div class="z-b"></div>' + barra_der(v, esc, t, 'bg', 'ng'))
 
 
-filas = [f'<div class="fila-l tot">\n<p class="c-tf">Total del sistema</p><p class="c-tf">{es(N)} barras</p><p class="c-nf">{miles(TOT_I)}</p><div class="z-b"></div><div class="z-s"></div><p class="c-nf">{miles(TOT_R)}</p>\n</div>']
+filas = [f'<div class="fila-l tot">\n<p class="c-tf">Total comparado</p><p class="c-tf">{es(N)} barras</p><p class="c-nf">{miles(TOT_I)}</p><div class="z-b"></div><div class="z-s"></div><p class="c-nf">{miles(TOT_R)}</p>\n</div>']
 for c in ORDEN:
     r = M.loc[c]; ct, cn, rc = clases(c)
     filas.append(f'<div class="fila-l{rc}">\n<p class="{ct}">{NOM[c][0]}</p><p class="{ct}">{NOM[c][1]}</p>'
@@ -155,26 +156,26 @@ for c in ORDEN:
                  f'<p class="c-n">{es(r["ret+"])} / {es(-r["ret-"])}</p>{neto(-r["ret"], er)}\n</div>')
 escribe('lados', f"""<section id="lados" data-transition="fade">
 <h2>A quién le conviene: generación y retiros</h2>
-<p class="lead">MM$/mes respecto de PN2604. Barra a la derecha = le conviene: la generación recibe más plata, los retiros pagan menos.</p>
+<p class="lead">MM$/mes respecto de PN2604. Verde a la derecha = le conviene: la generación recibe más plata, los retiros pagan menos.</p>
 <div class="chart">
 <div class="grp-l">
 <div></div><p class="g-pn">Generación: plata que recibe</p><p class="g-tr">Retiros: plata que pagan</p>
 </div>
 <div class="cab-l">
-<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hn">Detalle</p><p class="c-hb">← Recibe menos</p><p class="c-hs">Recibe más →</p><p class="c-hn">Detalle</p><p class="c-hb">← Pagan más</p><p class="c-hs">Pagan menos →</p>
+<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hn">Detalle</p><p class="c-hm2">← Recibe menos</p><p class="c-hg">Recibe más →</p><p class="c-hn">Detalle</p><p class="c-hm2">← Pagan más</p><p class="c-hg">Pagan menos →</p>
 </div>
 {chr(10).join(filas)}
 </div>
 <div class="pie-chart">
-<p class="nota">Detalle generación: recibe menos / recibe más. Detalle retiros: pagan más / pagan menos. La barra es la diferencia entre los dos.</p>
+<p class="nota">Detalle: generación recibe menos / más; retiros pagan más / menos. Barra: neto. No es un balance cerrado: los lados no se compensan.</p>
 </div>
-<aside>Misma plata de la lámina anterior, separada por lado. Todas las cifras son montos en millones de pesos al mes, sin signo: la dirección la dice el encabezado. Si el precio de nudo de una barra sube, la generación de esa barra recibe más plata y los retiros de esa barra pagan más. Si baja, al revés. La barra de color es el resultado neto de cada lado, y va a la derecha cuando le conviene. Con la opción recomendada la generación {"recibe" if rec["iny"] > 0 else "deja de recibir"} {es(abs(rec["iny"]))} millones {"más" if rec["iny"] > 0 else ""} y los retiros pagan {es(abs(rec["ret"]))} millones {"menos" if rec["ret"] < 0 else "más"}. Con el cálculo actual y el ENT la generación {"recibe" if hoy["iny"] > 0 else "deja de recibir"} {es(abs(hoy["iny"]))} millones {"más" if hoy["iny"] > 0 else ""} y los retiros pagan {es(abs(hoy["ret"]))} millones {"menos" if hoy["ret"] < 0 else "más"}. Referencia: toda la generación a precio vigente son unos {es(TOT_I / 1000)} mil millones al mes y todos los retiros unos {es(TOT_R / 1000)} mil millones. {BAL}.</aside>
+<aside>Misma plata de la lámina anterior, separada por lado. Todas las cifras son montos en millones de pesos al mes, sin signo: la dirección la dice el encabezado. Si el precio de nudo de una barra sube, la generación de esa barra recibe más plata y los retiros de esa barra pagan más. Si baja, al revés. La barra de color es el resultado neto de cada lado, y va a la derecha cuando le conviene. Con la opción recomendada la generación {"recibe" if rec["iny"] > 0 else "deja de recibir"} {es(abs(rec["iny"]))} millones {"más" if rec["iny"] > 0 else ""} y los retiros pagan {es(abs(rec["ret"]))} millones {"menos" if rec["ret"] < 0 else "más"}. Con el cálculo actual y el ENT la generación {"recibe" if hoy["iny"] > 0 else "deja de recibir"} {es(abs(hoy["iny"]))} millones {"más" if hoy["iny"] > 0 else ""} y los retiros pagan {es(abs(hoy["ret"]))} millones {"menos" if hoy["ret"] < 0 else "más"}. Referencia: la generación de las barras comparadas a precio vigente son unos {es(TOT_I / 1000)} mil millones al mes y los retiros unos {es(TOT_R / 1000)} mil millones; las barras comparadas cubren {pc(COB_I)} de la generación del Balance y {pc(COB_R)} de los retiros, por eso la generación aparece más chica. Los netos de los dos lados no se compensan porque se valoriza la misma potencia a otro precio; no es un balance cerrado. {BAL}.</aside>
 </section>
 """)
 
 # ------------------------------------------------------------------ lámina: precios
 e3 = min(escala(M.n_baja.max(), 270, 50), escala(M.n_sube.max(), 230, 50))
-filas = [f'<div class="fila-pr tot">\n<p class="c-tf">Total del sistema</p><p class="c-tf">{es(N)} barras</p><div class="z-b"></div><div class="z-s"></div><p class="c-nf">{es(N)} · 100 %</p>\n</div>']
+filas = [f'<div class="fila-pr tot">\n<p class="c-tf">Total comparado</p><p class="c-tf">{es(N)} barras</p><div class="z-b"></div><div class="z-s"></div><p class="c-nf">{es(N)} · 100 %</p>\n</div>']
 for c in ORDEN:
     r = M.loc[c]; ct, cn, rc = clases(c); t = r.n_baja + r.n_sube
     filas.append(f'<div class="fila-pr{rc}">\n<p class="{ct}">{NOM[c][0]}</p><p class="{ct}">{NOM[c][1]}</p>\n{barra_izq(r.n_baja, e3, es(r.n_baja))}\n{barra_der(r.n_sube, e3, es(r.n_sube))}\n'
@@ -187,12 +188,12 @@ escribe('precios', f'''<section id="precios" data-transition="fade">
 <div></div><p class="g-pn">Barras cuyo precio de nudo cambia</p><p class="g-tr">Tamaño del cambio</p>
 </div>
 <div class="cab-pr">
-<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hb">← Baja</p><p class="c-hs">Sube →</p><p class="c-hn">Total · %</p><p class="c-hk">Prom. baja / sube</p><p class="c-hk">Total</p><p class="c-hk">Más de 5 %</p>
+<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hb">← Baja</p><p class="c-hs">Sube →</p><p class="c-hn">Total · %</p><p class="c-hk">Prom. baja / sube</p><p class="c-hk">Neto</p><p class="c-hk">Más de 5 %</p>
 </div>
 {chr(10).join(filas)}
 </div>
 <div class="pie-chart">
-<p class="nota">Prom. baja / sube: de las barras que cambian, en % de su precio vigente. Total: cambio del precio promedio de las {es(N)} barras.</p>
+<p class="nota">Prom. baja / sube: de las barras que cambian, en % de su precio vigente. Neto: cambio del precio promedio de todas. Más de 5 %: sube o baja.</p>
 </div>
 <aside>Esta lámina mira solo precios, sin multiplicar por MW. Barras azules: cuántas barras quedan con un precio de nudo más bajo que el vigente. Naranjas: cuántas con uno más alto. A la derecha, de qué tamaño es el cambio: promedio de las que bajan y de las que suben, y el cambio del precio promedio de todas las barras. La última columna cuenta las barras cuyo precio cambia más de 5 %: con la opción recomendada son {es(rec.n5)}; con el método actual y el ENT, {es(hoy.n5)}.</aside>
 </section>
@@ -218,7 +219,7 @@ escribe('nivel', f'''<section id="nivel" data-transition="fade">
 {chr(10).join(filas)}
 </div>
 <div class="pie-chart">
-<p class="nota">Precio de nudo promedio en $/kW-mes y su cambio respecto de PN2604. MW del {BAL}.</p>
+<p class="nota">Promedios sobre las {es(N)} barras comparadas, en $/kW-mes, y su cambio respecto de PN2604. MW del Balance 2610 def (octubre 2026).</p>
 </div>
 <aside>Esta lámina muestra el nivel del precio de nudo, en pesos, con cada opción. Primera fila: lo vigente. Tres miradas: el promedio simple de las {es(N)} barras; el precio promedio que reciben las inyecciones, ponderado por sus MW; y el precio promedio que pagan los retiros, ponderado por sus MW. Es un resumen: la plata de las otras láminas se calcula barra por barra, no con estos promedios. Con la opción recomendada el promedio simple cambia {sg(rec.p_simple - P0["simple"], 1)} pesos, el de las inyecciones {sg(rec.p_iny - P0["iny"], 1)} y el de los retiros {sg(rec.p_ret - P0["ret"], 1)} pesos por kW-mes. En promedio los precios casi no se mueven; lo que cambia es qué barras quedan con qué precio.</aside>
 </section>
@@ -228,7 +229,7 @@ escribe('nivel', f'''<section id="nivel" data-transition="fade">
 e5 = min(escala(M.cerca.max(), 160, 50), escala(M.lejos.max(), 310, 50)); e6 = escala(max(M.k100.max(), K100_PN), 264 - 22, 125)
 N_MW = int((mw > 0).sum())
 k = lambda v: f'<div class="z-k"><div class="bk" style="width:{round(v * e6)}px"></div><p class="nk">{es(v)} · {pc(100 * v / N)}</p></div>'
-filas = [f'<div class="fila-t tot">\n<p class="c-tf t1">Total del sistema</p><p class="c-tf t2">{es(N)} barras</p><p class="c-nf t3">{es(N)} · 100 % · {es(N_MW)}</p>\n</div>',
+filas = [f'<div class="fila-t tot">\n<p class="c-tf t1">Total comparado</p><p class="c-tf t2">{es(N)} barras</p><p class="c-nf t3">{es(N)} · 100 % · {es(N_MW)}</p>\n</div>',
          f'<div class="fila-d">\n<p class="c-t">PN2604 (vigente)</p><p class="c-t">—</p>\n<div class="z-b"></div>\n<div class="z-s"></div>\n<p class="c-m">—</p>\n{k(K100_PN)}\n<p class="c-n">—</p>\n</div>']
 for c in ORDEN:
     r = M.loc[c]; ct, cn, rc = clases(c)
@@ -265,16 +266,16 @@ escribe('problema', f'''<section id="problema" data-transition="fade">
 <div class="card">
 <p class="card-big">668</p>
 <h3 class="card-t">Los datos del ENT tienen diferencias</h3>
-<p class="card-p">668 tramos del ENT tienen una reactancia distinta a la de CNE o Infotécnica.</p>
+<p class="card-p">668 grupos de tramos del ENT (circuitos en paralelo) difieren 15 % o más de CNE o Infotécnica.</p>
 </div>
 <div class="card">
 <p class="card-big">{es(hoy.distintas)}</p>
 <h3 class="card-t">El resultado ya difiere de lo vigente</h3>
-<p class="card-p">{es(hoy.distintas)} de {es(N)} barras quedan en otra troncal que la vigente. Eso mueve {es(hoy["abs"])} MM$/mes de precio.</p>
+<p class="card-p">{es(hoy.distintas)} de {es(N)} barras quedan en otra troncal que la vigente ({es(hoy.dist_mw)} con MW). Eso mueve {es(hoy["abs"])} MM$/mes de precio.</p>
 </div>
 </div>
 <p class="nota pie-problema">PN2604 = asignación vigente de cada barra a su subestación troncal. Todo se compara contra ella, con el {BAL}.</p>
-<aside>Tres problemas distintos. Uno: el método suma ohm de distintas tensiones, lo que no tiene base física. Dos: el catastro ENT tiene 668 tramos con reactancia distinta a las otras fuentes. Tres: por eso el cálculo actual ya no reproduce la asignación vigente: {es(hoy.distintas)} barras distintas y {es(hoy["abs"])} millones al mes que cambian de precio.</aside>
+<aside>Tres problemas distintos. Uno: el método suma ohm de distintas tensiones, lo que no tiene base física. Dos: el catastro ENT tiene 668 grupos de tramos cuya reactancia difiere 15 % o más de las otras fuentes. Tres: el cálculo actual no reproduce la asignación vigente: {es(hoy.distintas)} barras distintas y {es(hoy["abs"])} millones al mes que cambian de precio.</aside>
 </section>
 ''')
 escribe('lectura', f'''<section id="lectura" data-transition="fade">
@@ -286,19 +287,19 @@ escribe('lectura', f'''<section id="lectura" data-transition="fade">
 <div class="hz-tx"><h3>Los datos pesan tanto como el método</h3><p class="hz-p">Sin tocar el método, cambiar el ENT por PowerFactory baja la plata movida a {pc(100 * pfa["abs"] / hoy["abs"])} de lo que era.</p></div>
 </div>
 <div class="hz">
-<div class="hz-num"><p class="hz-n">{es(hoy["abs"])} → {es(rec["abs"])}</p><p class="hz-u">MM$/mes, método propuesto</p></div>
-<div class="hz-tx"><h3>Referir y unir la subestación acerca a lo vigente</h3><p class="hz-p">Con ENT ({es(ers["abs"])}) o con PowerFactory ({es(rec["abs"])}), mueve cerca de la mitad que el cálculo actual.</p></div>
+<div class="hz-num"><p class="hz-n">{es(hoy["abs"])} → {es(ers["abs"])}</p><p class="hz-u">MM$/mes, ENT, método propuesto</p></div>
+<div class="hz-tx"><h3>Con el ENT, referir y unir la subestación acerca a lo vigente</h3><p class="hz-p">Baja a {pc(100 * ers["abs"] / hoy["abs"])} de lo que era. Con PowerFactory el método propuesto mueve {es(rec["abs"])} y el actual {es(pfa["abs"])}.</p></div>
 </div>
 <div class="hz">
 <div class="hz-num"><p class="hz-n">{es(ers["abs"])} → {es(erc["abs"])}</p><p class="hz-u">MM$/mes, al corregir el ENT</p></div>
 <div class="hz-tx"><h3>Corregir el ENT aleja de lo vigente, y es esperable</h3><p class="hz-p">PN2604 se calculó con datos antiguos. PowerFactory da {es(rec["abs"])}.</p></div>
 </div>
 <div class="hz">
-<div class="hz-num"><p class="hz-n">{es(n50)} barras</p><p class="hz-u">a más de 50 km de diferencia</p></div>
+<div class="hz-num"><p class="hz-n">{es(n50)} barras</p><p class="hz-u">con la troncal más de 50 km más cerca o más lejos</p></div>
 <div class="hz-tx"><h3>Lo geográficamente raro es poco</h3><p class="hz-p">Con la opción recomendada pesan {pc(100 * rec.plata50 / rec["abs"])} de la plata. Se revisan una a una antes de aplicar.</p></div>
 </div>
 </div>
-<aside>Primera lectura: buena parte de la diferencia con lo vigente viene de los datos del ENT, no solo del método. Segunda: el método propuesto da resultados parecidos con las dos fuentes, es estable. Tercera: corregir el ENT aleja de PN2604 porque PN2604 se hizo con datos viejos; no es un error. Cuarta: las barras que saltan a una troncal a más de 50 km de la vigente son {es(n50)} y mueven poca plata.</aside>
+<aside>Primera lectura: buena parte de la diferencia con lo vigente viene de los datos del ENT, no solo del método. Segunda: con el ENT el método propuesto baja la plata a cerca de la mitad, y da un total parecido con las dos fuentes ({es(ers["abs"])} y {es(rec["abs"])}), aunque no en las mismas barras. Con PowerFactory el método actual mueve menos plata ({es(pfa["abs"])}) que el propuesto ({es(rec["abs"])}): el propuesto se recomienda por su base física, no por mover menos. Tercera: corregir el ENT aleja de PN2604 porque PN2604 se hizo con datos viejos; no es un error. Cuarta: las barras cuya distancia a la troncal cambia en más de 50 km, más cerca o más lejos, son {es(n50)} y mueven poca plata.</aside>
 </section>
 ''')
 escribe('decision', f'''<section id="decision" class="oscura">
@@ -315,7 +316,7 @@ escribe('decision', f'''<section id="decision" class="oscura">
 </div>
 <div class="espacio"></div>
 <p class="plan-b">Si PowerFactory no se aprueba: mismo método con el ENT, corrigiendo por grupos los tramos imprescindibles.</p>
-<aside>Recomendación: referir a 220 kV, tratar toda la subestación troncal como la troncal, usar solo X y tomar la red de PowerFactory, que es el modelo del propio Balance. Razones: tiene base física, es estable entre fuentes, evita revisar 668 tramos del ENT y es auditable porque el cálculo se hace fuera de PowerFactory. Plan B: mismo método con el ENT corrigiendo los tramos imprescindibles. Lo que hay que decidir: el método, la fuente de datos, si se usa un radio geográfico como resguardo y si se revisan antes las barras de más plata y las de más de 50 km. Pendiente después de decidir: completar la minuta.</aside>
+<aside>Recomendación: referir a 220 kV, tratar toda la subestación troncal como la troncal, usar solo X y tomar la red de PowerFactory, que es el modelo del propio Balance. Razones: tiene base física, da un total parecido con las dos fuentes, no depende de corregir los datos del ENT y es auditable porque el cálculo se hace fuera de PowerFactory. Ojo: con PowerFactory el método actual mueve menos plata ({es(pfa["abs"])} MM$/mes) que el propuesto; se recomienda el propuesto porque el actual suma ohm de distintas tensiones. Plan B: mismo método con el ENT corrigiendo los tramos imprescindibles. Lo que hay que decidir: el método, la fuente de datos, si se usa un radio geográfico como resguardo y si se revisan antes las barras de más plata y las de más de 50 km. Pendiente después de decidir: completar la minuta.</aside>
 </section>
 ''')
 
@@ -337,7 +338,7 @@ me, em = int(_re.loc[REC].iloc[1]), int(_re.loc[REC].iloc[3]); mh, eh = int(_re.
 escribe('ap-empresas', f'''<section id="ap-empresas" data-transition="fade">
 <p class="eyebrow">MATERIAL COMPLEMENTARIO</p>
 <h2>Quién mejora y quién empeora con la opción recomendada</h2>
-<p class="lead">De {es(len(ne))} empresas: {me} mejoran ({sg(ne[ne > .5].sum())} MM$/mes), {em} empeoran ({sg(ne[ne < -.5].sum())}) y el resto casi no cambia.</p>
+<p class="lead">De {es(len(ne))} empresas con barras comparadas: {me} mejoran ({sg(ne[ne > .5].sum())} MM$/mes), {em} empeoran ({sg(ne[ne < -.5].sum())}) y el resto casi no cambia.</p>
 <div class="chart">
 <div class="cab-e">
 <p class="c-h">Empresa (nombre del Balance)</p><p class="c-hb">← Empeora</p><p class="c-hs">Mejora → MM$/mes</p><p class="c-hk">Viene de</p>
@@ -348,7 +349,7 @@ escribe('ap-empresas', f'''<section id="ap-empresas" data-transition="fade">
 <p class="nota">Mejoran o empeoran: más de 0,5 MM$/mes. Otras {poco} cambian menos y {nada} no cambian.</p>
 <p class="nota">Primera estimación: MW de cada empresa × cambio de precio de nudo de su barra. No pasa por la reliquidación del Balance.</p>
 </div>
-<aside>Por empresa, usando la hoja 05 del {BAL}: cada inyección y cada retiro se multiplica por el cambio de precio de nudo de su barra. Positivo es que la empresa queda mejor: recibe más por lo que inyecta o paga menos por lo que retira. Es una primera estimación a precio de nudo: el Balance real reliquida, así que los montos finales cambian. Con el cálculo actual y el ENT cambiarían {mh + eh} empresas: {mh} mejoran y {eh} empeoran. El detalle de todas las empresas está en efecto_por_empresa.csv.</aside>
+<aside>Por empresa, usando la hoja 05 del {BAL}: cada inyección y cada retiro se multiplica por el cambio de precio de nudo de su barra. Positivo es que la empresa queda mejor: recibe más por lo que inyecta o paga menos por lo que retira. Es una primera estimación a precio de nudo: el Balance real reliquida, así que los montos finales cambian. Con el cálculo actual y el ENT cambiarían más de 0,5 MM$/mes {mh + eh} empresas: {mh} mejoran y {eh} empeoran. El detalle de todas las empresas está en efecto_por_empresa.csv.</aside>
 </section>
 ''')
 
@@ -356,7 +357,7 @@ escribe('ap-empresas', f'''<section id="ap-empresas" data-transition="fade">
 RE = pd.read_csv(DATOS / 'efecto_por_empresa_resumen.csv', index_col='opción', encoding='utf-8-sig')
 cm, ce, pm, pe_, cp = 'mejoran (> 0,5 MM$/mes)', 'empeoran (< −0,5 MM$/mes)', 'MM$/mes de las que mejoran', 'MM$/mes de las que empeoran', 'cambian menos de 0,5'
 e9 = min(escala(-RE[pe_].min(), 470, 125), escala(RE[pm].max(), 570, 125)); NE = int(RE['empresas'].iloc[0])   # largo de la barra = plata
-filas = [f'<div class="fila-em tot">\n<p class="c-tf">Total del sistema</p><p class="c-tf">{es(NE)} empresas</p>\n</div>']
+filas = [f'<div class="fila-em tot">\n<p class="c-tf">Total comparado</p><p class="c-tf">{es(NE)} empresas</p>\n</div>']
 for c in ORDEN:
     r = RE.loc[c]; ct, cn, rc = clases(c)
     filas.append(f'<div class="fila-em{rc}">\n<p class="{ct}">{NOM[c][0]}</p><p class="{ct}">{NOM[c][1]}</p>\n{barra_izq(r[pe_], e9, f"{es(r[ce])} · {sg(r[pe_])}")}\n'
@@ -375,7 +376,7 @@ escribe('ap-empresas-met', f"""<section id="ap-empresas-met" data-transition="fa
 {chr(10).join(filas)}
 </div>
 <div class="pie-chart">
-<p class="nota">Largo de la barra = plata. Mejora = recibe más por su inyección o paga menos por sus retiros. Primera estimación, sin reliquidación.</p>
+<p class="nota">Barra = plata. Mejora = recibe más o paga menos. El resto de las {es(NE)} empresas no cambia. Primera estimación, sin reliquidación.</p>
 </div>
 <aside>Por cada opción, cuántas empresas quedan mejor y cuántas peor que con la asignación vigente, contando solo las que cambian más de medio millón de pesos al mes. En cada barra van dos cifras: el número de empresas y la plata que suma ese grupo en millones de pesos al mes; el largo de la barra es la plata. La última columna son las empresas que cambian menos que eso. Con la opción recomendada mejoran {es(rr[cm])} empresas ({sg(rr[pm])} millones al mes) y empeoran {es(rr[ce])} ({sg(rr[pe_])}). Con el cálculo actual y el ENT mejoran {es(rh[cm])} y empeoran {es(rh[ce])}. Son pocas empresas frente a las barras que cambian porque la mitad de esas barras no tiene inyección ni retiro, y porque muchas empresas cambian montos muy chicos. {BAL}.</aside>
 </section>
@@ -390,9 +391,9 @@ def dif(a, b):
     return int(d.sum()), float(((x.map(precio) - y.map(precio)).abs() * mwc)[d].sum() / 1000)
 
 
-filas = []
+filas = []; DIF = {}
 for nom, m in [('Actual, sin referir', 'Actual'), ('Referido', 'Referido X'), ('Ref + trafo troncal', 'Ref+TT X'), ('Ref + subestación', 'Ref+Sub X')]:
-    (n1, p1), (n2, p2) = dif(f'PF {m}', f'ENT {m}'), dif(f'PF {m}', f'ENT corregido {m}')
+    (n1, p1), (n2, p2) = dif(f'PF {m}', f'ENT {m}'), dif(f'PF {m}', f'ENT corregido {m}'); DIF[m] = (n1, p1, n2, p2)
     ct, cn, rc = ('c-tf', 'c-nf', ' rec') if m == 'Ref+Sub X' else ('c-t', 'c-n', '')
     filas.append(f'<div class="fila-a{rc}">\n<p class="{ct}">{nom}</p><p class="{cn}">{es(n1)} · {es(p1)}</p><p class="{cn}">{es(n2)} · {es(p2)}</p>\n</div>')
 CA = pd.read_csv(DATOS / 'pf_vs_ent.csv', index_col='barra', encoding='utf-8-sig')
@@ -401,7 +402,7 @@ gv = lambda k_, c_: (g.loc[k_, c_] if k_ in g.index else 0)
 ub_n, ub_m = gv('2', 'n') + gv('3', 'n'), gv('2', 'mm') + gv('3', 'mm')
 escribe('ap-fuentes', f'''<section id="ap-fuentes" data-transition="fade">
 <p class="eyebrow">MATERIAL COMPLEMENTARIO</p>
-<h2>PowerFactory y ENT quedan igual de cerca de lo vigente, pero no con las mismas barras</h2>
+<h2>PowerFactory y ENT actual: parecidos en cuántas barras cambian, pero no son las mismas barras</h2>
 <div class="ap">
 <div class="ap-izq">
 <div class="cab-a">
@@ -411,15 +412,15 @@ escribe('ap-fuentes', f'''<section id="ap-fuentes" data-transition="fade">
 <p class="nota ap-nota">Barras con troncal distinta entre las dos fuentes · MM$/mes (MW × diferencia de precio de nudo). {es(N)} barras, con X.</p>
 </div>
 <div class="ap-der">
-<p class="punto"><b>Por qué difieren las {es(tn)} barras</b> (Ref + subestación):</p>
-<p class="punto"><b>{es(gv("1", "n"))} · {pc(100 * gv("1", "mm") / tm)} de la plata:</b> dato del ENT. Al corregirlo, coincide con PowerFactory.</p>
-<p class="punto"><b>{es(gv("4", "n"))} · {pc(100 * gv("4", "mm") / tm)}:</b> casi empate, menos de 5 % de margen entre dos troncales.</p>
-<p class="punto"><b>{es(ub_n)} · {pc(100 * ub_m / tm)}:</b> ubicación de la barra ({es(gv("3", "n"))} solo por nombre en PowerFactory, {es(gv("2", "n"))} que el ENT no tiene).</p>
+<p class="punto"><b>Por qué difieren las {es(tn)} barras</b> (Ref + subestación, PowerFactory vs ENT actual):</p>
+<p class="punto"><b>{es(gv("1", "n"))} · {pc(100 * gv("1", "mm") / tm)} de la plata:</b> dato del ENT. Al corregirlo, esas barras coinciden con PowerFactory.</p>
+<p class="punto"><b>{es(gv("4", "n"))} · {pc(100 * gv("4", "mm") / tm)}:</b> casi empate entre las dos troncales (menos de 5 % de margen).</p>
+<p class="punto"><b>{es(ub_n)} · {pc(100 * ub_m / tm)}:</b> ubicación de la barra ({es(gv("3", "n"))} sin confirmar por topología en PowerFactory, {es(gv("2", "n"))} que el ENT no tiene).</p>
 <p class="punto"><b>{es(gv("5", "n"))} · {pc(100 * gv("5", "mm") / tm)}:</b> sin explicar, por revisar.</p>
-<p class="punto-s">Ejemplo: trafo Los Almendros 220/110. ENT 38,0 Ω; validación 12,7 Ω; PowerFactory 12,7 Ω.</p>
+<p class="punto-s">Ejemplo de dato: trafo Los Almendros 220/110. ENT 38,0 Ω; validación 12,7 Ω; PowerFactory 12,7 Ω.</p>
 </div>
 </div>
-<aside>Con el mismo método, las dos fuentes asignan distinta troncal a {es(tn)} barras. La mayor parte de la plata de esa diferencia es dato del ENT: son barras que, al corregir el ENT con los valores validados contra CNE e Infotécnica, quedan igual que con PowerFactory. El ejemplo más grande es el transformador Los Almendros 220/110: el ENT lo tiene con el triple de reactancia; con el valor validado, que coincide con el de PowerFactory, varias barras de Santiago oriente pasan a A.Jahuel. Otra parte son casi empates: barras con dos troncales a menos de 5 % de diferencia, donde cualquier dato menor decide. Conclusión: la diferencia entre fuentes es sobre todo dato, no topología.</aside>
+<aside>Con el mismo método, PowerFactory difiere de PN2604 en {es(rec.distintas)} barras y el ENT actual en {es(ers.distintas)}: un número parecido, pero no son las mismas. Entre sí asignan distinta troncal a {es(tn)} barras. Cerca de {pc(100 * gv("1", "mm") / tm)} de la plata de esa diferencia es dato del ENT: son barras que, al corregir el ENT con los valores validados contra CNE e Infotécnica, quedan igual que con PowerFactory. El ejemplo más grande es el transformador Los Almendros 220/110: el ENT lo tiene con el triple de reactancia; con el valor validado, que coincide con el de PowerFactory, varias barras de Santiago oriente pasan a A.Jahuel. Solo {pc(100 * gv("4", "mm") / tm)} de la plata son casi empates entre las dos troncales en disputa. Queda {pc(100 * gv("5", "mm") / tm)} sin explicar: ahí puede haber diferencias de topología entre las dos redes. Corregir todo el ENT no elimina la diferencia: baja de {es(DIF["Ref+Sub X"][0])} a {es(DIF["Ref+Sub X"][2])} barras y de {es(DIF["Ref+Sub X"][1])} a {es(DIF["Ref+Sub X"][3])} millones al mes, y con el ENT corregido el total respecto de PN2604 sube a {es(erc["abs"])}.</aside>
 </section>
 ''')
 
@@ -427,6 +428,8 @@ escribe('ap-fuentes', f'''<section id="ap-fuentes" data-transition="fade">
 fuera = R.index.difference(comun); mwf = (iny_t.add(ret_t, fill_value=0)).reindex(fuera).fillna(0)
 sin_pf = int(R.loc[fuera, 'PF Ref+Sub X'].isna().sum()); sin_ent = int(R.loc[fuera, 'ENT Ref+Sub X'].isna().sum())
 mayor = mwf.idxmax()
+_ne = R.loc[fuera, 'ENT Ref+Sub X'].isna(); _np = R.loc[fuera, 'PF Ref+Sub X'].isna()
+sin_match = int((_ne & (EV.sustituta.reindex(fuera) == 'SIN_MATCH')).sum()); otras = int((~_ne & ~_np).sum())
 MPf = pd.read_csv(DATOS / 'margen_pf.csv', index_col='barra', encoding='utf-8-sig')['margen %'].reindex(comun)
 MEn = pd.read_csv(DATOS / 'margen_ent.csv', index_col='barra', encoding='utf-8-sig')['actual: margen %'].reindex(comun)
 L50 = pd.read_excel(DATOS / 'minimo_camino_powerfactory.xlsx', sheet_name='Revisar ≥50 km')
@@ -439,7 +442,7 @@ escribe('ap-pendientes', f'''<section id="ap-pendientes">
 <h3>{es(len(fuera))} de {es(NTOT)} barras sin comparar</h3>
 <ul class="lista-c">
 <li>El Balance tiene {es(NTOT)} barras. Se comparan las {es(N)} que tienen resultado en las tres fuentes.</li>
-<li>Faltan: {es(sin_pf)} sin resultado con PowerFactory y {es(sin_ent)} sin resultado con el ENT (el ENT no las tiene ni les asigna sustituta).</li>
+<li>Faltan: {es(sin_pf)} sin resultado con PowerFactory y {es(sin_ent)} sin resultado con el ENT ({es(sin_match)} de ellas no están en el ENT ni tienen sustituta){"; otras " + es(otras) + " solo carecen de ENT corregido" if otras else ""}.</li>
 <li>{es(int((mwf > 0).sum()))} tienen MW: {es(mwf.sum())} MW, {pc(100 * mwf.sum() / MWTOT, 1)} del total. La mayor es {mayor.replace("_", " ").split()[0]} ({es(mwf.max())} MW).</li>
 </ul>
 </div>
@@ -447,14 +450,14 @@ escribe('ap-pendientes', f'''<section id="ap-pendientes">
 <h3>Pendientes y riesgos</h3>
 <ul class="lista-c">
 <li>Casi empates: {pc(100 * (MPf < 5).mean())} de las barras con PowerFactory y {pc(100 * (MEn < 5).mean())} con el ENT tienen menos de 5 % de margen entre dos troncales.</li>
-<li>{es(len(L50))} barras a más de 50 km de diferencia con PN2604: quedan {es(por_rev)} por revisar una a una.</li>
+<li>{es(len(L50))} barras a más de 50 km de diferencia con PN2604 (con PowerFactory o con el ENT): quedan {es(por_rev)} por revisar una a una.</li>
 <li>Efecto por empresa: es una primera estimación; falta pasarla por el Balance completo.</li>
 <li>Coordenadas malas en algunas barras: afectan las columnas de distancia.</li>
 <li>Respaldo escrito del cambio de método: minuta por completar.</li>
 </ul>
 </div>
 </div>
-<aside>De las {es(NTOT)} barras del {BAL}, {es(len(fuera))} no entran en las tablas porque les falta resultado en alguna fuente. Con PowerFactory el problema es parear el nombre; con el ENT, que no tiene la barra ni una sustituta. La lista con candidatos está en barras_sin_ubicar_powerfactory.xlsx. Un casi empate es una barra con dos troncales a casi la misma distancia eléctrica, donde un cambio menor en un dato cambia la asignación.</aside>
+<aside>De las {es(NTOT)} barras del {BAL}, {es(len(fuera))} no entran en las tablas porque les falta resultado en alguna fuente. Con PowerFactory las barras existen en el modelo y el problema es ubicarlas (parear el nombre o confirmar la ubicación); con el ENT, la mayoría no está en el catastro ni tiene sustituta. La lista con candidatos está en barras_sin_ubicar_powerfactory.xlsx. Un casi empate es una barra con dos troncales a casi la misma distancia eléctrica, donde un cambio menor en un dato cambia la asignación.</aside>
 </section>
 ''')
 assert (M.cerca + M.lejos + M.igual == M.distintas).all()

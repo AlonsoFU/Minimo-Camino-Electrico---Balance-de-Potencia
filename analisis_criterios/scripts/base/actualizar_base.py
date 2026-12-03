@@ -34,7 +34,7 @@ base.columns = base.iloc[3].values; base = base.iloc[4:].reset_index(drop=True)
 rev = pd.read_csv(BALANCE_REPO / 'data/minimo_camino/revision/2025/pre/revision_subsistemas.csv')
 base = pd.concat([base, rev[['barra_balance_fisico', 'subsistema']].rename(columns={'barra_balance_fisico': 'Barra', 'subsistema': 'Subsistema'})],
                  ignore_index=True).dropna(subset=['Barra']).drop_duplicates('Barra')
-sub_b = dict(zip(base.Barra, base.Subsistema))
+sub_b = {b: v for b, v in zip(base.Barra, base.Subsistema) if isinstance(v, str) and v.strip()}   # vacío = sin subsistema
 pncp = pd.read_excel(INSUMOS / 'Barras_PNCP.xlsx', sheet_name='barras', usecols='B:E', header=None)
 for i in range(10):
     if any('NombrePNCP' in str(v) for v in pncp.iloc[i].values):
