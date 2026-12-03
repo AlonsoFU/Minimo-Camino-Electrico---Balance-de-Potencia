@@ -4,13 +4,13 @@
   "lists": "css",
   "format": {"v": 1, "shared": ["project/deck.css"]},
   "title": "Mínimo camino eléctrico: qué decidir",
-  "order": ["portada", "problema", "opciones", "plata", "lados", "precios", "nivel", "distancia", "lectura", "decision", "ap-empresas", "ap-empresas-met", "ap-fuentes", "ap-pendientes"],
+  "order": ["portada", "problema", "opciones", "plata", "lados", "precios", "nivel", "distancia", "ap-empresas-met", "ap-empresas", "lectura", "decision", "ap-fuentes", "ap-pendientes"],
   "cover": "portada",
   "sections": {
     "s1": {"description": "El problema: la norma no dice cómo calcular la distancia eléctrica, y el método y los datos actuales tienen fallas.", "start": "portada"},
-    "s2": {"description": "Las opciones de método y de datos, y cuánta plata mueve cada combinación respecto de lo vigente.", "start": "opciones"},
+    "s2": {"description": "Las opciones de método y de datos, cuánto mueve cada combinación respecto de lo vigente y el efecto por empresa.", "start": "opciones"},
     "s3": {"description": "Qué nos dicen los números, la recomendación y lo que hay que decidir.", "start": "lectura"},
-    "s4": {"description": "Material complementario: efecto por empresa, en qué difieren PowerFactory y ENT, qué barras quedan fuera de la comparación y qué falta.", "start": "ap-empresas"}
+    "s4": {"description": "Material complementario: en qué difieren PowerFactory y ENT, qué barras quedan fuera de la comparación y qué falta.", "start": "ap-fuentes"}
   },
   "faces": {
     "space-grotesk": {"family": "Space Grotesk", "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap"},
