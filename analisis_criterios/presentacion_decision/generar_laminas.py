@@ -120,13 +120,13 @@ for c in ORDEN:
                  f'<p class="{cn}">{es(r["abs"])}</p><p class="{cn}">{pc(100 * r["abs"] / TOT, 2)}</p>\n</div>')
 escribe('plata', f'''<section id="plata" data-transition="fade">
 <h2>Impacto económico: cuánto mueve cada opción</h2>
-<p class="lead">Absoluto = baja + sube sin signo = lo que mueve la generación + lo que mueven los retiros. De menor a mayor.</p>
+<p class="lead">Total abs. = baja + sube sin signo = lo que mueve la generación + lo que mueven los retiros. De menor a mayor.</p>
 <div class="chart">
 <div class="grp-p">
 <div></div><p class="g-pn">MM$/mes = MW × cambio de precio de nudo</p><p class="g-tr">% del total</p>
 </div>
 <div class="cab">
-<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hb">← Baja el precio</p><p class="c-hs">Sube el precio →</p><p class="c-hn">Absoluto</p><p class="c-hn">comparado</p>
+<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hb">← Baja el precio</p><p class="c-hs">Sube el precio →</p><p class="c-hn">Total abs.</p><p class="c-hn">comparado</p>
 </div>
 {chr(10).join(filas)}
 </div>
@@ -164,12 +164,12 @@ escribe('lados', f"""<section id="lados" data-transition="fade">
 <div></div><p class="g-pn">Generación: lo que recibe</p><p class="g-tr">Retiros: lo que pagan</p>
 </div>
 <div class="cab-l">
-<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hd">Barras</p><p class="c-hd">Total<br>absoluto</p><p class="c-hd">Recibe<br>menos / más</p><p class="c-hm2">← Recibe<br>menos</p><p class="c-hg">Recibe<br>más →</p><p class="c-hd">Barras</p><p class="c-hd">Total<br>absoluto</p><p class="c-hd">Pagan<br>menos / más</p><p class="c-hm2">← Pagan<br>menos</p><p class="c-hg">Pagan<br>más →</p>
+<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hd">Barras</p><p class="c-hd">Total<br>abs.</p><p class="c-hd">Recibe<br>menos / más</p><p class="c-hm2">← Recibe<br>menos</p><p class="c-hg">Recibe<br>más →</p><p class="c-hd">Barras</p><p class="c-hd">Total<br>abs.</p><p class="c-hd">Pagan<br>menos / más</p><p class="c-hm2">← Pagan<br>menos</p><p class="c-hg">Pagan<br>más →</p>
 </div>
 {chr(10).join(filas)}
 </div>
 <div class="pie-chart">
-<p class="nota">MM$/mes. Barras: con inyección o retiro que cambian de troncal. Total absoluto = menos + más. Barra = neto; derecha = sube el precio.</p>
+<p class="nota">MM$/mes. Barras: con inyección o retiro que cambian de troncal. Total abs. = menos + más, sin signo. Barra = neto; derecha = sube el precio.</p>
 </div>
 <aside>Misma plata de la lámina anterior, separada por lado. Todas las cifras son montos en millones de pesos al mes, sin signo: la dirección la dice el encabezado. Si el precio de nudo de una barra sube, la generación de esa barra recibe más plata y los retiros de esa barra pagan más. Si baja, al revés. La barra de color es el resultado neto de cada lado, y va a la derecha cuando el precio sube. Con la opción recomendada la generación {"recibe" if rec["iny"] > 0 else "deja de recibir"} {es(abs(rec["iny"]))} millones {"más" if rec["iny"] > 0 else ""} y los retiros pagan {es(abs(rec["ret"]))} millones {"menos" if rec["ret"] < 0 else "más"}. Con el cálculo actual y el ENT la generación {"recibe" if hoy["iny"] > 0 else "deja de recibir"} {es(abs(hoy["iny"]))} millones {"más" if hoy["iny"] > 0 else ""} y los retiros pagan {es(abs(hoy["ret"]))} millones {"menos" if hoy["ret"] < 0 else "más"}. Referencia: la generación de las barras comparadas a precio vigente son unos {es(TOT_I / 1000)} mil millones al mes y los retiros unos {es(TOT_R / 1000)} mil millones; las barras comparadas cubren {pc(COB_I)} de la generación del Balance y {pc(COB_R)} de los retiros, por eso la generación aparece más chica. Los netos de los dos lados no se compensan porque se valoriza la misma potencia a otro precio; no es un balance cerrado. {BAL}.</aside>
 </section>
@@ -292,7 +292,7 @@ escribe('lectura', f'''<section id="lectura" data-transition="fade">
 <h2>Qué mueve más: el método o los datos</h2>
 <div class="lx">
 <div class="lx-izq">
-<p class="mx-t">Respecto de PN2604: MM$/mes absolutos (sin signo) que mueve cada combinación y barras que cambian de troncal</p>
+<p class="mx-t">Respecto de PN2604: total abs. en MM$/mes (sin signo) que mueve cada combinación y barras que cambian de troncal</p>
 <div class="mx">
 {chr(10).join(_mx)}
 </div>
