@@ -132,8 +132,8 @@ b { font-weight:600; }
 .cab-n { display:grid; grid-template-columns:215px 235px 150px 254px 150px 254px 150px 256px; align-items:center; height:36px; border-bottom:2px solid #1B2437; }
 .grp-n { display:grid; grid-template-columns:450px 404px 404px 406px; align-items:end; margin-bottom:6px; }
 /* a quién le toca: inyecciones y retiros */
-.fila-l { display:grid; grid-template-columns:215px 235px 130px 200px 200px 130px 240px 314px; align-items:center; height:42px; border-bottom:1px solid #DDD6C8; }
-.cab-l { display:grid; grid-template-columns:215px 235px 130px 200px 200px 130px 240px 314px; align-items:center; height:36px; border-bottom:2px solid #1B2437; }
+.fila-l { display:grid; grid-template-columns:215px 235px 160px 200px 170px 160px 240px 284px; align-items:center; height:42px; border-bottom:1px solid #DDD6C8; }
+.cab-l { display:grid; grid-template-columns:215px 235px 160px 200px 170px 160px 240px 284px; align-items:end; height:64px; padding-bottom:4px; border-bottom:2px solid #1B2437; }
 .grp-l { display:grid; grid-template-columns:450px 530px 684px; align-items:end; margin-bottom:6px; }
 /* empresas por opción */
 .fila-em { display:grid; grid-template-columns:215px 235px 470px 570px 174px; align-items:center; height:42px; border-bottom:1px solid #DDD6C8; }
@@ -144,6 +144,8 @@ b { font-weight:600; }
 .bm { height:22px; background:#7A6480; border-radius:3px; }
 .ng { font-size:24px; font-weight:600; color:#176558; white-space:nowrap; font-variant-numeric:tabular-nums; }
 .nm { font-size:24px; font-weight:600; color:#5E4A66; white-space:nowrap; font-variant-numeric:tabular-nums; }
-.c-hd { font-size:24px; font-weight:600; white-space:nowrap; padding-right:12px; color:#4B556B; display:flex; justify-content:flex-end; }
+.c-hd { font-size:24px; font-weight:600; line-height:1.15; white-space:nowrap; padding-right:12px; color:#4B556B; text-align:right; }
 .c-hg { font-size:24px; font-weight:600; white-space:nowrap; padding-left:12px; color:#176558; }
 .c-hm2 { font-size:24px; font-weight:600; white-space:nowrap; padding-right:12px; color:#5E4A66; text-align:right; }
+
+.cab-l p { font-size:22px; }
