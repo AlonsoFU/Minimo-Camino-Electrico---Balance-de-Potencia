@@ -151,3 +151,12 @@ b { font-weight:600; }
 .cab-l p { font-size:22px; }
 .cab-l .c-hm2 { color:#2A5F9E; }
 .cab-l .c-hg { color:#B04A12; }
+.kpis-e { display:grid; grid-template-columns:repeat(4, 1fr); gap:32px; margin-top:28px; }
+.kpi { border-top:4px solid #8B93A6; padding-top:10px; }
+.kpi.kb { border-top-color:#2F6DB5; }
+.kpi.ks { border-top-color:#D9691E; }
+.kpi-n { font-size:44px; font-weight:700; line-height:1.1; color:#1B2437; font-variant-numeric:tabular-nums; }
+.kpi.kb .kpi-n { color:#2A5F9E; }
+.kpi.ks .kpi-n { color:#B04A12; }
+.kpi-n span { font-size:24px; font-weight:600; }
+.kpi-l { font-size:22px; line-height:1.3; color:#4B556B; margin-top:4px; }

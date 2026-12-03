@@ -325,7 +325,7 @@ escribe('decision', f'''<section id="decision" class="oscura">
 # ------------------------------------------------------------------ complementario: por empresa
 EMP = pd.read_csv(DATOS / 'efecto_por_empresa.csv', index_col='empresa', encoding='utf-8-sig')
 pre = 'PowerFactory Ref+Sub X'; ne = EMP[f'{pre}: neto (MM$/mes)']
-top = pd.concat([ne.sort_values(ascending=False).head(6), ne.sort_values().head(6).sort_values(ascending=False)])
+top = pd.concat([ne.sort_values(ascending=False).head(5), ne.sort_values().head(5).sort_values(ascending=False)])
 ee = min(escala(-top.min(), 220, 75), escala(top.max(), 600, 110))
 filas = []
 for e, v in top.items():
@@ -340,16 +340,20 @@ me, em = int(_re.loc[REC].iloc[1]), int(_re.loc[REC].iloc[3]); mh, eh = int(_re.
 escribe('ap-empresas', f'''<section id="ap-empresas" data-transition="fade">
 <p class="eyebrow">MATERIAL COMPLEMENTARIO</p>
 <h2>Empresas: cambio de ingreso neto con la recomendada</h2>
-<p class="lead">De {es(len(ne))} empresas con barras comparadas: {me} suben su ingreso neto ({sg(ne[ne > .5].sum())} MM$/mes) y {em} lo bajan ({sg(ne[ne < -.5].sum())}).</p>
+<div class="kpis-e">
+<div class="kpi kb"><p class="kpi-n">{em} <span>empresas</span></p><p class="kpi-l">bajan: {sg(ne[ne < -.5].sum())} MM$/mes</p></div>
+<div class="kpi ks"><p class="kpi-n">{me} <span>empresas</span></p><p class="kpi-l">suben: {sg(ne[ne > .5].sum())} MM$/mes</p></div>
+<div class="kpi"><p class="kpi-n">{poco} <span>empresas</span></p><p class="kpi-l">cambian menos de 0,5 MM$/mes</p></div>
+<div class="kpi"><p class="kpi-n">{nada} <span>empresas</span></p><p class="kpi-l">no cambian</p></div>
+</div>
 <div class="chart">
 <div class="cab-e">
-<p class="c-h">Empresa (nombre del Balance)</p><p class="c-hb">← Baja</p><p class="c-hs">Sube → MM$/mes</p><p class="c-hk">Viene de</p>
+<p class="c-h">Las 5 que más suben y más bajan</p><p class="c-hb">← Baja</p><p class="c-hs">Sube → MM$/mes</p><p class="c-hk">Viene de</p>
 </div>
 {chr(10).join(filas)}
 </div>
 <div class="pie-chart">
-<p class="nota">Ingreso neto = recibe por inyección − paga por retiro. Otras {poco} cambian menos de 0,5; {nada} no cambian.</p>
-<p class="nota">Primera estimación: MW de cada empresa × cambio de precio de nudo de su barra. No pasa por la reliquidación del Balance.</p>
+<p class="nota">Estimación: MW × cambio de precio de nudo, sin reliquidación del Balance.</p>
 </div>
 <aside>Por empresa, usando la hoja 05 del {BAL}: cada inyección y cada retiro se multiplica por el cambio de precio de nudo de su barra. Positivo es que la empresa queda mejor: recibe más por lo que inyecta o paga menos por lo que retira. Es una primera estimación a precio de nudo: el Balance real reliquida, así que los montos finales cambian. Con el cálculo actual y el ENT cambiarían más de 0,5 MM$/mes {mh + eh} empresas: {mh} mejoran y {eh} empeoran. El detalle de todas las empresas está en efecto_por_empresa.csv.</aside>
 </section>
@@ -378,7 +382,7 @@ escribe('ap-empresas-met', f"""<section id="ap-empresas-met" data-transition="fa
 {chr(10).join(filas)}
 </div>
 <div class="pie-chart">
-<p class="nota">Ingreso neto = recibe por inyección − paga por retiro. Primera estimación, sin reliquidación.</p>
+<p class="nota">Estimación: MW × cambio de precio de nudo, sin reliquidación del Balance.</p>
 </div>
 <aside>Por cada opción, cuántas empresas quedan mejor y cuántas peor que con la asignación vigente, contando solo las que cambian más de medio millón de pesos al mes. En cada barra van dos cifras: el número de empresas y la plata que suma ese grupo en millones de pesos al mes; el largo de la barra es la plata. La última columna son las empresas que cambian menos que eso. Con la opción recomendada mejoran {es(rr[cm])} empresas ({sg(rr[pm])} millones al mes) y empeoran {es(rr[ce])} ({sg(rr[pe_])}). Con el cálculo actual y el ENT mejoran {es(rh[cm])} y empeoran {es(rh[ce])}. Son pocas empresas frente a las barras que cambian porque la mitad de esas barras no tiene inyección ni retiro, y porque muchas empresas cambian montos muy chicos. {BAL}.</aside>
 </section>
