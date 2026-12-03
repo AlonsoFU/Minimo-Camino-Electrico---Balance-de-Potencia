@@ -453,6 +453,7 @@ escribe('ap-pendientes', f'''<section id="ap-pendientes">
 <ul class="lista-c">
 <li>Casi empates: {pc(100 * (MPf < 5).mean())} de las barras con PowerFactory y {pc(100 * (MEn < 5).mean())} con el ENT tienen menos de 5 % de margen entre dos troncales.</li>
 <li>{es(len(L50))} barras a más de 50 km de diferencia con PN2604 (con PowerFactory o con el ENT): quedan {es(por_rev)} por revisar una a una.</li>
+<li>Interruptores: por decidir si se calcula con el estado real (PowerFactory) o con la red toda cerrada (ENT).</li>
 <li>Efecto por empresa: es una primera estimación; falta pasarla por el Balance completo.</li>
 <li>Coordenadas malas en algunas barras: afectan las columnas de distancia.</li>
 <li>Respaldo escrito del cambio de método: minuta por completar.</li>

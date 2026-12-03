@@ -147,7 +147,8 @@ sus efectos (las zonas son independientes entre sí).
     `datos/pf_vs_ent.csv`.
   - Estado de los interruptores: PowerFactory respeta los interruptores abiertos del caso de estudio; el ENT trata todo
     tramo como cerrado. Varias de las diferencias sin explicar vienen de ahí (San Bernardo 13, Malloco 13, Altonorte 110).
-    Prueba en `datos/sensibilidad_interruptores_pf.csv` (`POWERFACTORY.md` §6).
+    Prueba en `datos/sensibilidad_interruptores_pf.csv` (`POWERFACTORY.md` §6). Por decidir: #312.
+  - Barras por revisar (Esperanza 23, Tap Pulelfu, Recinto, ubicaciones manuales): #311.
   - Casi empates: 30 % de las barras con PowerFactory y 47 % con el ENT (`datos/margen_pf.csv`, `datos/margen_ent.csv`).
 - **Efecto por empresa** (primera estimación a precio de nudo, sin reliquidación del Balance): `datos/efecto_por_empresa.csv`
   (`scripts/powerfactory/por_empresa.py`). Falta llevarlo al Balance completo.

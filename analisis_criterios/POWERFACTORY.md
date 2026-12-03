@@ -205,6 +205,7 @@ resultados se escriben en `datos/`. Los scripts de la primera exportación (desd
 - Corregir las coordenadas del conversor (#309).
 - Decidir si se usa radio geográfico (sirve solo con coordenadas buenas).
 - Ubicar las 67 barras que siguen sin resultado (2 con MW: C.Renaico 23 y Esperanza 23) y revisar las 63 diferencias con
-  el ENT sin explicar. Decidir si el mínimo camino usa el estado de interruptores del caso de estudio o la red cerrada.
+  el ENT sin explicar. Barras por revisar (Esperanza 23, Tap Pulelfu, Recinto, ubicaciones manuales): #311.
+- Decidir si el mínimo camino usa el estado de interruptores del caso de estudio o la red cerrada: #312.
 - Guardar la ubicación de barras como tabla mantenida (tipo `alias_barras.csv`) e incorporar PowerFactory como fuente en
   el módulo `minimo_camino` del Balance, después de una marcha blanca en paralelo con el ENT.
