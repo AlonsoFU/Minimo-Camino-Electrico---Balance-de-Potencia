@@ -5,7 +5,10 @@ import math, collections, networkx as nx
 exec(open('red_pf.py').read().split("if __name__")[0])
 H = pd.read_pickle('homolog2.pkl').set_index('barra')
 E = pd.read_pickle(DATOS / 'criterios_ev.pkl').set_index('barra')
-ENT = pd.read_csv(DATOS / 'criterios_con_resistencia_por_barra.csv').set_index('barra')
+# resultados del ENT por barra: los escribe referido/matriz_ent.py en datos/resultados_por_barra.csv (misma base de barras)
+ENT = pd.read_csv(DATOS / 'resultados_por_barra.csv', index_col='barra', encoding='utf-8-sig').rename(columns={
+    'ENT Actual': 'Hoy (módulo)', 'ENT Referido X': 'Referido (X)', 'ENT Referido |Z|': 'Referido (|Z|)',
+    'ENT Ref+Sub X': 'Ref+Sub (X)', 'ENT Ref+Sub |Z|': 'Ref+Sub (|Z|)'})
 precio = dict(zip(E.PN2604, E.precio_PN2604))
 # MW por barra del Balance vigente (hoja 05, Cons + Perd): inyección (Gx) + retiro (Bfact) en valor absoluto, sin Tx
 _b = pd.read_excel(BALANCE_XLSM, sheet_name='05. BALANCE FÍSICO', header=None).iloc[6:][[7, 13, 14]]

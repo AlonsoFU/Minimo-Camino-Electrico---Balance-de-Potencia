@@ -5,6 +5,10 @@ exec(open('dos_por_dos.py').read().split("todos = list(bloques)")[0])
 todos = list(bloques)
 CSV = '/home/user/Minimo-Camino-Electrico---Balance-de-Potencia/analisis_criterios/datos/resultados_por_barra.csv'
 R = pd.read_csv(CSV, index_col='barra')
+# universo de barras y columnas base desde datos/criterios_ev.pkl (lo arma base/actualizar_base.py con el Balance vigente)
+_E = pd.read_pickle(CSV.replace('resultados_por_barra.csv', 'criterios_ev.pkl')).set_index('barra')
+R = R.reindex(_E.index); R.index.name = 'barra'
+R['subsistema'] = _E.subsistema; R['PN2604'] = _E.PN2604; R['MW iny+ret'] = _E.MW_abs_h05
 casos = {'Actual': (False, None, 'X'), 'Referido X': (True, None, 'X'), 'Referido |Z|': (True, None, 'Z'),
          'Ref+TT X': (True, m3, 'X'), 'Ref+TT |Z|': (True, m3, 'Z'), 'Ref+Sub X': (True, m1, 'X'), 'Ref+Sub |Z|': (True, m1, 'Z')}
 for nom, (rf, an, modo) in casos.items():

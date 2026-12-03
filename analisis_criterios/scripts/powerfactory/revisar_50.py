@@ -5,14 +5,15 @@ import re
 pf = correr('X', 'MS'); en = ENT['Ref+Sub (X)']
 COORD_MALA = {'S.CODEGUA_____110', 'S.CODEGUA_____066', 'TAPLOMAALTA___220', 'SOLDESIERTO___220', 'LANGELES______044'}
 f = lambda n: (re.sub(r'\.Elm\w+', '', n.split('\\')[-2]) + ' / ' + re.sub(r'\.Elm\w+', '', n.split('\\')[-1])) if isinstance(n, str) else ''
+rd = lambda x: round(x) if x == x else None   # barras sin coordenadas: sin distancia
 rows = []
 for b in E.index:
     if not isinstance(PN.get(b), str): continue
-    kpn = km(src(b), PN[b]); r = {'Barra': b, 'MW iny+ret': round(MW.get(b, 0), 1), 'PN2604': PN[b], 'km PN2604': round(kpn)}
+    kpn = km(src(b), PN[b]); r = {'Barra': b, 'MW iny+ret': round(MW.get(b, 0), 1), 'PN2604': PN[b], 'km PN2604': rd(kpn)}
     for nom, s in [('PF', pf), ('ENT', en)]:
         t = s.get(b) if isinstance(s.get(b), str) else None
-        r[f'Troncal {nom}'] = t; r[f'km {nom}'] = round(km(src(b), t)) if t else None
-        r[f'Δ km {nom}'] = round(km(src(b), t) - kpn) if t else None
+        r[f'Troncal {nom}'] = t; r[f'km {nom}'] = rd(km(src(b), t)) if t else None
+        r[f'Δ km {nom}'] = rd(km(src(b), t) - kpn) if t else None
         r[f'MM$/mes {nom} vs PN'] = round((precio.get(t, 0) - precio.get(PN[b], 0)) * MW.get(b, 0) / 1000, 2) if t else None
     dpf, den = r['Δ km PF'], r['Δ km ENT']
     if not ((dpf is not None and abs(dpf) >= 50) or (den is not None and abs(den) >= 50)): continue

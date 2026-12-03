@@ -2,6 +2,10 @@
 
 Estado al 2026-11-30. Ruta PowerFactory: [`POWERFACTORY.md`](POWERFACTORY.md). Bitácora detallada: `docs/HANDOFF.md`.
 
+> **Cifras vigentes:** las de la tabla de trabajo de §2, los CSV de `datos/` y la presentación (recalculadas el 2026-12-03
+> con el Balance 2610 def, 1.557 barras; ver [`FUENTES.md`](FUENTES.md)). Las cifras citadas en el texto de las demás
+> secciones vienen de corridas anteriores (1.445 barras) y pueden diferir en algunas unidades.
+
 ## 1. El problema
 
 - La norma (numeral 2.2 de los decretos de precio de nudo) pide asociar cada barra a la subestación a "mínima
@@ -27,26 +31,27 @@ Estado al 2026-11-30. Ruta PowerFactory: [`POWERFACTORY.md`](POWERFACTORY.md). B
 - "Más cerca / más lejos" se cuenta solo entre las barras distintas a PN2604.
 
 **Tabla de trabajo: todos los métodos, con ENT (actual → corregido) y con PowerFactory, contra PN2604**
-(1376 barras con resultado en las tres fuentes; desde `datos/resultados_por_barra.csv`; hoja "Tabla de trabajo" de
-`datos/minimo_camino_powerfactory.xlsx`).
+(1390 barras con resultado en las tres fuentes, de las 1.557 del Balance 2610 def; desde
+`datos/resultados_por_barra.csv`; hoja "Tabla de trabajo" de `datos/minimo_camino_powerfactory.xlsx`). Recalculada el
+2026-12-03 con todo desde el Balance vigente: ver [`FUENTES.md`](FUENTES.md).
 
 | Fuente de datos | Método | Magnitud | Barras con troncal distinta a PN2604 | MM$/mes movidos (Σ \|Δ precio\| × MW, sin signo) | Troncal más cerca / más lejos que la de PN2604, por más de 5 km | Troncal más cerca / más lejos que la de PN2604, por más de 50 km | Barras a >100 km de su troncal |
 |---|---|---|---|---|---|---|---|
-| PN2604 (vigente) | — | — | — | — | — | — | 75 |
-| ENT (actual → corregido) | Actual, sin referir | X | 407 → 502 | 900 → 1208 | 53/307 → 58/392 | 15/120 → 28/160 | 159 → 152 |
-| ENT (actual → corregido) | Referido | X | 319 → 374 | 618 → 794 | 90/188 → 96/218 | 26/29 → 29/52 | 82 → 81 |
-| ENT (actual → corregido) | Referido | \|Z\| | 319 → 356 | 568 → 848 | 92/186 → 94/202 | 26/26 → 29/53 | 79 → 83 |
-| ENT (actual → corregido) | Ref + trafo troncal | X | 246 → 259 | 512 → 608 | 62/136 → 98/101 | 27/18 → 31/20 | 74 → 72 |
-| ENT (actual → corregido) | Ref + trafo troncal | \|Z\| | 234 → 260 | 513 → 608 | 85/121 → 100/98 | 27/19 → 31/17 | 72 → 72 |
-| ENT (actual → corregido) | Ref + subestación | X | 235 → 257 | 465 → 608 | 54/133 → 96/101 | 19/15 → 31/20 | 71 → 72 |
-| ENT (actual → corregido) | Ref + subestación | \|Z\| | 225 → 256 | 485 → 606 | 77/120 → 96/98 | 19/18 → 31/17 | 71 → 72 |
-| PowerFactory | Actual, sin referir | X | 206 | 375 | 64/114 | 16/27 | 79 |
-| PowerFactory | Referido | X | 270 | 553 | 116/103 | 26/15 | 72 |
-| PowerFactory | Referido | \|Z\| | 270 | 553 | 116/103 | 26/15 | 72 |
-| PowerFactory | Ref + trafo troncal | X | 237 | 484 | 80/109 | 15/17 | 73 |
-| PowerFactory | Ref + trafo troncal | \|Z\| | 273 | 522 | 112/106 | 27/15 | 72 |
-| **PowerFactory** | **Ref + subestación** | **X** | **239** | **485** | **80/109** | **15/17** | **73** |
-| PowerFactory | Ref + subestación | \|Z\| | 275 | 522 | 112/106 | 27/15 | 72 |
+| PN2604 (vigente) | — | — | — | — | — | — | 77 |
+| ENT (actual → corregido) | Actual, sin referir | X | 412 → 509 | 895 → 1204 | 55/304 → 60/390 | 17/117 → 30/158 | 158 → 151 |
+| ENT (actual → corregido) | Referido | X | 322 → 380 | 613 → 789 | 92/184 → 98/216 | 28/26 → 31/50 | 81 → 80 |
+| ENT (actual → corregido) | Referido | \|Z\| | 322 → 362 | 563 → 843 | 94/182 → 96/200 | 28/23 → 31/51 | 78 → 82 |
+| ENT (actual → corregido) | Ref + trafo troncal | X | 249 → 261 | 506 → 602 | 64/132 → 100/96 | 29/15 → 33/17 | 73 → 71 |
+| ENT (actual → corregido) | Ref + trafo troncal | \|Z\| | 236 → 262 | 507 → 602 | 87/116 → 102/93 | 29/16 → 33/14 | 71 → 71 |
+| ENT (actual → corregido) | Ref + subestación | X | 238 → 259 | 459 → 602 | 56/129 → 98/96 | 21/12 → 33/17 | 70 → 71 |
+| ENT (actual → corregido) | Ref + subestación | \|Z\| | 227 → 258 | 479 → 600 | 79/115 → 98/93 | 21/15 → 33/14 | 70 → 71 |
+| PowerFactory | Actual, sin referir | X | 204 | 370 | 65/110 | 17/25 | 79 |
+| PowerFactory | Referido | X | 269 | 527 | 118/99 | 28/14 | 74 |
+| PowerFactory | Referido | \|Z\| | 269 | 527 | 118/99 | 28/14 | 74 |
+| PowerFactory | Ref + trafo troncal | X | 233 | 457 | 82/103 | 17/14 | 73 |
+| PowerFactory | Ref + trafo troncal | \|Z\| | 271 | 495 | 114/102 | 29/14 | 74 |
+| **PowerFactory** | **Ref + subestación** | **X** | **235** | **458** | **82/103** | **17/14** | **73** |
+| PowerFactory | Ref + subestación | \|Z\| | 273 | 495 | 114/102 | 29/14 | 74 |
 
 Cómo leerla:
 - **Filas del ENT, "a → b":** resultado con los datos actuales del ENT → con los datos corregidos (los tramos que difieren

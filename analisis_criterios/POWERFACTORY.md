@@ -3,6 +3,10 @@
 Guía de la ruta PowerFactory (issue #307): por qué, cómo se exportan los datos, cómo se calcula, qué resultados da y qué
 queda pendiente. Resultados en `datos/minimo_camino_powerfactory.xlsx`; scripts en `scripts/powerfactory/`.
 
+> **Cifras vigentes:** las de la tabla de trabajo (`LOGICA.md` §2), los CSV de `datos/` y la presentación (recalculadas el 2026-12-03
+> con el Balance 2610 def, 1.557 barras; ver [`FUENTES.md`](FUENTES.md)). Las cifras citadas en el texto de las demás
+> secciones vienen de corridas anteriores (1.445 barras) y pueden diferir en algunas unidades.
+
 ## 1. Por qué
 
 - El ENT tiene 668 tramos cuya X difiere de CNE o Infotécnica, y simplifica la red (una barra por subestación y

@@ -3,7 +3,9 @@ con la que da su propio nombre en PowerFactory. Salida: sustitutas.pkl (lo usa a
 import pandas as pd
 exec(open('red_pf.py').read().split("if __name__")[0])
 U = pd.read_pickle('ubicacion_final.pkl').set_index('barra'); H = pd.read_pickle('homolog2.pkl').set_index('barra')
-V2 = pd.read_csv(DATOS / 'criterios_v2_por_barra.csv').set_index('barra')
+# nodo de cada barra en el ENT (ella misma, su sustituta, o ninguno), desde la base vigente (base/actualizar_base.py)
+_E = pd.read_pickle(DATOS / 'criterios_ev.pkl').set_index('barra')
+V2 = pd.DataFrame({'nodo_ENT': [b if not s else (s if s != 'SIN_MATCH' else None) for b, s in _E.sustituta.items()]}, index=_E.index)
 rows = []
 for b in V2.index:
     if V2.nodo_ENT[b] == b: continue

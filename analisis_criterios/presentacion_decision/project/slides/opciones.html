@@ -1,0 +1,41 @@
+<section id="opciones" data-transition="fade">
+<p class="eyebrow">LAS OPCIONES</p>
+<h2>Hay que elegir dos cosas: el método y los datos</h2>
+<div class="dos">
+<div class="col-met">
+<p class="eyebrow">MÉTODO: CÓMO SE MIDE LA DISTANCIA</p>
+<div class="op">
+<p class="op-n">1</p>
+<div class="op-tx"><h3>Actual, sin referir</h3><p class="op-p">Suma los ohm de cada tramo tal como vienen, mezclando tensiones. Es lo que hace el código hoy.</p></div>
+</div>
+<div class="op">
+<p class="op-n">2</p>
+<div class="op-tx"><h3>Referido</h3><p class="op-p">Lleva todos los tramos a 220 kV antes de sumar. Corrige la base física.</p></div>
+</div>
+<div class="op">
+<p class="op-n">3</p>
+<div class="op-tx"><h3>Referido + trafo troncal</h3><p class="op-p">Además, el trafo que toca la barra troncal no suma distancia.</p></div>
+</div>
+<div class="op">
+<p class="op-n">4</p>
+<div class="op-tx"><h3>Referido + subestación</h3><p class="op-p">Además, ningún trafo de la subestación troncal suma: toda la subestación cuenta como la troncal.</p></div>
+</div>
+</div>
+<div class="col-dat">
+<p class="eyebrow">DATOS: DE DÓNDE SALE LA RED</p>
+<div class="op">
+<p class="op-l">A</p>
+<div class="op-tx"><h3>ENT actual</h3><p class="op-p">El catastro tal como está hoy.</p></div>
+</div>
+<div class="op">
+<p class="op-l">B</p>
+<div class="op-tx"><h3>ENT corregido</h3><p class="op-p">Los tramos que difieren de CNE o Infotécnica, al valor validado.</p></div>
+</div>
+<div class="op">
+<p class="op-l">C</p>
+<div class="op-tx"><h3>PowerFactory</h3><p class="op-p">El modelo del propio Balance. Se exporta la red y el cálculo se hace afuera, auditable sin licencia.</p></div>
+</div>
+</div>
+</div>
+<aside>Son 4 métodos por 3 fuentes de datos: 12 combinaciones. Los métodos van de menos a más corrección. En datos, PowerFactory se usa solo como fuente: un script exporta líneas y trafos, y el cálculo se hace en Python con las mismas reglas.</aside>
+</section>

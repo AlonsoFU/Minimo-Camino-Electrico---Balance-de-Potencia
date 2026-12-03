@@ -3,7 +3,9 @@
 exec(open('topo_homolog.py').read().split("R = pd.DataFrame({'barra_ent'")[0])
 import networkx as nx
 GP = nx.Graph(); GP.add_edges_from(zip(TRAMOS.na, TRAMOS.nb))
-V2 = pd.read_csv(DATOS / 'criterios_v2_por_barra.csv').set_index('barra')
+# nodo de cada barra en el ENT (ella misma, su sustituta, o ninguno), desde la base vigente (base/actualizar_base.py)
+_E = pd.read_pickle(DATOS / 'criterios_ev.pkl').set_index('barra')
+V2 = pd.DataFrame({'nodo_ENT': [b if not s else (s if s != 'SIN_MATCH' else None) for b, s in _E.sustituta.items()]}, index=_E.index)
 fin, como = {}, {}
 for b in sorted(set(V2.index) | set(E.PN2604)):
     ne = V2.nodo_ENT.get(b, b) if b in V2.index else b

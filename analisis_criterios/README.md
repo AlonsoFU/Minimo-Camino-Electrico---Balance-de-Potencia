@@ -3,6 +3,8 @@
 Material de apoyo a la minuta (`docs/Minuta_Minimo_Camino_Electrico.docx`). No forma parte del código ni de los
 entregables del repo del Balance. Vive solo en la rama `claude/relaxed-ptolemy-70ek36`, que no se mezcla con `main`.
 
+**Fuentes y versiones de todos los datos, y cómo recalcular todo:** [`FUENTES.md`](FUENTES.md).
+
 ## Por dónde empezar
 
 | Documento | Qué tiene |
