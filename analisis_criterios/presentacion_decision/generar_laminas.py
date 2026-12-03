@@ -133,18 +133,18 @@ escribe('plata', f'''<section id="plata" data-transition="fade">
 <div class="pie-chart">
 <p class="nota">MW de octubre 2026. Se comparan {es(N)} de {es(NTOT)} barras, {pc(COB)} de los MW.</p>
 </div>
-<aside>Cada fila es una combinación de datos y método. Azul a la izquierda: plata de barras cuyo precio baja. Naranjo a la derecha: plata de barras cuyo precio sube. Total es la suma sin signo, y al lado va qué porcentaje es de la potencia valorizada de las barras comparadas (inyección más retiro a precio vigente, unos {es(TOT / 1000)} mil millones al mes). Se comparan {es(N)} de las {es(NTOT)} barras del Balance, que tienen {pc(COB)} de los MW. El cálculo actual con el ENT mueve {es(hoy["abs"])} millones al mes, {pc(100 * hoy["abs"] / TOT, 2)} de la plata. La opción recomendada mueve {es(rec["abs"])}, {pc(100 * rec["abs"] / TOT, 2)}. Quién gana y quién pierde va en la lámina siguiente. Con |Z| (R y X) los resultados son parecidos en la mayoría de las opciones y peores con PowerFactory; el detalle está en el Excel.</aside>
+<aside>Cada fila es una combinación de datos y método. Azul a la izquierda: plata de barras cuyo precio baja. Naranjo a la derecha: plata de barras cuyo precio sube. Total es la suma sin signo, y al lado va qué porcentaje es de la potencia valorizada de las barras comparadas (inyección más retiro a precio vigente, unos {es(TOT / 1000)} mil millones al mes). Se comparan {es(N)} de las {es(NTOT)} barras del Balance, que tienen {pc(COB)} de los MW. El cálculo actual con el ENT mueve {es(hoy["abs"])} millones al mes, {pc(100 * hoy["abs"] / TOT, 2)} de la plata. La opción recomendada mueve {es(rec["abs"])}, {pc(100 * rec["abs"] / TOT, 2)}. La separación entre generación y retiros va en la lámina siguiente. Con |Z| (R y X) los resultados son parecidos en la mayoría de las opciones y peores con PowerFactory; el detalle está en el Excel.</aside>
 </section>
 ''')
 
-# ------------------------------------------------------------------ lámina: a quién le conviene (sin signos: la dirección va en palabras)
-gi = M['iny']; gr = -M['ret']                      # > 0 le conviene: la generación recibe más; los retiros pagan menos
+# ------------------------------------------------------------------ lámina: generación y retiros (sin signos: la dirección va en palabras; a la derecha = sube el precio)
+gi = M['iny']; gr = M['ret']                       # > 0: la generación recibe más; los retiros pagan más
 ei = min(escala(max(-gi.min(), 1), 200, 50), escala(max(gi.max(), 1), 170, 70)); er = min(escala(max(-gr.min(), 1), 240, 55), escala(max(gr.max(), 1), 284, 70))
 
 
 def neto(v, esc):
     t = es(abs(v))
-    return (barra_izq(v, esc, t, 'bm', 'nm') + '<div class="z-s"></div>') if v < 0 else ('<div class="z-b"></div>' + barra_der(v, esc, t, 'bg', 'ng'))
+    return (barra_izq(v, esc, t, 'bb', 'nb') + '<div class="z-s"></div>') if v < 0 else ('<div class="z-b"></div>' + barra_der(v, esc, t, 'bs', 'ns'))
 
 
 filas = [f'<div class="fila-l tot">\n<p class="c-tf">Total comparado</p><p class="c-tf">{es(N)} barras</p><p class="c-nf">{miles(TOT_I)}</p><div class="z-b"></div><div class="z-s"></div><p class="c-nf">{miles(TOT_R)}</p>\n</div>']
@@ -152,22 +152,22 @@ for c in ORDEN:
     r = M.loc[c]; ct, cn, rc = clases(c)
     filas.append(f'<div class="fila-l{rc}">\n<p class="{ct}">{NOM[c][0]}</p><p class="{ct}">{NOM[c][1]}</p>'
                  f'<p class="c-n">{es(-r["iny-"])} / {es(r["iny+"])}</p>{neto(r["iny"], ei)}'
-                 f'<p class="c-n">{es(r["ret+"])} / {es(-r["ret-"])}</p>{neto(-r["ret"], er)}\n</div>')
+                 f'<p class="c-n">{es(-r["ret-"])} / {es(r["ret+"])}</p>{neto(r["ret"], er)}\n</div>')
 escribe('lados', f"""<section id="lados" data-transition="fade">
-<h2>Impacto económico: a quién le conviene</h2>
+<h2>Impacto económico: generación y retiros</h2>
 <div class="chart">
 <div class="grp-l">
 <div></div><p class="g-pn">Generación: lo que recibe</p><p class="g-tr">Retiros: lo que pagan</p>
 </div>
 <div class="cab-l">
-<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hd">Recibe<br>menos / más</p><p class="c-hm2">← Recibe menos</p><p class="c-hg">Recibe más →</p><p class="c-hd">Pagan<br>más / menos</p><p class="c-hm2">← Pagan más</p><p class="c-hg">Pagan menos →</p>
+<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hd">Recibe<br>menos / más</p><p class="c-hm2">← Recibe menos</p><p class="c-hg">Recibe más →</p><p class="c-hd">Pagan<br>menos / más</p><p class="c-hm2">← Pagan menos</p><p class="c-hg">Pagan más →</p>
 </div>
 {chr(10).join(filas)}
 </div>
 <div class="pie-chart">
-<p class="nota">MM$/mes. Barra = neto, verde = le conviene. Las cuatro cifras de cada fila suman el total de la lámina anterior.</p>
+<p class="nota">MM$/mes. Barra = neto de cada lado; a la derecha, sube el precio. Las cuatro cifras de cada fila suman el total de la lámina anterior.</p>
 </div>
-<aside>Misma plata de la lámina anterior, separada por lado. Todas las cifras son montos en millones de pesos al mes, sin signo: la dirección la dice el encabezado. Si el precio de nudo de una barra sube, la generación de esa barra recibe más plata y los retiros de esa barra pagan más. Si baja, al revés. La barra de color es el resultado neto de cada lado, y va a la derecha cuando le conviene. Con la opción recomendada la generación {"recibe" if rec["iny"] > 0 else "deja de recibir"} {es(abs(rec["iny"]))} millones {"más" if rec["iny"] > 0 else ""} y los retiros pagan {es(abs(rec["ret"]))} millones {"menos" if rec["ret"] < 0 else "más"}. Con el cálculo actual y el ENT la generación {"recibe" if hoy["iny"] > 0 else "deja de recibir"} {es(abs(hoy["iny"]))} millones {"más" if hoy["iny"] > 0 else ""} y los retiros pagan {es(abs(hoy["ret"]))} millones {"menos" if hoy["ret"] < 0 else "más"}. Referencia: la generación de las barras comparadas a precio vigente son unos {es(TOT_I / 1000)} mil millones al mes y los retiros unos {es(TOT_R / 1000)} mil millones; las barras comparadas cubren {pc(COB_I)} de la generación del Balance y {pc(COB_R)} de los retiros, por eso la generación aparece más chica. Los netos de los dos lados no se compensan porque se valoriza la misma potencia a otro precio; no es un balance cerrado. {BAL}.</aside>
+<aside>Misma plata de la lámina anterior, separada por lado. Todas las cifras son montos en millones de pesos al mes, sin signo: la dirección la dice el encabezado. Si el precio de nudo de una barra sube, la generación de esa barra recibe más plata y los retiros de esa barra pagan más. Si baja, al revés. La barra de color es el resultado neto de cada lado, y va a la derecha cuando el precio sube. Con la opción recomendada la generación {"recibe" if rec["iny"] > 0 else "deja de recibir"} {es(abs(rec["iny"]))} millones {"más" if rec["iny"] > 0 else ""} y los retiros pagan {es(abs(rec["ret"]))} millones {"menos" if rec["ret"] < 0 else "más"}. Con el cálculo actual y el ENT la generación {"recibe" if hoy["iny"] > 0 else "deja de recibir"} {es(abs(hoy["iny"]))} millones {"más" if hoy["iny"] > 0 else ""} y los retiros pagan {es(abs(hoy["ret"]))} millones {"menos" if hoy["ret"] < 0 else "más"}. Referencia: la generación de las barras comparadas a precio vigente son unos {es(TOT_I / 1000)} mil millones al mes y los retiros unos {es(TOT_R / 1000)} mil millones; las barras comparadas cubren {pc(COB_I)} de la generación del Balance y {pc(COB_R)} de los retiros, por eso la generación aparece más chica. Los netos de los dos lados no se compensan porque se valoriza la misma potencia a otro precio; no es un balance cerrado. {BAL}.</aside>
 </section>
 """)
 
@@ -290,11 +290,11 @@ escribe('lectura', f'''<section id="lectura" data-transition="fade">
 </div>
 <div class="hz">
 <div class="hz-num"><p class="hz-n">{es(ers["abs"])} → {es(erc["abs"])}</p><p class="hz-u">MM$/mes, al corregir el ENT</p></div>
-<div class="hz-tx"><h3>Corregir el ENT aleja de lo vigente, y es esperable</h3><p class="hz-p">PN2604 se calculó con datos antiguos.</p></div>
+<div class="hz-tx"><h3>Corregir el ENT aleja de lo vigente</h3><p class="hz-p">PN2604 se calculó con datos antiguos.</p></div>
 </div>
 <div class="hz">
 <div class="hz-num"><p class="hz-n">{es(n50)} barras</p><p class="hz-u">con la troncal más de 50 km más cerca o más lejos</p></div>
-<div class="hz-tx"><h3>Lo geográficamente raro es poco</h3><p class="hz-p">{pc(100 * rec.plata50 / rec["abs"])} del monto con la recomendada.</p></div>
+<div class="hz-tx"><h3>Cambios de más de 50 km</h3><p class="hz-p">{pc(100 * rec.plata50 / rec["abs"])} del monto con la recomendada.</p></div>
 </div>
 </div>
 <aside>Primera lectura: buena parte de la diferencia con lo vigente viene de los datos del ENT, no solo del método. Segunda: con el ENT el método propuesto baja la plata a cerca de la mitad, y da un total parecido con las dos fuentes ({es(ers["abs"])} y {es(rec["abs"])}), aunque no en las mismas barras. Con PowerFactory el método actual mueve menos plata ({es(pfa["abs"])}) que el propuesto ({es(rec["abs"])}): el propuesto se recomienda por su base física, no por mover menos. Tercera: corregir el ENT aleja de PN2604 porque PN2604 se hizo con datos viejos; no es un error. Cuarta: las barras cuya distancia a la troncal cambia en más de 50 km, más cerca o más lejos, son {es(n50)} y mueven poca plata.</aside>
@@ -335,16 +335,16 @@ _re = pd.read_csv(DATOS / 'efecto_por_empresa_resumen.csv', index_col='opción',
 me, em = int(_re.loc[REC].iloc[1]), int(_re.loc[REC].iloc[3]); mh, eh = int(_re.loc[HOY].iloc[1]), int(_re.loc[HOY].iloc[3])
 escribe('ap-empresas', f'''<section id="ap-empresas" data-transition="fade">
 <p class="eyebrow">MATERIAL COMPLEMENTARIO</p>
-<h2>Empresas: quién gana y quién pierde con la recomendada</h2>
-<p class="lead">De {es(len(ne))} empresas con barras comparadas: {me} mejoran ({sg(ne[ne > .5].sum())} MM$/mes), {em} empeoran ({sg(ne[ne < -.5].sum())}) y el resto casi no cambia.</p>
+<h2>Empresas: cambio de ingreso neto con la recomendada</h2>
+<p class="lead">De {es(len(ne))} empresas con barras comparadas: {me} suben su ingreso neto ({sg(ne[ne > .5].sum())} MM$/mes) y {em} lo bajan ({sg(ne[ne < -.5].sum())}).</p>
 <div class="chart">
 <div class="cab-e">
-<p class="c-h">Empresa (nombre del Balance)</p><p class="c-hb">← Empeora</p><p class="c-hs">Mejora → MM$/mes</p><p class="c-hk">Viene de</p>
+<p class="c-h">Empresa (nombre del Balance)</p><p class="c-hb">← Baja</p><p class="c-hs">Sube → MM$/mes</p><p class="c-hk">Viene de</p>
 </div>
 {chr(10).join(filas)}
 </div>
 <div class="pie-chart">
-<p class="nota">Mejoran o empeoran: más de 0,5 MM$/mes. Otras {poco} cambian menos y {nada} no cambian.</p>
+<p class="nota">Ingreso neto = recibe por inyección − paga por retiro. Otras {poco} cambian menos de 0,5; {nada} no cambian.</p>
 <p class="nota">Primera estimación: MW de cada empresa × cambio de precio de nudo de su barra. No pasa por la reliquidación del Balance.</p>
 </div>
 <aside>Por empresa, usando la hoja 05 del {BAL}: cada inyección y cada retiro se multiplica por el cambio de precio de nudo de su barra. Positivo es que la empresa queda mejor: recibe más por lo que inyecta o paga menos por lo que retira. Es una primera estimación a precio de nudo: el Balance real reliquida, así que los montos finales cambian. Con el cálculo actual y el ENT cambiarían más de 0,5 MM$/mes {mh + eh} empresas: {mh} mejoran y {eh} empeoran. El detalle de todas las empresas está en efecto_por_empresa.csv.</aside>
@@ -363,18 +363,18 @@ for c in ORDEN:
 rr, rh = RE.loc[REC], RE.loc[HOY]
 escribe('ap-empresas-met', f"""<section id="ap-empresas-met" data-transition="fade">
 <p class="eyebrow">MATERIAL COMPLEMENTARIO</p>
-<h2>Empresas: cuántas mejoran y empeoran con cada opción</h2>
+<h2>Empresas: cambio de ingreso neto con cada opción</h2>
 <div class="chart">
 <div class="grp-em">
 <div></div><p class="g-pn">Empresas que cambian más de 0,5 MM$/mes: cuántas · monto (MM$/mes)</p><p class="g-tr">Resto</p>
 </div>
 <div class="cab-em">
-<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hb">← Empeoran: empresas · MM$/mes</p><p class="c-hs">Mejoran: empresas · MM$/mes →</p><p class="c-hn">Menos de 0,5</p>
+<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hb">← Baja: empresas · MM$/mes</p><p class="c-hs">Sube: empresas · MM$/mes →</p><p class="c-hn">Menos de 0,5</p>
 </div>
 {chr(10).join(filas)}
 </div>
 <div class="pie-chart">
-<p class="nota">Barra = monto. Mejora = recibe más o paga menos. El resto de las {es(NE)} empresas no cambia. Primera estimación, sin reliquidación.</p>
+<p class="nota">Ingreso neto = recibe por inyección − paga por retiro. Primera estimación, sin reliquidación.</p>
 </div>
 <aside>Por cada opción, cuántas empresas quedan mejor y cuántas peor que con la asignación vigente, contando solo las que cambian más de medio millón de pesos al mes. En cada barra van dos cifras: el número de empresas y la plata que suma ese grupo en millones de pesos al mes; el largo de la barra es la plata. La última columna son las empresas que cambian menos que eso. Con la opción recomendada mejoran {es(rr[cm])} empresas ({sg(rr[pm])} millones al mes) y empeoran {es(rr[ce])} ({sg(rr[pe_])}). Con el cálculo actual y el ENT mejoran {es(rh[cm])} y empeoran {es(rh[ce])}. Son pocas empresas frente a las barras que cambian porque la mitad de esas barras no tiene inyección ni retiro, y porque muchas empresas cambian montos muy chicos. {BAL}.</aside>
 </section>
@@ -457,7 +457,7 @@ escribe('ap-pendientes', f'''<section id="ap-pendientes">
 <li>{es(len(L50))} barras a más de 50 km de PN2604: {es(por_rev)} por revisar.</li>
 <li>Interruptores: estado real o red toda cerrada, por decidir.</li>
 <li>Efecto por empresa: falta pasarlo por el Balance completo.</li>
-<li>Coordenadas malas en algunas barras.</li>
+<li>Coordenadas con error en algunas barras.</li>
 <li>Minuta del cambio de método, por completar.</li>
 </ul>
 </div>

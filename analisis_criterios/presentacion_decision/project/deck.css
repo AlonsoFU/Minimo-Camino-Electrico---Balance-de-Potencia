@@ -149,3 +149,5 @@ b { font-weight:600; }
 .c-hm2 { font-size:24px; font-weight:600; white-space:nowrap; padding-right:12px; color:#5E4A66; text-align:right; }
 
 .cab-l p { font-size:22px; }
+.cab-l .c-hm2 { color:#2A5F9E; }
+.cab-l .c-hg { color:#B04A12; }
