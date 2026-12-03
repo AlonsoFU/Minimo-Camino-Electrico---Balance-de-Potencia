@@ -66,7 +66,7 @@ def medir(col):
     dk = pd.Series({b: km(src(b), a[b]) - km(src(b), PN[b]) for b in ch}, dtype=float)
     k100 = sum(1 for b in comun if km(src(b), a[b]) > 100)
     lej50 = dk[dk.abs() > 50].index
-    return {'col': col, 'distintas': len(ch), 'baja': dt[dt < 0].sum(), 'sube': dt[dt > 0].sum(), 'abs': dt.abs().sum(),
+    return {'col': col, 'distintas': len(ch), 'dist_mw': int((mw[ch] > 0).sum()), 'baja': dt[dt < 0].sum(), 'sube': dt[dt > 0].sum(), 'abs': dt.abs().sum(),
             'iny-': di[di < 0].sum(), 'iny+': di[di > 0].sum(), 'iny': di.sum(), 'ret-': dr[dr < 0].sum(), 'ret+': dr[dr > 0].sum(), 'ret': dr.sum(),
             'n_baja': int((d < 0).sum()), 'n_sube': int((d > 0).sum()), 'prom_baja': rel[d < 0].mean(), 'prom_sube': rel[d > 0].mean(),
             'prom_total': 100 * d.mean() / pv.mean(), 'n5': int((rel.abs() > 5).sum()),
@@ -224,27 +224,28 @@ escribe('nivel', f'''<section id="nivel" data-transition="fade">
 ''')
 
 # ------------------------------------------------------------------ lámina: barras y distancia
-e5 = min(escala(M.cerca.max(), 160, 50), escala(M.lejos.max(), 330, 50)); e6 = escala(max(M.k100.max(), K100_PN), 334 - 22, 125)
+e5 = min(escala(M.cerca.max(), 160, 50), escala(M.lejos.max(), 310, 50)); e6 = escala(max(M.k100.max(), K100_PN), 264 - 22, 125)
+N_MW = int((mw > 0).sum())
 k = lambda v: f'<div class="z-k"><div class="bk" style="width:{round(v * e6)}px"></div><p class="nk">{es(v)} · {pc(100 * v / N)}</p></div>'
-filas = [f'<div class="fila-t tot">\n<p class="c-tf t1">Total del sistema</p><p class="c-tf t2">{es(N)} barras</p><p class="c-nf t3">{es(N)} · 100 %</p>\n</div>',
+filas = [f'<div class="fila-t tot">\n<p class="c-tf t1">Total del sistema</p><p class="c-tf t2">{es(N)} barras</p><p class="c-nf t3">{es(N)} · 100 % · {es(N_MW)}</p>\n</div>',
          f'<div class="fila-d">\n<p class="c-t">PN2604 (vigente)</p><p class="c-t">—</p>\n<div class="z-b"></div>\n<div class="z-s"></div>\n<p class="c-m">—</p>\n{k(K100_PN)}\n<p class="c-n">—</p>\n</div>']
 for c in ORDEN:
     r = M.loc[c]; ct, cn, rc = clases(c)
     filas.append(f'<div class="fila-d{rc}">\n<p class="{ct}">{NOM[c][0]}</p><p class="{ct}">{NOM[c][1]}</p>\n{barra_izq(r.cerca, e5, es(r.cerca))}\n{barra_der(r.lejos, e5, es(r.lejos))}\n'
-                 f'<p class="c-m">{es(r.c50)} / {es(r.l50)}</p>\n{k(r.k100)}\n<p class="{cn}">{es(r.distintas)} · {pc(100 * r.distintas / N)}</p>\n</div>')
+                 f'<p class="c-m">{es(r.c50)} / {es(r.l50)}</p>\n{k(r.k100)}\n<p class="{cn}">{es(r.distintas)} · {pc(100 * r.distintas / N)} · {es(r.dist_mw)}</p>\n</div>')
 escribe('distancia', f'''<section id="distancia" data-transition="fade">
 <h2>Cuántas barras cambian y qué tan lejos quedan</h2>
-<p class="lead">Más cerca o más lejos que con PN2604 (más de 5 km) y, aparte, a más de 100 km de su troncal. De menor a mayor MM$/mes.</p>
+<p class="lead">Más cerca o más lejos que con PN2604 (más de 5 km); aparte, a más de 100 km de su troncal. Con MW: con inyección o retiro.</p>
 <div class="chart">
 <div class="grp">
 <div></div><p class="g-pn">Respecto de PN2604</p><p class="g-pn">Respecto de su troncal</p><p class="g-tr">Total vs PN2604</p>
 </div>
 <div class="cab-d">
-<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hb">← Más cerca</p><p class="c-hs">Más lejos →</p><p class="c-hm">Más de 50 km</p><p class="c-hk">A más de 100 km · %</p><p class="c-hn">Cambian · %</p>
+<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hb">← Más cerca</p><p class="c-hs">Más lejos →</p><p class="c-hm">Más de 50 km</p><p class="c-hk">A más de 100 km · %</p><p class="c-hn">Cambian · % · con MW</p>
 </div>
 {chr(10).join(filas)}
 </div>
-<aside>Dos bloques. Respecto de PN2604: barras azules y naranjas son las que quedan con la troncal más cerca o más lejos que hoy, por más de 5 km; la columna siguiente dice cuántas lo están por más de 50 km, que son las que hay que revisar una a una. Respecto de su troncal: una medida aparte, cuántas barras quedan a más de 100 km de la troncal que les toca, sin comparar con nadie; la asignación vigente ya tiene {es(K100_PN)}. A la derecha, el total de barras que cambian de troncal y qué porcentaje son de las {es(N)}. El método actual con el ENT cambia {pc(100 * hoy.distintas / N)} de las barras y aleja {es(hoy.lejos)} ({es(hoy.l50)} por más de 50 km). La opción recomendada cambia {pc(100 * rec.distintas / N)}, acerca {es(rec.cerca)} y aleja {es(rec.lejos)}; solo {es(rec.c50)} y {es(rec.l50)} superan los 50 km.</aside>
+<aside>Dos bloques. Respecto de PN2604: barras azules y naranjas son las que quedan con la troncal más cerca o más lejos que hoy, por más de 5 km; la columna siguiente dice cuántas lo están por más de 50 km, que son las que hay que revisar una a una. Respecto de su troncal: una medida aparte, cuántas barras quedan a más de 100 km de la troncal que les toca, sin comparar con nadie; la asignación vigente ya tiene {es(K100_PN)}. A la derecha, el total de barras que cambian de troncal, qué porcentaje son de las {es(N)} y cuántas de ellas tienen inyección o retiro: solo esas mueven plata. Con la opción recomendada cambian {es(rec.distintas)} barras y {es(rec.dist_mw)} tienen MW; de las {es(N)} barras, {es(N_MW)} tienen MW. El método actual con el ENT cambia {pc(100 * hoy.distintas / N)} de las barras y aleja {es(hoy.lejos)} ({es(hoy.l50)} por más de 50 km). La opción recomendada cambia {pc(100 * rec.distintas / N)}, acerca {es(rec.cerca)} y aleja {es(rec.lejos)}; solo {es(rec.c50)} y {es(rec.l50)} superan los 50 km.</aside>
 </section>
 ''')
 
