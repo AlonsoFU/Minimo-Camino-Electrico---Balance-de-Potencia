@@ -7,27 +7,27 @@
 <p class="c-h">Mismo método, distintos datos</p><p class="c-ha">PowerFactory vs ENT actual</p><p class="c-ha">PowerFactory vs ENT corregido</p>
 </div>
 <div class="fila-a">
-<p class="c-t">Actual, sin referir</p><p class="c-n">523 / 1.078</p><p class="c-n">561 / 1.108</p>
+<p class="c-t">Actual, sin referir</p><p class="c-n">532 / 1.070</p><p class="c-n">569 / 1.100</p>
 </div>
 <div class="fila-a">
-<p class="c-t">Referido</p><p class="c-n">317 / 770</p><p class="c-n">325 / 741</p>
+<p class="c-t">Referido</p><p class="c-n">325 / 774</p><p class="c-n">333 / 742</p>
 </div>
 <div class="fila-a">
-<p class="c-t">Ref + trafo troncal</p><p class="c-n">270 / 476</p><p class="c-n">196 / 339</p>
+<p class="c-t">Ref + trafo troncal</p><p class="c-n">277 / 488</p><p class="c-n">199 / 340</p>
 </div>
 <div class="fila-a rec">
-<p class="c-tf">Ref + subestación</p><p class="c-nf">257 / 428</p><p class="c-nf">192 / 338</p>
+<p class="c-tf">Ref + subestación</p><p class="c-nf">262 / 422</p><p class="c-nf">195 / 339</p>
 </div>
-<p class="nota ap-nota">Barras con troncal distinta entre las dos fuentes / MM$/mes (MW × diferencia de precio de nudo). 1.393 barras, con X.</p>
+<p class="nota ap-nota">Barras con troncal distinta entre las dos fuentes / MM$/mes (MW × diferencia de precio de nudo). 1.412 barras, con X.</p>
 </div>
 <div class="ap-der">
-<p class="punto"><b>Por qué difieren las 257 barras</b> (Ref + subestación, PowerFactory vs ENT actual):</p>
-<p class="punto"><b>116 / 49 % de la plata:</b> dato del ENT. Al corregirlo, esas barras coinciden con PowerFactory.</p>
-<p class="punto"><b>43 / 5 %:</b> casi empate entre las dos troncales (menos de 5 % de margen).</p>
-<p class="punto"><b>35 / 14 %:</b> ubicación de la barra (22 sin confirmar por topología en PowerFactory, 13 que el ENT no tiene).</p>
-<p class="punto"><b>63 / 32 %:</b> sin explicar, por revisar.</p>
+<p class="punto"><b>Por qué difieren las 262 barras</b> (Ref + subestación, PowerFactory vs ENT actual):</p>
+<p class="punto"><b>118 / 47 % de la plata:</b> dato del ENT. Al corregirlo, esas barras coinciden con PowerFactory.</p>
+<p class="punto"><b>43 / 4 %:</b> casi empate entre las dos troncales (menos de 5 % de margen).</p>
+<p class="punto"><b>38 / 17 %:</b> ubicación de la barra (25 sin confirmar por topología en PowerFactory, 13 que el ENT no tiene).</p>
+<p class="punto"><b>63 / 31 %:</b> sin explicar, por revisar.</p>
 <p class="punto-s">Ejemplo de dato: trafo Los Almendros 220/110. ENT 38,0 Ω; validación 12,7 Ω; PowerFactory 12,7 Ω.</p>
 </div>
 </div>
-<aside>Con el mismo método, PowerFactory difiere de PN2604 en 238 barras y el ENT actual en 238: un número parecido, pero no son las mismas. Entre sí asignan distinta troncal a 257 barras. Cerca de 49 % de la plata de esa diferencia es dato del ENT: son barras que, al corregir el ENT con los valores validados contra CNE e Infotécnica, quedan igual que con PowerFactory. El ejemplo más grande es el transformador Los Almendros 220/110: el ENT lo tiene con el triple de reactancia; con el valor validado, que coincide con el de PowerFactory, varias barras de Santiago oriente pasan a A.Jahuel. Solo 5 % de la plata son casi empates entre las dos troncales en disputa. Queda 32 % sin explicar: ahí puede haber diferencias de topología entre las dos redes. Corregir todo el ENT no elimina la diferencia: baja de 257 a 192 barras y de 428 a 338 millones al mes, y con el ENT corregido el total respecto de PN2604 sube a 602.</aside>
+<aside>Con el mismo método, PowerFactory difiere de PN2604 en 242 barras y el ENT actual en 240: un número parecido, pero no son las mismas. Entre sí asignan distinta troncal a 262 barras. Cerca de 47 % de la plata de esa diferencia es dato del ENT: son barras que, al corregir el ENT con los valores validados contra CNE e Infotécnica, quedan igual que con PowerFactory. El ejemplo más grande es el transformador Los Almendros 220/110: el ENT lo tiene con el triple de reactancia; con el valor validado, que coincide con el de PowerFactory, varias barras de Santiago oriente pasan a A.Jahuel. Solo 4 % de la plata son casi empates entre las dos troncales en disputa. Queda 31 % sin explicar: ahí puede haber diferencias de topología entre las dos redes. Corregir todo el ENT no elimina la diferencia: baja de 262 a 195 barras y de 422 a 339 millones al mes, y con el ENT corregido el total respecto de PN2604 sube a 594.</aside>
 </section>

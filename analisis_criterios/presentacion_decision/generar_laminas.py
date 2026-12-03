@@ -131,7 +131,7 @@ escribe('plata', f'''<section id="plata" data-transition="fade">
 {chr(10).join(filas)}
 </div>
 <div class="pie-chart">
-<p class="nota">MW vigentes en octubre 2026 (Balance 2610 def) × precio {FIJ}: inyección + retiro, en positivo. Total comparado: {es(N)} de {es(NTOT)} barras, {pc(COB)} de los MW.</p>
+<p class="nota">MW vigentes en octubre 2026 (Balance 2610 def), inyección + retiro. Total comparado: {es(N)} de {es(NTOT)} barras, {pc(COB)} de los MW.</p>
 </div>
 <aside>Cada fila es una combinación de datos y método. Azul a la izquierda: plata de barras cuyo precio baja. Naranjo a la derecha: plata de barras cuyo precio sube. Total es la suma sin signo, y al lado va qué porcentaje es de la potencia valorizada de las barras comparadas (inyección más retiro a precio vigente, unos {es(TOT / 1000)} mil millones al mes). Se comparan {es(N)} de las {es(NTOT)} barras del Balance, que tienen {pc(COB)} de los MW. El cálculo actual con el ENT mueve {es(hoy["abs"])} millones al mes, {pc(100 * hoy["abs"] / TOT, 2)} de la plata. La opción recomendada mueve {es(rec["abs"])}, {pc(100 * rec["abs"] / TOT, 2)}. Quién gana y quién pierde va en la lámina siguiente. Con |Z| (R y X) los resultados son parecidos en la mayoría de las opciones y peores con PowerFactory; el detalle está en el Excel.</aside>
 </section>
@@ -218,7 +218,7 @@ escribe('nivel', f'''<section id="nivel" data-transition="fade">
 {chr(10).join(filas)}
 </div>
 <div class="pie-chart">
-<p class="nota">Promedios sobre las {es(N)} barras comparadas, en $/kW-mes, y su cambio respecto de PN2604. MW vigentes en octubre 2026 (Balance 2610 def).</p>
+<p class="nota">Promedios sobre las {es(N)} barras comparadas, en $/kW-mes, y su cambio respecto de PN2604. MW vigentes en octubre 2026.</p>
 </div>
 <aside>Esta lámina muestra el nivel del precio de nudo, en pesos, con cada opción. Primera fila: lo vigente. Tres miradas: el promedio simple de las {es(N)} barras; el precio promedio que reciben las inyecciones, ponderado por sus MW; y el precio promedio que pagan los retiros, ponderado por sus MW. Es un resumen: la plata de las otras láminas se calcula barra por barra, no con estos promedios. Con la opción recomendada el promedio simple cambia {sg(rec.p_simple - P0["simple"], 1)} pesos, el de las inyecciones {sg(rec.p_iny - P0["iny"], 1)} y el de los retiros {sg(rec.p_ret - P0["ret"], 1)} pesos por kW-mes. En promedio los precios casi no se mueven; lo que cambia es qué barras quedan con qué precio.</aside>
 </section>

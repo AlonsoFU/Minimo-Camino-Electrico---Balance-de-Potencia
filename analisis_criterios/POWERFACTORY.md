@@ -72,7 +72,7 @@ Es lo más delicado: los nombres de PowerFactory no son los del Balance. Orden d
    Santiago; #288)… Más la tabla de ubicación manual revisada
    (`datos/ubicacion_manual_powerfactory.csv`: barra del Balance → barra de PowerFactory, con el motivo de cada una).
 
-Resultado (corrida del 2026-12-03): 1.453 de las 1.557 barras del Balance 2610 con resultado en PowerFactory. Esperanza 23 queda sin ubicar hasta confirmar cuál de las 4 Esperanza es
+Resultado (corrida del 2026-12-03): 1.490 de las 1.557 barras del Balance 2610 con resultado en PowerFactory. Esperanza 23 queda sin ubicar hasta confirmar cuál de las 4 Esperanza es
 (probable: La Esperanza 23 de Charrúa).
 
 ## 5. Calcular (`minimo_pf.py`)
@@ -91,23 +91,24 @@ Se validó el código de comparación: con los datos del ENT reproduce los núme
 ## 6. Resultados
 
 **Tabla de trabajo** (`tabla_trabajo.py`; también en `LOGICA.md` §2): ENT actual → corregido y PowerFactory, contra
-PN2604, con la diferencia de distancia por barra. Lo principal, sobre 1.393 barras comunes:
+PN2604, con la diferencia de distancia por barra. Lo principal, sobre 1.412 barras comunes:
 
 | Método (con X) | Distintas a PN2604 | MM$/mes | Troncal más cerca / más lejos que la de PN2604, por más de 50 km |
 |---|---|---|---|
-| ENT Ref+Sub, actual → corregido | 238 → 259 | 459 → 602 | 21/12 → 33/17 |
-| **PowerFactory Ref+Sub** | **238** | **467** | **19/14** |
-| PowerFactory Referido | 270 | 535 | 30/13 |
-| PowerFactory Actual, sin referir | 206 | 379 | 19/25 |
+| ENT Ref+Sub, actual → corregido | 240 → 263 | 459 → 594 | 21/14 → 33/20 |
+| **PowerFactory Ref+Sub** | **242** | **456** | **19/17** |
+| PowerFactory Referido | 276 | 526 | 30/17 |
+| PowerFactory Actual, sin referir | 212 | 386 | 19/28 |
 
-- Con Ref+Sub, PowerFactory y el ENT actual mueven casi lo mismo (467 y 459 MM$/mes, 238 barras cada uno), pero no son las
-  mismas barras: entre sí difieren en 257. El ENT corregido mueve más (602).
-- PowerFactory Actual, sin referir, es la opción que menos plata mueve (379), pero deja 25 barras a más de 50 km más lejos
+- Con Ref+Sub, PowerFactory y el ENT actual mueven casi lo mismo (456 y 459 MM$/mes; 242 y 240 barras), pero no son las
+  mismas barras: entre sí difieren en 262. El ENT corregido mueve más (594). Sobre todas las barras con resultado en
+  PowerFactory (1.490, el 100 % de los MW salvo 4,7), la recomendada mueve 500 MM$/mes en 260 barras.
+- PowerFactory Actual, sin referir, es la opción que menos plata mueve (386), pero deja 28 barras a más de 50 km más lejos
   que con PN2604: no referir sigue siendo un error de método.
 - El 88 % de las barras queda igual que PN2604 o a menos de 10 km. Cuando la troncal cambia, el 87 % de las veces es por
   una troncal a menos de 100 km (vecinas: Nogales ↔ Quillota, Lagunillas ↔ Hualpén, C.Navia/C.Chena ↔ A.Jahuel).
-- Con |Z|, PowerFactory da lo mismo que con X en Referido y mueve más plata en las variantes con troncal (503–504 contra
-  466–467).
+- Con |Z|, PowerFactory da lo mismo que con X en Referido y mueve más plata en las variantes con troncal (493 contra
+  456).
 
 **Casos lejanos** (Δ >100 km contra PN2604; `investigar.py`, `dist_vs_pn.py`):
 
@@ -118,20 +119,20 @@ PN2604, con la diferencia de distancia por barra. Lo principal, sobre 1.393 barr
 - Coordenadas malas en el conversor (la asignación está bien): S.Codegua, Tap Loma Alta, Sol del Desierto, Los Ángeles 44
   → #309.
 
-**Lista de trabajo** (`revisar_50.py`): hoja "Revisar ≥50 km", 63 barras con 50 km o más de diferencia contra PN2604
+**Lista de trabajo** (`revisar_50.py`): hoja "Revisar ≥50 km", 67 barras con 50 km o más de diferencia contra PN2604
 (PowerFactory o ENT), para revisar una por una.
 
 **PowerFactory contra ENT, mismo método** (`margen_pf.py`, `../referido/margen_ent.py`, `pf_vs_ent.py`; detalle en
 `datos/pf_vs_ent.csv` y hoja "PF vs ENT (causa)"). Con Ref + subestación (X) las dos fuentes asignan distinta troncal a
-257 barras (428 MM$/mes); contra el ENT corregido, a 192 (338). Causa de las 257:
+262 barras (422 MM$/mes); contra el ENT corregido, a 195 (339). Causa de las 262:
 
 | Causa | Barras | MM$/mes | % de la plata |
 |---|---|---|---|
-| Dato del ENT: al corregirlo coincide con PowerFactory | 116 | 211 | 49 % |
-| Casi empate entre las dos troncales en disputa (margen < 5 %) | 43 | 20 | 5 % |
-| Ubicación en PowerFactory no confirmada por topología | 22 | 32 | 7 % |
+| Dato del ENT: al corregirlo coincide con PowerFactory | 118 | 200 | 47 % |
+| Casi empate entre las dos troncales en disputa (margen < 5 %) | 43 | 19 | 4 % |
+| Ubicación en PowerFactory no confirmada por topología (incluye las manuales) | 25 | 44 | 10 % |
 | El ENT no tiene la barra (usa una sustituta) | 13 | 27 | 6 % |
-| Sin explicar: revisar | 63 | 138 | 32 % |
+| Sin explicar: revisar | 63 | 133 | 31 % |
 
 - "Casi empate" cuenta solo si la troncal de la otra fuente es la segunda de esta fuente, con menos de 5 % de margen. Una
   versión anterior contaba cualquier barra con margen bajo (94 barras, 35 %) y concluía que la diferencia era "sobre todo
@@ -150,16 +151,30 @@ PN2604, con la diferencia de distancia por barra. Lo principal, sobre 1.393 barr
   (PowerFactory Laberinto; ENT = PN2604 = O'Higgins). Recinto 13/33: el ENT las deja en O'Higgins (norte) y PowerFactory en
   Charrúa; revisar el nodo del ENT de esa barra.
 
+**Estado de los interruptores** (`sensibilidad_interruptores.py`, `datos/sensibilidad_interruptores_pf.csv`). La red
+exportada respeta los interruptores abiertos del caso de estudio (1.083 abiertos en servicio); el ENT trata todo tramo
+operativo como cerrado. Dos pruebas con Ref + subestación (X):
+
+| Prueba | Barras que cambian de troncal | MM$/mes | Contra PN2604 (antes → después) |
+|---|---|---|---|
+| Reconectar las instalaciones aisladas (226 interruptores, sin crear mallas) | 0 | 0 | 500 → 500 |
+| Cerrar todos los interruptores abiertos (cota extrema) | 109 | 400 | 500 → 869 |
+
+- Reconectar las islas no cambia ninguna barra ya ubicada: solo da resultado a 4 barras más.
+- Cerrar todo aleja a PowerFactory de PN2604: de las 109 que cambian, 78 coincidían con PN2604 y después solo 12. El estado
+  real de los interruptores importa, y PN2604 lo refleja mejor que una red toda cerrada.
+- Varias diferencias "sin explicar" con el ENT vienen de aquí: San Bernardo 13, Malloco 13 y Altonorte 110 pasan a la
+  troncal del ENT al cerrar todo (31 de las 109 quedan igual al ENT).
+
 **Plata: de dónde sale y cómo leerla.** MW por barra de la hoja 05 del Balance 2610 def (Cons + Perd; inyección Gx y retiro
-Bfact en valor absoluto, sin Tx); precios de nudo de la fijación PN2604 (hoja 03). Hasta el 2026-12-02 los MW venían de una
+Bfact en valor absoluto, sin Tx), solo las filas vigentes en el mes del balance (octubre 2026: `Mesi ≤ mes ≤ Mesf`);
+precios de nudo de la fijación de ese mes según la hoja 01 (PN2604, hoja 03). Hasta el 2026-12-02 los MW venían de una
 tabla guardada con un Balance anterior (~1 % de diferencia); `minimo_pf.py` ahora los lee del Balance. Tres miradas:
-- *Plata movida* (tabla de trabajo): Σ |Δ precio| × MW, sin signo. Total comparado: 190.050 MM$/mes.
+- *Plata movida* (tabla de trabajo): Σ |Δ precio| × MW, sin signo. Total comparado: 182.890 MM$/mes.
 - *Por lado* (`plata_lados.py`, `datos/plata_por_lado.csv`): inyecciones reciben más o menos, retiros pagan más o menos. Con
-  PowerFactory Ref+Sub X la generación recibe +29 MM$/mes en neto y los retiros pagan 115 menos; con el cálculo actual y
-  el ENT, +216 y +245.
+  PowerFactory Ref+Sub X la generación recibe 8 MM$/mes menos en neto y los retiros pagan 119 menos; con el cálculo actual
+  y el ENT, la generación recibe 218 más y los retiros pagan 212 más.
 - *Nivel del precio* (`precio_medio.py`, `datos/precio_medio_por_opcion.csv`): promedio simple y ponderado por MW.
-- Pendiente: 3.278 de 9.790 filas de la hoja 05 no cubren enero–octubre completo; sumarlas enteras sobrecuenta ~5 % (485 →
-  464 ponderando por meses de vigencia). Falta decidir si se pondera.
 
 **Efecto por empresa** (`por_empresa.py`, `datos/efecto_por_empresa.csv`): Δ precio de nudo de la barra × MW de cada fila de
 la hoja 05 (inyección y retiro, sin Tx). Con PowerFactory Ref+Sub X, 51 empresas cambian más de 0,5 MM$/mes (31 mejoran,
@@ -185,11 +200,11 @@ resultados se escriben en `datos/`. Los scripts de la primera exportación (desd
 ## 8. Pendiente
 
 - Confirmar Esperanza 23 (¿La Esperanza 23 de Charrúa?).
-- Revisar la lista ≥50 km: 39 ya tienen motivo (solo el ENT difiere, casi empate, PN2604 la asigna lejos, coordenada);
-  quedan 24 por revisar una a una.
+- Revisar la lista ≥50 km: 41 ya tienen motivo (solo el ENT difiere, casi empate, PN2604 la asigna lejos, coordenada);
+  quedan 26 por revisar una a una.
 - Corregir las coordenadas del conversor (#309).
 - Decidir si se usa radio geográfico (sirve solo con coordenadas buenas).
-- Confirmar la ubicación de las 104 barras sin resultado (28 con MW, 703 MW) y revisar las 63 diferencias con el ENT sin
-  explicar.
+- Ubicar las 67 barras que siguen sin resultado (2 con MW: C.Renaico 23 y Esperanza 23) y revisar las 63 diferencias con
+  el ENT sin explicar. Decidir si el mínimo camino usa el estado de interruptores del caso de estudio o la red cerrada.
 - Guardar la ubicación de barras como tabla mantenida (tipo `alias_barras.csv`) e incorporar PowerFactory como fuente en
   el módulo `minimo_camino` del Balance, después de una marcha blanca en paralelo con el ENT.
