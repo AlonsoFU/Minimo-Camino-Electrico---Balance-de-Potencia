@@ -136,39 +136,40 @@ escribe('plata', f'''<section id="plata" data-transition="fade">
 </section>
 ''')
 
-# ------------------------------------------------------------------ lámina: quién gana y quién pierde (signo = plata para ese lado)
-gi = M['iny']; gr = -M['ret']                      # generación: recibe más = gana; retiros: paga menos = gana
-ei = min(escala(max(-gi.min(), 1), 120, 55), escala(max(gi.max(), 1), 170, 55)); er = min(escala(max(-gr.min(), 1), 240, 60), escala(max(gr.max(), 1), 324, 80))
+# ------------------------------------------------------------------ lámina: a quién le conviene (sin signos: la dirección va en palabras)
+gi = M['iny']; gr = -M['ret']                      # > 0 le conviene: la generación recibe más; los retiros pagan menos
+ei = min(escala(max(-gi.min(), 1), 200, 50), escala(max(gi.max(), 1), 200, 70)); er = min(escala(max(-gr.min(), 1), 240, 55), escala(max(gr.max(), 1), 314, 70))
 
 
 def neto(v, esc):
-    return (barra_izq(v, esc) + '<div class="z-s"></div>') if v < 0 else ('<div class="z-b"></div>' + barra_der(v, esc))
+    t = es(abs(v))
+    return (barra_izq(v, esc, t) + '<div class="z-s"></div>') if v < 0 else ('<div class="z-b"></div>' + barra_der(v, esc, t))
 
 
 filas = [f'<div class="fila-l tot">\n<p class="c-tf">Total del sistema</p><p class="c-tf">{es(N)} barras</p><p class="c-nf">{miles(TOT_I)}</p><div class="z-b"></div><div class="z-s"></div><p class="c-nf">{miles(TOT_R)}</p>\n</div>']
 for c in ORDEN:
     r = M.loc[c]; ct, cn, rc = clases(c)
     filas.append(f'<div class="fila-l{rc}">\n<p class="{ct}">{NOM[c][0]}</p><p class="{ct}">{NOM[c][1]}</p>'
-                 f'<p class="c-n">{sg(r["iny-"])} / {sg(r["iny+"])}</p>{neto(r["iny"], ei)}'
-                 f'<p class="c-n">{sg(-r["ret+"])} / {sg(-r["ret-"])}</p>{neto(-r["ret"], er)}\n</div>')
-escribe('lados', f'''<section id="lados" data-transition="fade">
-<h2>Quién gana y quién pierde plata</h2>
-<p class="lead">MM$/mes respecto de PN2604. Positivo = gana. Generación: si su precio de nudo sube, recibe más. Retiros: si sube, pagan más.</p>
+                 f'<p class="c-n">{es(-r["iny-"])} / {es(r["iny+"])}</p>{neto(r["iny"], ei)}'
+                 f'<p class="c-n">{es(r["ret+"])} / {es(-r["ret-"])}</p>{neto(-r["ret"], er)}\n</div>')
+escribe('lados', f"""<section id="lados" data-transition="fade">
+<h2>A quién le conviene: generación y retiros</h2>
+<p class="lead">MM$/mes respecto de PN2604. Barra a la derecha = le conviene: la generación recibe más plata, los retiros pagan menos.</p>
 <div class="chart">
 <div class="grp-l">
-<div></div><p class="g-pn">Generación: gana si recibe más</p><p class="g-tr">Retiros: ganan si pagan menos</p>
+<div></div><p class="g-pn">Generación: plata que recibe</p><p class="g-tr">Retiros: plata que pagan</p>
 </div>
 <div class="cab-l">
-<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hn">Pierde / gana</p><p class="c-hb">← Pierde</p><p class="c-hs">Gana →</p><p class="c-hn">Pierde / gana</p><p class="c-hb">← Pierde</p><p class="c-hs">Gana →</p>
+<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hn">Detalle</p><p class="c-hb">← Recibe menos</p><p class="c-hs">Recibe más →</p><p class="c-hn">Detalle</p><p class="c-hb">← Pagan más</p><p class="c-hs">Pagan menos →</p>
 </div>
 {chr(10).join(filas)}
 </div>
 <div class="pie-chart">
-<p class="nota">Pierde / gana: plata de las barras donde pierde y donde gana. Barra de color: el neto. Total: MW × precio vigente. Balance 2610 def.</p>
+<p class="nota">Detalle generación: recibe menos / recibe más. Detalle retiros: pagan más / pagan menos. La barra es la diferencia entre los dos.</p>
 </div>
-<aside>Misma plata de la lámina anterior, separada por lado y con el signo de a quién le conviene. Positivo siempre es ganar plata. Para la generación, que el precio de nudo de su barra suba es recibir más. Para los retiros, que suba es pagar más, o sea perder. Con la opción recomendada la generación queda en {sg(rec["iny"])} millones al mes y los retiros en {sg(-rec["ret"])}: {"pagan menos" if rec["ret"] < 0 else "pagan más"}. Con el cálculo actual y el ENT la generación queda en {sg(hoy["iny"])} y los retiros en {sg(-hoy["ret"])}. Referencia: toda la generación valorizada a precio vigente son unos {es(TOT_I / 1000)} mil millones al mes y todos los retiros unos {es(TOT_R / 1000)} mil millones. La suma sin signo de las cuatro cifras de detalle es el total de la lámina anterior.</aside>
+<aside>Misma plata de la lámina anterior, separada por lado. Todas las cifras son montos en millones de pesos al mes, sin signo: la dirección la dice el encabezado. Si el precio de nudo de una barra sube, la generación de esa barra recibe más plata y los retiros de esa barra pagan más. Si baja, al revés. La barra de color es el resultado neto de cada lado, y va a la derecha cuando le conviene. Con la opción recomendada la generación {"recibe" if rec["iny"] > 0 else "deja de recibir"} {es(abs(rec["iny"]))} millones {"más" if rec["iny"] > 0 else ""} y los retiros pagan {es(abs(rec["ret"]))} millones {"menos" if rec["ret"] < 0 else "más"}. Con el cálculo actual y el ENT la generación {"recibe" if hoy["iny"] > 0 else "deja de recibir"} {es(abs(hoy["iny"]))} millones {"más" if hoy["iny"] > 0 else ""} y los retiros pagan {es(abs(hoy["ret"]))} millones {"menos" if hoy["ret"] < 0 else "más"}. Referencia: toda la generación a precio vigente son unos {es(TOT_I / 1000)} mil millones al mes y todos los retiros unos {es(TOT_R / 1000)} mil millones. {BAL}.</aside>
 </section>
-''')
+""")
 
 # ------------------------------------------------------------------ lámina: precios
 e3 = min(escala(M.n_baja.max(), 270, 50), escala(M.n_sube.max(), 230, 50))
@@ -328,11 +329,12 @@ for e, v in top.items():
     b = ('<div class="z-b"></div>\n' + barra_der(v, ee, sg(v, 1))) if v > 0 else (barra_izq(v, ee, sg(v, 1)) + '\n<div class="z-s"></div>')
     filas.append(f'<div class="fila-e">\n<p class="c-t">{e}</p>\n{b}\n<p class="c-m">{de}</p>\n</div>')
 cu = lambda col: (int((EMP[col] > .5).sum()), int((EMP[col] < -.5).sum()))
+poco = int(((ne.abs() <= .5) & (ne != 0)).sum()); nada = int((ne == 0).sum())
 me, em = cu(f'{pre}: neto (MM$/mes)'); mh, eh = cu('ENT Actual: neto (MM$/mes)')
 escribe('ap-empresas', f'''<section id="ap-empresas" data-transition="fade">
 <p class="eyebrow">MATERIAL COMPLEMENTARIO</p>
 <h2>Quién mejora y quién empeora con la opción recomendada</h2>
-<p class="lead">Las 6 empresas que más mejoran y las 6 que más empeoran. PowerFactory, Ref + subestación, respecto de PN2604.</p>
+<p class="lead">De {es(len(ne))} empresas: {me} mejoran ({sg(ne[ne > .5].sum())} MM$/mes), {em} empeoran ({sg(ne[ne < -.5].sum())}) y el resto casi no cambia.</p>
 <div class="chart">
 <div class="cab-e">
 <p class="c-h">Empresa (nombre del Balance)</p><p class="c-hb">← Empeora</p><p class="c-hs">Mejora → MM$/mes</p><p class="c-hk">Viene de</p>
@@ -340,10 +342,10 @@ escribe('ap-empresas', f'''<section id="ap-empresas" data-transition="fade">
 {chr(10).join(filas)}
 </div>
 <div class="pie-chart">
-<p class="nota">{me + em} empresas cambian más de 0,5 MM$/mes: {me} mejoran y {em} empeoran. Con el cálculo actual y el ENT serían {mh + eh} empresas.</p>
+<p class="nota">Mejoran o empeoran: más de 0,5 MM$/mes. Otras {poco} cambian menos y {nada} no cambian.</p>
 <p class="nota">Primera estimación: MW de cada empresa × cambio de precio de nudo de su barra. No pasa por la reliquidación del Balance.</p>
 </div>
-<aside>Por empresa, usando la hoja 05 del {BAL}: cada inyección y cada retiro se multiplica por el cambio de precio de nudo de su barra. Positivo es que la empresa queda mejor: recibe más por lo que inyecta o paga menos por lo que retira. Es una primera estimación a precio de nudo: el Balance real reliquida, así que los montos finales cambian. El detalle de todas las empresas está en efecto_por_empresa.csv.</aside>
+<aside>Por empresa, usando la hoja 05 del {BAL}: cada inyección y cada retiro se multiplica por el cambio de precio de nudo de su barra. Positivo es que la empresa queda mejor: recibe más por lo que inyecta o paga menos por lo que retira. Es una primera estimación a precio de nudo: el Balance real reliquida, así que los montos finales cambian. Con el cálculo actual y el ENT cambiarían {mh + eh} empresas: {mh} mejoran y {eh} empeoran. El detalle de todas las empresas está en efecto_por_empresa.csv.</aside>
 </section>
 ''')
 

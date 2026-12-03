@@ -132,6 +132,6 @@ b { font-weight:600; }
 .cab-n { display:grid; grid-template-columns:215px 235px 150px 254px 150px 254px 150px 256px; align-items:center; height:36px; border-bottom:2px solid #1B2437; }
 .grp-n { display:grid; grid-template-columns:450px 404px 404px 406px; align-items:end; margin-bottom:6px; }
 /* a quién le toca: inyecciones y retiros */
-.fila-l { display:grid; grid-template-columns:215px 235px 170px 120px 170px 190px 240px 324px; align-items:center; height:42px; border-bottom:1px solid #DDD6C8; }
-.cab-l { display:grid; grid-template-columns:215px 235px 170px 120px 170px 190px 240px 324px; align-items:center; height:36px; border-bottom:2px solid #1B2437; }
-.grp-l { display:grid; grid-template-columns:450px 460px 754px; align-items:end; margin-bottom:6px; }
+.fila-l { display:grid; grid-template-columns:215px 235px 130px 200px 200px 130px 240px 314px; align-items:center; height:42px; border-bottom:1px solid #DDD6C8; }
+.cab-l { display:grid; grid-template-columns:215px 235px 130px 200px 200px 130px 240px 314px; align-items:center; height:36px; border-bottom:2px solid #1B2437; }
+.grp-l { display:grid; grid-template-columns:450px 530px 684px; align-items:end; margin-bottom:6px; }
