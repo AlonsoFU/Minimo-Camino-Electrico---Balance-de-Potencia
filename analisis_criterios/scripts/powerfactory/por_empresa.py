@@ -9,9 +9,7 @@ import warnings
 warnings.filterwarnings('ignore')
 R = pd.read_csv(DATOS / 'resultados_por_barra.csv', index_col='barra', encoding='utf-8-sig')
 comun = R[[c for c in R.columns if c.startswith(('ENT ', 'PF '))]].dropna().index
-f = pd.read_excel(BALANCE_XLSM, sheet_name='05. BALANCE FÍSICO', header=None).iloc[6:][[6, 7, 13, 14]]
-f.columns = ['empresa', 'barra', 'mw', 'tipo']
-f['mw'] = pd.to_numeric(f.mw, errors='coerce').fillna(0)
+f = _b.copy()   # filas de la hoja 05 vigentes en el mes del balance
 f['empresa'] = f.empresa.astype(str).str.strip().str.upper()   # el Balance repite empresas con distinta mayúscula
 g = f[(f.tipo != 'Tx') & f.barra.isin(comun)].copy()
 out = g.groupby('empresa').mw.agg(**{'MW inyección': lambda s: s[s > 0].sum(), 'MW retiro': lambda s: -s[s < 0].sum()})

@@ -69,7 +69,8 @@ Es lo más delicado: los nombres de PowerFactory no son los del Balance. Orden d
 5. **Sustitutas del ENT** (`sustitutas.py`, `ajuste_sustitutas.py`): el ENT no tiene 116 barras y les asigna otra barra
    (otra tensión u otra subestación). En PowerFactory esas barras existen, así que se ubican por su **nombre propio**
    cuando la confianza es alta (47): Antuco 13, Los Olmos, Kallpa, Futuro, T.San Joaquín (la de Coquimbo, no la de
-   Santiago; #288)… Más ajustes manuales: S.Codegua 110/66 y Sol del Desierto.
+   Santiago; #288)… Más la tabla de ubicación manual revisada
+   (`datos/ubicacion_manual_powerfactory.csv`: barra del Balance → barra de PowerFactory, con el motivo de cada una).
 
 Resultado (corrida del 2026-12-03): 1.453 de las 1.557 barras del Balance 2610 con resultado en PowerFactory. Esperanza 23 queda sin ubicar hasta confirmar cuál de las 4 Esperanza es
 (probable: La Esperanza 23 de Charrúa).

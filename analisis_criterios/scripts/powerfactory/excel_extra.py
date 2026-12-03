@@ -22,7 +22,7 @@ for i, t in enumerate([f'Barras con resultado en las tres fuentes ({T.attrs.get(
                        'Filas del ENT: "a → b" = resultado con los datos actuales del ENT → con los datos corregidos (los tramos que difieren de CNE o Infotécnica, al valor sugerido de la validación).',
                        'X = solo reactancia. |Z| = impedancia, con R y X (paralelos combinados en complejo).',
                        'MM$/mes movidos = Σ |Δ precio| × MW de inyección y retiro de las barras con troncal distinta a PN2604; en valor absoluto, no dice si sube o baja.',
-                       'Más cerca / más lejos: entre las barras distintas, cuántas quedan con una troncal más cerca (o más lejos) de la barra que la de PN2604, por más de 5 km (o por más de 50 km).',
+                       'Más cerca / más lejos: entre las barras distintas, cuántas quedan con una troncal más cerca (o más lejos) de la barra que la de PN2604 (las dos suman las barras distintas, salvo las que no tienen coordenadas); la columna siguiente cuenta solo las de más de 50 km.',
                        'Barras a >100 km de su troncal: distancia en línea recta entre la barra y la troncal que le asigna el método (todas las barras, no solo las distintas).',
                        'Ref+TT = anular solo el trafo que toca la barra troncal; Ref+Sub = anular los trafos de toda la subestación troncal. PowerFactory = modelo BD BPOT_2610_Def (ver POWERFACTORY.md).']):
     ws.cell(n + i, 1, t).font = Font(italic=True, color='5B7083')

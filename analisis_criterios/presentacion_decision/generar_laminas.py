@@ -11,12 +11,12 @@ import pandas as pd
 
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI.parent / 'scripts' / 'powerfactory'))
-from config import BALANCE_XLSM, DATOS, INSUMOS   # noqa: E402
+from config import BALANCE_XLSM, DATOS, INSUMOS, balance_mes   # noqa: E402
 
 warnings.filterwarnings('ignore')
 SAL = Path(sys.argv[1]) if len(sys.argv) > 1 else AQUI / 'slides'
 SAL.mkdir(parents=True, exist_ok=True)
-FIJ = 'PN2604'
+bf, FIJ, MES = balance_mes()   # hoja 05: filas vigentes en el mes del balance; fijación de ese mes (hoja 01)
 REC = 'PF Ref+Sub X'          # opción recomendada
 HOY = 'ENT Actual'            # cálculo actual con el ENT
 NOM = {'PF Actual': ('PowerFactory', 'Actual, sin referir'), 'PF Referido X': ('PowerFactory', 'Referido'),
@@ -35,8 +35,7 @@ N, NTOT = len(comun), len(R)
 p3 = pd.read_excel(BALANCE_XLSM, sheet_name='03. PRECIOS DE NUDO', header=None, usecols='B:D').iloc[4:]
 p3.columns = ['f', 't', 'precio']
 precio = p3[p3.f == FIJ].set_index('t').precio.astype(float).to_dict()
-bf = pd.read_excel(BALANCE_XLSM, sheet_name='05. BALANCE FÍSICO', header=None).iloc[6:][[7, 13, 14]]
-bf.columns = ['barra', 'mw', 'tipo']; bf['mw'] = pd.to_numeric(bf.mw, errors='coerce').fillna(0); bf = bf[bf.tipo != 'Tx']
+bf = bf[bf.tipo != 'Tx']
 iny_t = bf[bf.mw > 0].groupby('barra').mw.sum(); ret_t = -bf[bf.mw < 0].groupby('barra').mw.sum()
 MWTOT = float(iny_t.sum() + ret_t.sum())
 iny = iny_t.reindex(comun).fillna(0); ret = ret_t.reindex(comun).fillna(0); mw = iny + ret
@@ -132,7 +131,7 @@ escribe('plata', f'''<section id="plata" data-transition="fade">
 {chr(10).join(filas)}
 </div>
 <div class="pie-chart">
-<p class="nota">MW del Balance 2610 def (octubre 2026): inyección + retiro, en positivo. Total comparado: {es(N)} de {es(NTOT)} barras, {pc(COB)} de los MW.</p>
+<p class="nota">MW vigentes en octubre 2026 (Balance 2610 def) × precio {FIJ}: inyección + retiro, en positivo. Total comparado: {es(N)} de {es(NTOT)} barras, {pc(COB)} de los MW.</p>
 </div>
 <aside>Cada fila es una combinación de datos y método. Azul a la izquierda: plata de barras cuyo precio baja. Naranjo a la derecha: plata de barras cuyo precio sube. Total es la suma sin signo, y al lado va qué porcentaje es de la potencia valorizada de las barras comparadas (inyección más retiro a precio vigente, unos {es(TOT / 1000)} mil millones al mes). Se comparan {es(N)} de las {es(NTOT)} barras del Balance, que tienen {pc(COB)} de los MW. El cálculo actual con el ENT mueve {es(hoy["abs"])} millones al mes, {pc(100 * hoy["abs"] / TOT, 2)} de la plata. La opción recomendada mueve {es(rec["abs"])}, {pc(100 * rec["abs"] / TOT, 2)}. Quién gana y quién pierde va en la lámina siguiente. Con |Z| (R y X) los resultados son parecidos en la mayoría de las opciones y peores con PowerFactory; el detalle está en el Excel.</aside>
 </section>
@@ -219,7 +218,7 @@ escribe('nivel', f'''<section id="nivel" data-transition="fade">
 {chr(10).join(filas)}
 </div>
 <div class="pie-chart">
-<p class="nota">Promedios sobre las {es(N)} barras comparadas, en $/kW-mes, y su cambio respecto de PN2604. MW del Balance 2610 def (octubre 2026).</p>
+<p class="nota">Promedios sobre las {es(N)} barras comparadas, en $/kW-mes, y su cambio respecto de PN2604. MW vigentes en octubre 2026 (Balance 2610 def).</p>
 </div>
 <aside>Esta lámina muestra el nivel del precio de nudo, en pesos, con cada opción. Primera fila: lo vigente. Tres miradas: el promedio simple de las {es(N)} barras; el precio promedio que reciben las inyecciones, ponderado por sus MW; y el precio promedio que pagan los retiros, ponderado por sus MW. Es un resumen: la plata de las otras láminas se calcula barra por barra, no con estos promedios. Con la opción recomendada el promedio simple cambia {sg(rec.p_simple - P0["simple"], 1)} pesos, el de las inyecciones {sg(rec.p_iny - P0["iny"], 1)} y el de los retiros {sg(rec.p_ret - P0["ret"], 1)} pesos por kW-mes. En promedio los precios casi no se mueven; lo que cambia es qué barras quedan con qué precio.</aside>
 </section>

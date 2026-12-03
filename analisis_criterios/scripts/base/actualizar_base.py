@@ -10,13 +10,13 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / 'powerfactory'))
-from config import BALANCE_REPO, BALANCE_XLSM, BASE_POT, DATOS, INSUMOS   # noqa: E402
+from config import BALANCE_REPO, BALANCE_XLSM, BASE_POT, DATOS, INSUMOS, balance_mes   # noqa: E402
 
 sys.path.insert(0, str(BALANCE_REPO / 'src/minimo_camino/domain'))
 import minimo_camino as mc   # noqa: E402
 
 warnings.filterwarnings('ignore')
-FIJACION = 'PN2604'
+bf, FIJACION, MES = balance_mes()   # filas vigentes en el mes del balance y su fijación (hoja 01)
 
 a4 = pd.read_excel(BALANCE_XLSM, sheet_name='04. ASOCIACIÓN DE BARRAS', header=None, usecols='B:D').iloc[4:]
 a4.columns = ['f', 'barra', 'troncal']
@@ -24,8 +24,7 @@ pn = a4[a4.f == FIJACION].dropna(subset=['barra']).drop_duplicates('barra').set_
 p3 = pd.read_excel(BALANCE_XLSM, sheet_name='03. PRECIOS DE NUDO', header=None, usecols='B:D').iloc[4:]
 p3.columns = ['f', 't', 'precio']
 precio = p3[p3.f == FIJACION].set_index('t').precio.astype(float)
-bf = pd.read_excel(BALANCE_XLSM, sheet_name='05. BALANCE FÍSICO', header=None).iloc[6:][[7, 13, 14]]
-bf.columns = ['barra', 'mw', 'tipo']; bf['mw'] = pd.to_numeric(bf.mw, errors='coerce').fillna(0); bf = bf[bf.tipo != 'Tx']
+bf = bf[bf.tipo != 'Tx']
 mw_net = bf.groupby('barra').mw.sum(); mw_abs = bf.mw.abs().groupby(bf.barra).sum()
 
 # subsistema: Base_Potencia vigente + revisión del módulo (barras del Balance sin Base de Potencia)
@@ -68,7 +67,7 @@ for c in ('afectada_287', 'afectada_288'):
 ya_no = [b for b in E.index if b not in pn.index]
 E = E.drop(index=ya_no)
 viejas = [b for b in E.index if b not in nuevas]
-print(f'Balance: {Path(BALANCE_XLSM).name} | fijación {FIJACION} | barras {len(pn)} | nuevas {len(nuevas)} | ya no están {len(ya_no)}')
+print(f'Balance: {Path(BALANCE_XLSM).name} | mes {MES:%Y-%m} | fijación {FIJACION} | barras {len(pn)} | nuevas {len(nuevas)} | ya no están {len(ya_no)}')
 print('barras nuevas con MW:', int((E.loc[nuevas, 'MW_abs_h05'] > 0).sum()), '| MW', round(E.loc[nuevas, 'MW_abs_h05'].sum(), 1), 'de', round(mw_abs.sum(), 1))
 for c in ['subsistema', 'sustituta', 'PN2604']:
     d = [(b, ant.loc[b, c], E.loc[b, c]) for b in viejas if (ant.loc[b, c] != E.loc[b, c]) and not (pd.isna(ant.loc[b, c]) and pd.isna(E.loc[b, c]))]

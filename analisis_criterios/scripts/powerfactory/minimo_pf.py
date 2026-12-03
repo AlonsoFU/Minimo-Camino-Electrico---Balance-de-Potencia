@@ -10,9 +10,10 @@ ENT = pd.read_csv(DATOS / 'resultados_por_barra.csv', index_col='barra', encodin
     'ENT Actual': 'Hoy (módulo)', 'ENT Referido X': 'Referido (X)', 'ENT Referido |Z|': 'Referido (|Z|)',
     'ENT Ref+Sub X': 'Ref+Sub (X)', 'ENT Ref+Sub |Z|': 'Ref+Sub (|Z|)'})
 precio = dict(zip(E.PN2604, E.precio_PN2604))
-# MW por barra del Balance vigente (hoja 05, Cons + Perd): inyección (Gx) + retiro (Bfact) en valor absoluto, sin Tx
-_b = pd.read_excel(BALANCE_XLSM, sheet_name='05. BALANCE FÍSICO', header=None).iloc[6:][[7, 13, 14]]
-_b.columns = ['barra', 'mw', 'tipo']; _b['mw'] = pd.to_numeric(_b.mw, errors='coerce').fillna(0)
+# MW por barra del Balance vigente (hoja 05, Cons + Perd), solo filas vigentes en el mes del balance: inyección (Gx) +
+# retiro (Bfact) en valor absoluto, sin Tx
+from config import balance_mes
+_b, FIJACION, MES_BALANCE = balance_mes()
 MW = _b[_b.tipo != 'Tx'].assign(mw=lambda d: d.mw.abs()).groupby('barra').mw.sum().to_dict()
 TRON = sorted(set(E.PN2604)); sub_tr = {t: E.subsistema.get(t, 'S1') for t in TRON}
 # zonas (barras Zonas y bloques): la troncal debe estar en la misma zona que la barra
@@ -96,7 +97,7 @@ def metr(a, ref=PN, solo=None):
     ch = a[a != r_]; mm = sum(abs(precio.get(ch[b], 0) - precio.get(r_[b], 0)) * MW.get(b, 0) for b in ch.index) / 1000
     dk = pd.Series({b: km(src(b), ch[b]) - km(src(b), r_[b]) for b in ch.index}, dtype=float)
     k100 = pd.Series({b: km(src(b), a[b]) for b in a.index}, dtype=float)
-    return {'barras con resultado': len(a), 'distintas a PN2604': len(ch), 'MM$/mes': round(mm), 'más cerca': int((dk < -5).sum()), 'más lejos': int((dk > 5).sum()), '>100 km': int((k100 > 100).sum()),
+    return {'barras con resultado': len(a), 'distintas a PN2604': len(ch), 'MM$/mes': round(mm), 'más cerca': int((dk < 0).sum()), 'más lejos': int((dk > 0).sum()), '>100 km': int((k100 > 100).sum()),
             'Δ 50–100 km más cerca': int(dk.between(-100, -50, inclusive='left').sum()), 'Δ 50–100 km más lejos': int(dk.between(50, 100, inclusive='right').sum()),
             'Δ >100 km más cerca': int((dk < -100).sum()), 'Δ >100 km más lejos': int((dk > 100).sum())}
 if __name__ == '__main__':

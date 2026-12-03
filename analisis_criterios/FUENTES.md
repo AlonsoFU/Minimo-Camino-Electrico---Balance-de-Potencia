@@ -6,8 +6,9 @@ y las láminas con cifras con **`presentacion_decision/generar_laminas.py`**. Ni
 | Qué | Archivo | Versión | Estado |
 |---|---|---|---|
 | Barras y troncal vigente (PN2604) | Balance, hoja 04 | `Balance_2610_def.xlsm` (enero–octubre 2026) | Vigente |
-| Precios de nudo | Balance, hoja 03, fijación PN2604 | ídem | Vigente |
-| MW de inyección y retiro | Balance, hoja 05 (Cons + Perd; Gx y Bfact, sin Tx) | ídem | Vigente |
+| Precios de nudo | Balance, hoja 03; la fijación es la del mes del balance según la hoja 01 (octubre 2026 → PN2604) | ídem | Vigente |
+| MW de inyección y retiro | Balance, hoja 05 (Cons + Perd; Gx y Bfact, sin Tx), solo las filas vigentes en el mes del balance (Mesi ≤ octubre 2026 ≤ Mesf) | ídem | Vigente |
+| Ubicación manual de barras en PowerFactory | `datos/ubicacion_manual_powerfactory.csv` | revisada el 2026-12-03 | Vigente |
 | Subsistema de cada barra | Base_Potencia, hoja 03 | `Base_Potencia_2610_def.xlsx` | Vigente |
 | Cargas y generadores (ubicación en PowerFactory) | Base_Potencia, hojas 01 y 02 | ídem | Vigente |
 | Red PowerFactory | CSV del DPL `exportar_red.dpl` | BD BPOT_2610_Def, caso Base SEN | Vigente |
@@ -26,7 +27,9 @@ y las láminas con cifras con **`presentacion_decision/generar_laminas.py`**. Ni
    nuevas (46 con MW, 2.001 MW).
 3. **Subsistema.** Con el Base_Potencia 2610 cambian de S2 a S1 seis barras (Central Elec 13/23, Cunco 23/110, Río Toltén
    110, Tap Río Toltén 220). A 40 barras sin Base de Potencia ni revisión se les asigna el subsistema de su troncal PN2604.
-4. **Pendiente: meses de vigencia.** 3.278 de 9.790 filas de la hoja 05 no cubren enero–octubre completo. Hoy se suman
-   enteras; ponderarlas por meses baja la plata cerca de 5 %. Falta decidir.
+4. **Mes del balance.** El balance mensual revisa un solo mes (el del encabezado de la hoja 05: octubre 2026) con el precio
+   de nudo de la fijación de ese mes (hoja 01). Por eso los MW son solo los de las filas vigentes en ese mes
+   (`Mesi ≤ mes ≤ Mesf`, la misma regla del módulo `modelo_balance`): 7.951 de 10.231 filas sin Tx. Hasta el 2026-12-03 se
+   sumaban todas las filas del año, lo que sobrecontaba cerca de 5 %. La regla vive en `config.balance_mes()`.
 5. **Tablas antiguas que ya no se usan** (quedan en `datos/` solo como historia): `criterios_con_resistencia_por_barra.csv`,
    `criterios_v2_por_barra.csv`, `diferencias_*.csv`.

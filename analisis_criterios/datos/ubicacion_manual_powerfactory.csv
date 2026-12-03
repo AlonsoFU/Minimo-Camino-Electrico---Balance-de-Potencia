@@ -1,0 +1,42 @@
+barra;ruta_pf;motivo
+S.CODEGUA_____110;06-Troncal_Qui-Cha\Double Busbar\S/E CODEGUA 110 kV BB1;barra propia en PowerFactory
+S.CODEGUA_____066;06-Troncal_Qui-Cha\Double Busbar(1)\S/E CODEGUA 66 kV BB1;barra propia en PowerFactory
+SOLDESIERTO___220;00-Norte Grande\SE SOL DEL DESIERTO 220kV;barra propia en PowerFactory
+TOFF.MISTRAL__220;00-Norte Grande\TAP MISTRAL 220 KV;mismo nombre y tensión
+YUNGAY________154;08-Charrúa\Central Campanario\A;las unidades Yungay U1-U4 del modelo están en la instalación Central Campanario (barra de 154 kV)
+L.HIGUERA_____220;07-Sistema154 - 66 kV (Centro)\Central La Higuera\1;barra de 220 kV de la central La Higuera
+CHAGUAL_______220;02-Coquimbo\BA S/E TER CHAGUAL 220KV;mismo nombre y tensión
+PARAUCO_______220;09-Concepción\Double Busbar\S/E PLANTA ARAUCO 220 kV BB1;Planta Arauco 220 kV
+PARAUCO_______066;09-Concepción\S/E PLANTA ARAUCO 66 kV;Planta Arauco 66 kV
+PE_RENAICO____220;10-Araucanía\Renaico 220kV;parque eólico Renaico, barra de 220 kV
+EMELDA________011;01-Atacama\Central Emelda\B1;barra de generación de la central Emelda (11,5 kV)
+TOTORALICMP___220;01-Atacama\Totoralillo;retiro de CMP en Totoralillo 220 kV (el candidato por nombre era la central Totoral de Coquimbo)
+M.DEVELASCO___013;Charrua-MT\Manso de Velasco  MT\Manso de Velasco 1 15 kV;el nombre calzaba con un alimentador fuera de servicio, se usa la barra en servicio de la misma instalación
+A.CLARAS______004;07-Sistema154 - 66 kV (Centro)\SE Aguas Claras 0.4kV;SE Aguas Claras, misma tensión
+A.CLARAS______014;07-Sistema154 - 66 kV (Centro)\SE Aguas Claras 14kV;SE Aguas Claras, misma tensión
+SANPEDRO______013;Concepción-MT\San Pedro  MT\L1;San Pedro de Concepción (el candidato por nombre era el San Pedro de Quillota)
+S.VICENTETT___013;Sist66kV-MT\San Vicente de T.T.  MT\L1;San Vicente de Tagua Tagua (el candidato por nombre era el San Vicente de Concepción)
+ANDESGX_______010;01-Atacama\Andes Generación_10.5;central Andes Generación, barra de 10,5 kV
+CELPACIFICO___220;08-Charrúa\Pacífico 220kV;planta CMPC Pacífico, barra de 220 kV
+C.SAN_ANDRES__220;07-Sistema154 - 66 kV (Centro)\Central San Andrés\A;central hidro San Andrés, zona centro (el candidato por nombre era el San Andrés de Atacama)
+C.SAN_ANDRES__023;07-Sistema154 - 66 kV (Centro)\S/E Central San Andres 23kV;central hidro San Andrés, barra de 23 kV
+GUARDIAMARINA_023;00-Norte Grande\S/E Guardiamarina 23 kV;mismo nombre y tensión
+CALERA.C______062;03-Chilquinta-Aconcagua\S/E La Calera\B1;retiro de Cemento Melón en la barra de 60 kV de S/E La Calera
+LCOLKDM_______023;04-Chilectra\Lomas Los Colorados 23kV;Loma Los Colorados (KDM), barra de 23 kV
+LCOLKDM_______110;04-Chilectra\Los Colorados 2 (110kV);Loma Los Colorados (KDM), barra de 110 kV
+CENTRALARAUCO_066;09-Concepción\Central Arauco\B1;central Arauco, barra de 66 kV
+TAP_PULELFU___066;11-Araucanía 66 kV\Central Capullo\52BT1;la barra agrupa las centrales Capullo y Pulelfu, se usa la barra de 66 kV de Capullo
+TAP_LASNIEVES_023;10-Araucanía\Single Busbar(3)\S/E TAPOFF LAS NIEVES 23 kV;mismo nombre y tensión
+TAP_RCOLORADO_066;06-Troncal_Qui-Cha\Tap Río Colorado;mismo nombre y tensión
+PASO_HONDO____013;Sist66kV-MT\Paso Hondo  MT\L1;mismo nombre, barra en servicio de la instalación
+C.A_RENAICO___023;08-Charrúa\Central Alto Renaico 23;central Alto Renaico, barra de 23 kV
+JUNCAL________013;Chilquinta-Aconcagua-MT\Juncal  MT\Juncal 1 12 kV;mismo nombre, barra en servicio de la instalación
+LEBU2_________013;Concepción-MT\Lebu  MT\L1;Lebu media tensión, barra en servicio de la instalación
+ALTODCARMEN___110;01-Atacama\Alto del Carmen 110 kV;mismo nombre y tensión
+MARQUESA______066;02-Coquimbo\Marqueza 66 kV;mismo nombre y tensión
+L.CABRAS______066;07-Sistema154 - 66 kV (Centro)\San Vicente Tagua Tagua-El Manzano(1)\Tap Las Cabras 66 kV;mismo nombre y tensión
+CSANTA_FE_____220;08-Charrúa\Santa Fé 220kV;mismo nombre y tensión
+TPTATORO______110;01-Atacama\Maitencillo - Cardones 110 kV\Tap Punta Toro;mismo nombre y tensión
+TAP_VILLASECA_154;07-Sistema154 - 66 kV (Centro)\Alto Jahuel - Tap P.de Cortes 154kV\Villaseca 2;mismo nombre y tensión
+CAREBAJO______023;10-Araucanía\Carén Bajo_23;mismo nombre y tensión
+AMARGA________220;02-Coquimbo\S/E AGUA AMARGA;S/E Agua Amarga 220 kV

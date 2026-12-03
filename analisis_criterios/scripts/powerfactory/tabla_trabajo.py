@@ -8,7 +8,7 @@ metodos = [('Actual, sin referir', 'X', 'Actual'), ('Referido', 'X', 'Referido X
 cols = [c for *_, m in metodos for c in (f'ENT {m}', f'ENT corregido {m}', f'PF {m}') if c in R.columns]
 comun = R[cols].dropna().index
 H = {'dist': 'Barras con troncal distinta a PN2604', 'mm': 'MM$/mes movidos (Σ |Δ precio| × MW, sin signo)',
-     'cl': 'Troncal más cerca / más lejos que la de PN2604, por más de 5 km', 'k100': 'Barras a >100 km de su troncal',
+     'cl': 'Troncal más cerca / más lejos que la de PN2604', 'k100': 'Barras a >100 km de su troncal',
      'd50': 'Troncal más cerca / más lejos que la de PN2604, por más de 50 km'}
 def vals(x):
     c50 = x['Δ 50–100 km más cerca'] + x['Δ >100 km más cerca']; l50 = x['Δ 50–100 km más lejos'] + x['Δ >100 km más lejos']
