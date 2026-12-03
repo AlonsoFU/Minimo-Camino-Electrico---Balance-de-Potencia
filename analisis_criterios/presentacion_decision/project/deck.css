@@ -139,3 +139,10 @@ b { font-weight:600; }
 .fila-em { display:grid; grid-template-columns:215px 235px 470px 570px 174px; align-items:center; height:42px; border-bottom:1px solid #DDD6C8; }
 .cab-em { display:grid; grid-template-columns:215px 235px 470px 570px 174px; align-items:center; height:36px; border-bottom:2px solid #1B2437; }
 .grp-em { display:grid; grid-template-columns:450px 1040px 174px; align-items:end; margin-bottom:6px; }
+/* a quién le conviene: verde = le conviene, ciruela = no le conviene (distinto de azul/naranjo = baja/sube el precio) */
+.bg { height:22px; background:#1F7A6B; border-radius:3px; }
+.bm { height:22px; background:#7A6480; border-radius:3px; }
+.ng { font-size:24px; font-weight:600; color:#176558; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.nm { font-size:24px; font-weight:600; color:#5E4A66; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.c-hg { font-size:24px; font-weight:600; white-space:nowrap; padding-left:12px; color:#176558; }
+.c-hm2 { font-size:24px; font-weight:600; white-space:nowrap; padding-right:12px; color:#5E4A66; text-align:right; }

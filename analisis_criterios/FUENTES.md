@@ -20,9 +20,9 @@ y las láminas con cifras con **`presentacion_decision/generar_laminas.py`**. Ni
 
 1. **ENT al 2025-12-31.** Es la regla del módulo (`fecha_corte` = 31 de diciembre del año anterior). Con esa fecha hay 1.831
    tramos operativos; al 2026-10-31 serían 1.887. PowerFactory, en cambio, es la red de octubre de 2026.
-2. **Barras del Balance.** La hoja 04 del Balance 2610 tiene 1.557 barras. Se comparan las 1.390 que tienen resultado en las
-   tres fuentes; quedan fuera 167 (107 sin resultado con PowerFactory, 93 sin resultado con el ENT), 60 de ellas con MW
-   (2.205 MW, 8,9 % del total). Hasta el 2026-12-03 la base tenía 1.445 barras de un Balance anterior: faltaban 112 barras
+2. **Barras del Balance.** La hoja 04 del Balance 2610 tiene 1.557 barras. Se comparan las 1.393 que tienen resultado en las
+   tres fuentes; quedan fuera 164 (104 sin resultado con PowerFactory, 90 sin resultado con el ENT y 3 más solo sin ENT
+   corregido), 57 de ellas con MW (2.025 MW, 8,2 % del total). Hasta el 2026-12-03 la base tenía 1.445 barras de un Balance anterior: faltaban 112 barras
    nuevas (46 con MW, 2.001 MW).
 3. **Subsistema.** Con el Base_Potencia 2610 cambian de S2 a S1 seis barras (Central Elec 13/23, Cunco 23/110, Río Toltén
    110, Tap Río Toltén 220). A 40 barras sin Base de Potencia ni revisión se les asigna el subsistema de su troncal PN2604.

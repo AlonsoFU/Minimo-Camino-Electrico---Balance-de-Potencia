@@ -1,13 +1,13 @@
 ﻿opción,empresas,"mejoran (> 0,5 MM$/mes)",MM$/mes de las que mejoran,"empeoran (< −0,5 MM$/mes)",MM$/mes de las que empeoran,"cambian menos de 0,5",no cambian
-PF Actual,787,26,103.4,22,-158.2,148,591
-PF Referido X,787,30,185.5,18,-95.1,174,565
-PF Ref+TT X,787,28,206.5,19,-77.1,124,616
-PF Ref+Sub X,787,28,206.4,19,-77.3,128,612
-ENT Actual,787,64,323.3,35,-355.9,233,455
-ENT Referido X,787,55,372.5,19,-127.6,162,551
-ENT Ref+TT X,787,34,181.9,15,-63.7,151,587
-ENT Ref+Sub X,787,29,155.1,13,-50.9,143,602
-ENT corregido Actual,787,80,401.2,37,-426.0,276,394
-ENT corregido Referido X,787,54,543.8,23,-79.2,157,553
-ENT corregido Ref+TT X,787,37,271.3,19,-82.7,140,591
-ENT corregido Ref+Sub X,787,37,271.3,19,-83.1,140,591
+PF Actual,786,26,103.4,24,-167.2,148,588
+PF Referido X,786,29,185.2,20,-103.9,173,564
+PF Ref+TT X,786,28,206.5,21,-86.0,124,613
+PF Ref+Sub X,786,28,206.4,21,-86.2,128,609
+ENT Actual,786,64,323.3,35,-355.9,230,457
+ENT Referido X,786,55,372.5,19,-127.6,161,551
+ENT Ref+TT X,786,34,181.9,15,-63.7,150,587
+ENT Ref+Sub X,786,29,155.1,13,-50.9,142,602
+ENT corregido Actual,786,80,401.4,37,-426.0,273,396
+ENT corregido Referido X,786,54,543.8,23,-79.2,155,554
+ENT corregido Ref+TT X,786,37,271.3,19,-82.7,139,591
+ENT corregido Ref+Sub X,786,37,271.3,19,-83.1,139,591
