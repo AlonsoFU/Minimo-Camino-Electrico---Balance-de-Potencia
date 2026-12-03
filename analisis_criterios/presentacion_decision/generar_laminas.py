@@ -139,7 +139,11 @@ escribe('plata', f'''<section id="plata" data-transition="fade">
 
 # ------------------------------------------------------------------ lámina: generación y retiros (sin signos: la dirección va en palabras; a la derecha = sube el precio)
 gi = M['iny']; gr = M['ret']                       # > 0: la generación recibe más; los retiros pagan más
-ei = min(escala(max(-gi.min(), 1), 200, 50), escala(max(gi.max(), 1), 170, 70)); er = min(escala(max(-gr.min(), 1), 240, 55), escala(max(gr.max(), 1), 284, 70))
+ei = min(escala(max(-gi.min(), 1), 130, 50), escala(max(gi.max(), 1), 152, 60)); er = min(escala(max(-gr.min(), 1), 130, 55), escala(max(gr.max(), 1), 152, 60))
+N_I, N_R = int((iny > 0).sum()), int((ret > 0).sum())
+def cambian(col, w):   # barras con inyección (o retiro) cuya troncal cambia respecto de PN2604
+    return int(((w > 0) & (R[col][comun] != PN[comun])).sum())
+
 
 
 def neto(v, esc):
@@ -147,12 +151,12 @@ def neto(v, esc):
     return (barra_izq(v, esc, t, 'bb', 'nb') + '<div class="z-s"></div>') if v < 0 else ('<div class="z-b"></div>' + barra_der(v, esc, t, 'bs', 'ns'))
 
 
-filas = [f'<div class="fila-l tot">\n<p class="c-tf">Total comparado</p><p class="c-tf">{es(N)} barras</p><p class="c-nf">{miles(TOT_I)}</p><div class="z-b"></div><div class="z-s"></div><p class="c-nf">{miles(TOT_R)}</p>\n</div>']
+filas = [f'<div class="fila-l tot">\n<p class="c-tf">Total comparado</p><p class="c-tf">{es(N)} barras</p><p class="c-nf">{es(N_I)}</p><p class="c-nf">{miles(TOT_I)}</p><p></p><div class="z-b"></div><div class="z-s"></div><p class="c-nf">{es(N_R)}</p><p class="c-nf">{miles(TOT_R)}</p>\n</div>']
 for c in ORDEN:
     r = M.loc[c]; ct, cn, rc = clases(c)
     filas.append(f'<div class="fila-l{rc}">\n<p class="{ct}">{NOM[c][0]}</p><p class="{ct}">{NOM[c][1]}</p>'
-                 f'<p class="c-n">{es(-r["iny-"])} / {es(r["iny+"])}</p>{neto(r["iny"], ei)}'
-                 f'<p class="c-n">{es(-r["ret-"])} / {es(r["ret+"])}</p>{neto(r["ret"], er)}\n</div>')
+                 f'<p class="{cn}">{es(cambian(c, iny))}</p><p class="{cn}">{es(r["iny+"] - r["iny-"])}</p><p class="c-n">{es(-r["iny-"])} / {es(r["iny+"])}</p>{neto(r["iny"], ei)}'
+                 f'<p class="{cn}">{es(cambian(c, ret))}</p><p class="{cn}">{es(r["ret+"] - r["ret-"])}</p><p class="c-n">{es(-r["ret-"])} / {es(r["ret+"])}</p>{neto(r["ret"], er)}\n</div>')
 escribe('lados', f"""<section id="lados" data-transition="fade">
 <h2>Impacto económico: generación y retiros</h2>
 <div class="chart">
@@ -160,12 +164,12 @@ escribe('lados', f"""<section id="lados" data-transition="fade">
 <div></div><p class="g-pn">Generación: lo que recibe</p><p class="g-tr">Retiros: lo que pagan</p>
 </div>
 <div class="cab-l">
-<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hd">Recibe<br>menos / más</p><p class="c-hm2">← Recibe menos</p><p class="c-hg">Recibe más →</p><p class="c-hd">Pagan<br>menos / más</p><p class="c-hm2">← Pagan menos</p><p class="c-hg">Pagan más →</p>
+<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hd">Barras</p><p class="c-hd">Total</p><p class="c-hd">Recibe<br>menos / más</p><p class="c-hm2">← Recibe<br>menos</p><p class="c-hg">Recibe<br>más →</p><p class="c-hd">Barras</p><p class="c-hd">Total</p><p class="c-hd">Pagan<br>menos / más</p><p class="c-hm2">← Pagan<br>menos</p><p class="c-hg">Pagan<br>más →</p>
 </div>
 {chr(10).join(filas)}
 </div>
 <div class="pie-chart">
-<p class="nota">MM$/mes. Barra = neto de cada lado; a la derecha, sube el precio. Las cuatro cifras de cada fila suman el total de la lámina anterior.</p>
+<p class="nota">MM$/mes. Barras: con inyección o retiro que cambian de troncal. Total = menos + más. Barra = neto; a la derecha, sube el precio.</p>
 </div>
 <aside>Misma plata de la lámina anterior, separada por lado. Todas las cifras son montos en millones de pesos al mes, sin signo: la dirección la dice el encabezado. Si el precio de nudo de una barra sube, la generación de esa barra recibe más plata y los retiros de esa barra pagan más. Si baja, al revés. La barra de color es el resultado neto de cada lado, y va a la derecha cuando el precio sube. Con la opción recomendada la generación {"recibe" if rec["iny"] > 0 else "deja de recibir"} {es(abs(rec["iny"]))} millones {"más" if rec["iny"] > 0 else ""} y los retiros pagan {es(abs(rec["ret"]))} millones {"menos" if rec["ret"] < 0 else "más"}. Con el cálculo actual y el ENT la generación {"recibe" if hoy["iny"] > 0 else "deja de recibir"} {es(abs(hoy["iny"]))} millones {"más" if hoy["iny"] > 0 else ""} y los retiros pagan {es(abs(hoy["ret"]))} millones {"menos" if hoy["ret"] < 0 else "más"}. Referencia: la generación de las barras comparadas a precio vigente son unos {es(TOT_I / 1000)} mil millones al mes y los retiros unos {es(TOT_R / 1000)} mil millones; las barras comparadas cubren {pc(COB_I)} de la generación del Balance y {pc(COB_R)} de los retiros, por eso la generación aparece más chica. Los netos de los dos lados no se compensan porque se valoriza la misma potencia a otro precio; no es un balance cerrado. {BAL}.</aside>
 </section>
