@@ -160,3 +160,11 @@ b { font-weight:600; }
 .kpi.ks .kpi-n { color:#B04A12; }
 .kpi-n span { font-size:24px; font-weight:600; }
 .kpi-l { font-size:22px; line-height:1.3; color:#4B556B; margin-top:4px; }
+.lx { display:grid; grid-template-columns:900px 700px; column-gap:64px; margin-top:44px; align-items:start; }
+.mx-t { font-size:24px; font-weight:600; color:#4B556B; margin-bottom:14px; }
+.mx { display:grid; grid-template-columns:330px repeat(3, 190px); }
+.mx-h { font-size:24px; font-weight:600; color:#4B556B; text-align:right; padding:0 12px 10px 0; border-bottom:2px solid #1B2437; white-space:nowrap; }
+.mx-m { font-size:28px; color:#1B2437; padding:22px 0; border-bottom:1px solid #DDD6C8; white-space:nowrap; }
+.mx-c { font-family:'Space Grotesk', Arial, sans-serif; font-size:44px; font-weight:600; color:#1B2437; text-align:right; padding:12px 12px 12px 0; border-bottom:1px solid #DDD6C8; font-variant-numeric:tabular-nums; position:relative; }
+.mx-c span { position:absolute; right:12px; bottom:3px; font-family:Inter, Arial, sans-serif; font-size:18px; font-weight:600; color:#B04A12; line-height:1; }
+.lx-pts { display:flex; flex-direction:column; gap:22px; padding-top:40px; }
