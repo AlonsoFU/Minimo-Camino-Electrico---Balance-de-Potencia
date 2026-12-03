@@ -111,27 +111,30 @@ def escribe(nombre, html):
 BAL = 'Balance de Potencia 2610 def (octubre 2026)'
 rec, hoy = M.loc[REC], M.loc[HOY]
 
+def con_signo(v):
+    return ('+' if v > 0 else '−' if v < 0 else '') + es(abs(v))
+
+
 # ------------------------------------------------------------------ lámina: plata
-eb, esu = escala(-M.baja.min(), 320, 70), escala(M.sube.max(), 444, 70); e1 = min(eb, esu)
-filas = [f'<div class="fila tot">\n<p class="c-tf">Total comparado</p><p class="c-tf">{es(N)} barras</p><div class="z-b"></div><div class="z-s"></div><p class="c-nf">{miles(TOT)}</p><p class="c-nf">100 %</p>\n</div>']
+eb, esu = escala(-M.baja.min(), 300, 70), escala(M.sube.max(), 380, 70); e1 = min(eb, esu)
+filas = [f'<div class="fila tot">\n<p class="c-tf">Total comparado</p><p class="c-tf">{es(N)} barras</p><div class="z-b"></div><div class="z-s"></div><p></p><p class="c-nf">{miles(TOT)}</p><p class="c-nf">100 %</p>\n</div>']
 for c in ORDEN:
     r = M.loc[c]; ct, cn, rc = clases(c)
     filas.append(f'<div class="fila{rc}">\n<p class="{ct}">{NOM[c][0]}</p><p class="{ct}">{NOM[c][1]}</p>\n{barra_izq(r.baja, e1)}\n{barra_der(r.sube, e1)}\n'
-                 f'<p class="{cn}">{es(r["abs"])}</p><p class="{cn}">{pc(100 * r["abs"] / TOT, 2)}</p>\n</div>')
+                 f'<p class="{cn}">{con_signo(r.baja + r.sube)}</p><p class="{cn}">{es(r["abs"])}</p><p class="{cn}">{pc(100 * r["abs"] / TOT, 2)}</p>\n</div>')
 escribe('plata', f'''<section id="plata" data-transition="fade">
 <h2>Impacto económico: cuánto mueve cada opción</h2>
-<p class="lead">Total abs. = baja + sube sin signo = lo que mueve la generación + lo que mueven los retiros. De menor a mayor.</p>
 <div class="chart">
 <div class="grp-p">
-<div></div><p class="g-pn">MM$/mes = MW × cambio de precio de nudo</p><p class="g-tr">% del total</p>
+<div></div><p class="g-pn">MM$/mes = MW × cambio de precio de nudo</p><div></div>
 </div>
 <div class="cab">
-<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hb">← Baja el precio</p><p class="c-hs">Sube el precio →</p><p class="c-hn">Total abs.</p><p class="c-hn">comparado</p>
+<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hb">← Baja el precio<br><span class="c-u">MM$</span></p><p class="c-hs">Sube el precio →<br><span class="c-u">MM$</span></p><p class="c-hn">Suma<br><span class="c-u">con signo, MM$</span></p><p class="c-hn">Total abs.<br><span class="c-u">sin signo, MM$</span></p><p class="c-hn">% del total<br><span class="c-u">comparado</span></p>
 </div>
 {chr(10).join(filas)}
 </div>
 <div class="pie-chart">
-<p class="nota">MW de octubre 2026. Se comparan {es(N)} de {es(NTOT)} barras, {pc(COB)} de los MW.</p>
+<p class="nota">Total abs. = generación + retiros. MW de octubre 2026; se comparan {es(N)} de {es(NTOT)} barras, {pc(COB)} de los MW.</p>
 </div>
 <aside>Cada fila es una combinación de datos y método. Azul a la izquierda: plata de barras cuyo precio baja. Naranjo a la derecha: plata de barras cuyo precio sube. Total es la suma sin signo, y al lado va qué porcentaje es de la potencia valorizada de las barras comparadas (inyección más retiro a precio vigente, unos {es(TOT / 1000)} mil millones al mes). Se comparan {es(N)} de las {es(NTOT)} barras del Balance, que tienen {pc(COB)} de los MW. El cálculo actual con el ENT mueve {es(hoy["abs"])} millones al mes, {pc(100 * hoy["abs"] / TOT, 2)} de la plata. La opción recomendada mueve {es(rec["abs"])}, {pc(100 * rec["abs"] / TOT, 2)}. La separación entre generación y retiros va en la lámina siguiente. Con |Z| (R y X) los resultados son parecidos en la mayoría de las opciones y peores con PowerFactory; el detalle está en el Excel.</aside>
 </section>
@@ -151,28 +154,27 @@ def neto(v, esc):
     return (barra_izq(v, esc, t, 'bb', 'nb') + '<div class="z-s"></div>') if v < 0 else ('<div class="z-b"></div>' + barra_der(v, esc, t, 'bs', 'ns'))
 
 
-filas = [f'<div class="fila-l tot">\n<p class="c-tf">Total comparado</p><p class="c-tf">{es(N)} barras</p><p class="c-nf">{es(N_I)}</p><p class="c-nf">{miles(TOT_I)}</p><p></p><div class="z-b"></div><div class="z-s"></div><p class="c-nf">{es(N_R)}</p><p class="c-nf">{miles(TOT_R)}</p><p></p><div class="z-b"></div><div class="z-s"></div><p class="c-nf c-sum">{miles(TOT_I + TOT_R)}</p>\n</div>']
+filas = [f'<div class="fila-l tot">\n<p class="c-tf">Total comparado</p><p class="c-tf">{es(N)} barras</p><p class="c-nf">{es(N_I)}</p><p class="c-nf">{miles(TOT_I)}</p><p></p><div class="z-b"></div><div class="z-s"></div><p class="c-nf">{es(N_R)}</p><p class="c-nf">{miles(TOT_R)}</p>\n</div>']
 for c in ORDEN:
     r = M.loc[c]; ct, cn, rc = clases(c)
     filas.append(f'<div class="fila-l{rc}">\n<p class="{ct}">{NOM[c][0]}</p><p class="{ct}">{NOM[c][1]}</p>'
                  f'<p class="{cn}">{es(cambian(c, iny))}</p><p class="{cn}">{es(r["iny+"] - r["iny-"])}</p><p class="c-n">{es(-r["iny-"])} / {es(r["iny+"])}</p>{neto(r["iny"], ei)}'
-                 f'<p class="{cn}">{es(cambian(c, ret))}</p><p class="{cn}">{es(r["ret+"] - r["ret-"])}</p><p class="c-n">{es(-r["ret-"])} / {es(r["ret+"])}</p>{neto(r["ret"], er)}'
-                 f'<p class="{cn} c-sum">{es(r["iny+"] - r["iny-"] + r["ret+"] - r["ret-"])}</p>\n</div>')
+                 f'<p class="{cn}">{es(cambian(c, ret))}</p><p class="{cn}">{es(r["ret+"] - r["ret-"])}</p><p class="c-n">{es(-r["ret-"])} / {es(r["ret+"])}</p>{neto(r["ret"], er)}\n</div>')
 escribe('lados', f"""<section id="lados" data-transition="fade">
 <h2>Impacto económico: generación y retiros</h2>
 <div class="chart">
 <div class="grp-l">
-<div></div><p class="g-pn">Generación: lo que recibe</p><p class="g-pn">Retiros: lo que pagan</p><p class="g-tr">Gen + ret</p>
+<div></div><p class="g-pn">Generación: lo que recibe</p><p class="g-tr">Retiros: lo que pagan</p>
 </div>
 <div class="cab-l">
-<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hd">Barras<br><span class="c-u">n°</span></p><p class="c-hd">Total abs.<br><span class="c-u">MM$</span></p><p class="c-hd">Menos / más<br><span class="c-u">MM$</span></p><div class="c-neto"><p class="c-nl az">← menos</p><p class="c-nr na">más →</p><p class="c-nt">Neto <span class="c-u">MM$</span></p></div><p class="c-hd">Barras<br><span class="c-u">n°</span></p><p class="c-hd">Total abs.<br><span class="c-u">MM$</span></p><p class="c-hd">Menos / más<br><span class="c-u">MM$</span></p><div class="c-neto"><p class="c-nl az">← menos</p><p class="c-nr na">más →</p><p class="c-nt">Neto <span class="c-u">MM$</span></p></div><p class="c-hd c-sum c-sumh"><span>Total abs.</span><span class="c-u">MM$</span></p>
+<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hd">Barras<br><span class="c-u">n°</span></p><p class="c-hd">Total abs.<br><span class="c-u">MM$</span></p><p class="c-hd">Menos / más<br><span class="c-u">MM$</span></p><div class="c-neto"><p class="c-nl az">← menos</p><p class="c-nr na">más →</p><p class="c-nt">Neto <span class="c-u">MM$</span></p></div><p class="c-hd">Barras<br><span class="c-u">n°</span></p><p class="c-hd">Total abs.<br><span class="c-u">MM$</span></p><p class="c-hd">Menos / más<br><span class="c-u">MM$</span></p><div class="c-neto"><p class="c-nl az">← menos</p><p class="c-nr na">más →</p><p class="c-nt">Neto <span class="c-u">MM$</span></p></div>
 </div>
 {chr(10).join(filas)}
 </div>
 <div class="pie-chart">
 <p class="nota">MM$/mes. Barras: n° con inyección o retiro que cambian de troncal. Total abs. = menos + más, sin signo. Neto = más − menos.</p>
 </div>
-<aside>Misma plata de la lámina anterior, separada por lado. Todas las cifras son montos en millones de pesos al mes, sin signo: la dirección la dice el encabezado. Si el precio de nudo de una barra sube, la generación de esa barra recibe más plata y los retiros de esa barra pagan más. Si baja, al revés. La barra de color es el resultado neto de cada lado, y va a la derecha cuando el precio sube. La última columna suma el total abs. de generación y de retiros: es el mismo total abs. de la lámina anterior. Con la opción recomendada la generación {"recibe" if rec["iny"] > 0 else "deja de recibir"} {es(abs(rec["iny"]))} millones {"más" if rec["iny"] > 0 else ""} y los retiros pagan {es(abs(rec["ret"]))} millones {"menos" if rec["ret"] < 0 else "más"}. Con el cálculo actual y el ENT la generación {"recibe" if hoy["iny"] > 0 else "deja de recibir"} {es(abs(hoy["iny"]))} millones {"más" if hoy["iny"] > 0 else ""} y los retiros pagan {es(abs(hoy["ret"]))} millones {"menos" if hoy["ret"] < 0 else "más"}. Referencia: la generación de las barras comparadas a precio vigente son unos {es(TOT_I / 1000)} mil millones al mes y los retiros unos {es(TOT_R / 1000)} mil millones; las barras comparadas cubren {pc(COB_I)} de la generación del Balance y {pc(COB_R)} de los retiros, por eso la generación aparece más chica. Los netos de los dos lados no se compensan porque se valoriza la misma potencia a otro precio; no es un balance cerrado. {BAL}.</aside>
+<aside>Misma plata de la lámina anterior, separada por lado. Todas las cifras son montos en millones de pesos al mes, sin signo: la dirección la dice el encabezado. Si el precio de nudo de una barra sube, la generación de esa barra recibe más plata y los retiros de esa barra pagan más. Si baja, al revés. La barra de color es el resultado neto de cada lado, y va a la derecha cuando el precio sube. Generación + retiros = el total abs. de la lámina anterior. Con la opción recomendada la generación {"recibe" if rec["iny"] > 0 else "deja de recibir"} {es(abs(rec["iny"]))} millones {"más" if rec["iny"] > 0 else ""} y los retiros pagan {es(abs(rec["ret"]))} millones {"menos" if rec["ret"] < 0 else "más"}. Con el cálculo actual y el ENT la generación {"recibe" if hoy["iny"] > 0 else "deja de recibir"} {es(abs(hoy["iny"]))} millones {"más" if hoy["iny"] > 0 else ""} y los retiros pagan {es(abs(hoy["ret"]))} millones {"menos" if hoy["ret"] < 0 else "más"}. Referencia: la generación de las barras comparadas a precio vigente son unos {es(TOT_I / 1000)} mil millones al mes y los retiros unos {es(TOT_R / 1000)} mil millones; las barras comparadas cubren {pc(COB_I)} de la generación del Balance y {pc(COB_R)} de los retiros, por eso la generación aparece más chica. Los netos de los dos lados no se compensan porque se valoriza la misma potencia a otro precio; no es un balance cerrado. {BAL}.</aside>
 </section>
 """)
 

@@ -38,8 +38,8 @@ b { font-weight:600; }
 
 /* gráfico de plata */
 .chart { margin-top:20px; display:flex; flex-direction:column; }
-.fila { display:grid; grid-template-columns:230px 280px 320px 444px 130px 260px; align-items:center; height:42px; border-bottom:1px solid #DDD6C8; }
-.cab { display:grid; grid-template-columns:230px 280px 320px 444px 130px 260px; align-items:center; height:36px; border-bottom:2px solid #1B2437; }
+.fila { display:grid; grid-template-columns:215px 235px 300px 380px 170px 180px 184px; align-items:center; height:42px; border-bottom:1px solid #DDD6C8; }
+.cab { display:grid; grid-template-columns:215px 235px 300px 380px 170px 180px 184px; align-items:center; height:36px; border-bottom:2px solid #1B2437; }
 /* gráfico de precios */
 .fila-pr { display:grid; grid-template-columns:215px 235px 270px 230px 170px 250px 140px 154px; align-items:center; height:42px; border-bottom:1px solid #DDD6C8; }
 .cab-pr { display:grid; grid-template-columns:215px 235px 270px 230px 170px 250px 140px 154px; align-items:center; height:36px; border-bottom:2px solid #1B2437; }
@@ -48,7 +48,7 @@ b { font-weight:600; }
 /* gráfico de distancia */
 .fila-d { display:grid; grid-template-columns:215px 235px 160px 310px 170px 310px 264px; align-items:center; height:42px; border-bottom:1px solid #DDD6C8; }
 .cab-d { display:grid; grid-template-columns:215px 235px 160px 310px 170px 310px 264px; align-items:center; height:36px; border-bottom:2px solid #1B2437; }
-.grp-p { display:grid; grid-template-columns:510px 894px 260px; align-items:end; margin-bottom:6px; }
+.grp-p { display:grid; grid-template-columns:450px 1030px 184px; align-items:end; margin-bottom:6px; }
 .grp { display:grid; grid-template-columns:450px 640px 310px 264px; align-items:end; margin-bottom:6px; }
 .g-pn { font-size:24px; font-weight:600; color:#1B2437; text-align:center; white-space:nowrap; padding-bottom:4px; border-bottom:3px solid #8C9AB5; margin-right:14px; }
 .g-tr { font-size:24px; font-weight:600; color:#1B2437; text-align:center; white-space:nowrap; padding-bottom:4px; border-bottom:3px solid #8C9AB5; }
@@ -132,9 +132,9 @@ b { font-weight:600; }
 .cab-n { display:grid; grid-template-columns:215px 235px 150px 254px 150px 254px 150px 256px; align-items:center; height:36px; border-bottom:2px solid #1B2437; }
 .grp-n { display:grid; grid-template-columns:450px 404px 404px 406px; align-items:end; margin-bottom:6px; }
 /* a quién le toca: inyecciones y retiros */
-.fila-l { display:grid; grid-template-columns:200px 220px 70px 110px 140px 110px 130px 70px 110px 140px 110px 130px 120px; align-items:center; height:42px; border-bottom:1px solid #DDD6C8; }
-.cab-l { display:grid; grid-template-columns:200px 220px 70px 110px 140px 110px 130px 70px 110px 140px 110px 130px 120px; align-items:end; height:64px; padding-bottom:4px; border-bottom:2px solid #1B2437; }
-.grp-l { display:grid; grid-template-columns:420px 560px 560px 120px; align-items:end; margin-bottom:6px; }
+.fila-l { display:grid; grid-template-columns:215px 235px 70px 125px 150px 120px 140px 70px 125px 150px 120px 140px; align-items:center; height:42px; border-bottom:1px solid #DDD6C8; }
+.cab-l { display:grid; grid-template-columns:215px 235px 70px 125px 150px 120px 140px 70px 125px 150px 120px 140px; align-items:end; height:64px; padding-bottom:4px; border-bottom:2px solid #1B2437; }
+.grp-l { display:grid; grid-template-columns:450px 605px 605px; align-items:end; margin-bottom:6px; }
 /* empresas por opción */
 .fila-em { display:grid; grid-template-columns:215px 235px 470px 570px 174px; align-items:center; height:42px; border-bottom:1px solid #DDD6C8; }
 .cab-em { display:grid; grid-template-columns:215px 235px 470px 570px 174px; align-items:center; height:36px; border-bottom:2px solid #1B2437; }
@@ -175,7 +175,7 @@ b { font-weight:600; }
 .cab-l .c-sum { align-items:flex-end; }
 .cab-l p { font-size:20px; }
 .c-u { font-size:18px; font-weight:400; color:#6B7488; }
-.c-neto { grid-column:span 2; display:grid; grid-template-columns:110px 130px; align-self:end; }
+.c-neto { grid-column:span 2; display:grid; grid-template-columns:120px 140px; align-self:end; }
 .c-neto p { font-size:20px; font-weight:600; line-height:1.15; white-space:nowrap; }
 .c-nt { grid-column:span 2; text-align:center; color:#4B556B; }
 .c-nl { text-align:right; padding-right:8px; }
@@ -184,3 +184,5 @@ b { font-weight:600; }
 .cab-l .c-sumh { flex-direction:column; justify-content:flex-end; align-items:flex-end; line-height:1.15; padding-right:12px; }
 .cab-n { height:64px; align-items:end; padding-bottom:4px; }
 .cab-n .c-hm { line-height:1.15; }
+.cab { height:64px; align-items:end; padding-bottom:4px; }
+.cab p { line-height:1.15; }
