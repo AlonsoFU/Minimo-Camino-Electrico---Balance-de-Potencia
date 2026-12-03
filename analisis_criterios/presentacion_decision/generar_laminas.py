@@ -325,7 +325,7 @@ escribe('decision', f'''<section id="decision" class="oscura">
 # ------------------------------------------------------------------ complementario: por empresa
 EMP = pd.read_csv(DATOS / 'efecto_por_empresa.csv', index_col='empresa', encoding='utf-8-sig')
 pre = 'PowerFactory Ref+Sub X'; ne = EMP[f'{pre}: neto (MM$/mes)']
-top = pd.concat([ne.sort_values(ascending=False).head(5), ne.sort_values().head(5).sort_values(ascending=False)])
+top = pd.concat([ne.sort_values(ascending=False).head(6), ne.sort_values().head(6).sort_values(ascending=False)])
 ee = min(escala(-top.min(), 220, 75), escala(top.max(), 600, 110))
 filas = []
 for e, v in top.items():
@@ -338,7 +338,6 @@ poco = int(((ne.abs() <= .5) & (ne != 0)).sum()); nada = int((ne == 0).sum())
 _re = pd.read_csv(DATOS / 'efecto_por_empresa_resumen.csv', index_col='opción', encoding='utf-8-sig')
 me, em = int(_re.loc[REC].iloc[1]), int(_re.loc[REC].iloc[3]); mh, eh = int(_re.loc[HOY].iloc[1]), int(_re.loc[HOY].iloc[3])
 escribe('ap-empresas', f'''<section id="ap-empresas" data-transition="fade">
-<p class="eyebrow">MATERIAL COMPLEMENTARIO</p>
 <h2>Empresas: cambio de ingreso neto con la recomendada</h2>
 <div class="kpis-e">
 <div class="kpi kb"><p class="kpi-n">{em} <span>empresas</span></p><p class="kpi-l">bajan: {sg(ne[ne < -.5].sum())} MM$/mes</p></div>
@@ -348,7 +347,7 @@ escribe('ap-empresas', f'''<section id="ap-empresas" data-transition="fade">
 </div>
 <div class="chart">
 <div class="cab-e">
-<p class="c-h">Las 5 que más suben y más bajan</p><p class="c-hb">← Baja</p><p class="c-hs">Sube = paga menos o recibe más →</p><p class="c-hk">Viene de</p>
+<p class="c-h">Las 6 que más suben y más bajan</p><p class="c-hb">← Baja</p><p class="c-hs">Sube = paga menos o recibe más →</p><p class="c-hk">Viene de</p>
 </div>
 {chr(10).join(filas)}
 </div>
@@ -370,7 +369,6 @@ for c in ORDEN:
                  f'{barra_der(r[pm], e9, f"{es(r[cm])} · {sg(r[pm])}")}\n<p class="{cn}">{es(r[cp])}</p>\n</div>')
 rr, rh = RE.loc[REC], RE.loc[HOY]
 escribe('ap-empresas-met', f"""<section id="ap-empresas-met" data-transition="fade">
-<p class="eyebrow">MATERIAL COMPLEMENTARIO</p>
 <h2>Empresas: cambio de ingreso neto con cada opción</h2>
 <div class="chart">
 <div class="grp-em">
