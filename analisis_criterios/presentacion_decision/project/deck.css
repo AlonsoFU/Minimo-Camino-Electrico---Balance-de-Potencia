@@ -136,6 +136,6 @@ b { font-weight:600; }
 .cab-l { display:grid; grid-template-columns:215px 235px 130px 200px 200px 130px 240px 314px; align-items:center; height:36px; border-bottom:2px solid #1B2437; }
 .grp-l { display:grid; grid-template-columns:450px 530px 684px; align-items:end; margin-bottom:6px; }
 /* empresas por opción */
-.fila-em { display:grid; grid-template-columns:215px 235px 290px 400px 160px 160px 204px; align-items:center; height:42px; border-bottom:1px solid #DDD6C8; }
-.cab-em { display:grid; grid-template-columns:215px 235px 290px 400px 160px 160px 204px; align-items:center; height:36px; border-bottom:2px solid #1B2437; }
-.grp-em { display:grid; grid-template-columns:450px 690px 524px; align-items:end; margin-bottom:6px; }
+.fila-em { display:grid; grid-template-columns:215px 235px 470px 570px 174px; align-items:center; height:42px; border-bottom:1px solid #DDD6C8; }
+.cab-em { display:grid; grid-template-columns:215px 235px 470px 570px 174px; align-items:center; height:36px; border-bottom:2px solid #1B2437; }
+.grp-em { display:grid; grid-template-columns:450px 1040px 174px; align-items:end; margin-bottom:6px; }

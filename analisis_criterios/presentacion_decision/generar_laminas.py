@@ -353,29 +353,29 @@ escribe('ap-empresas', f'''<section id="ap-empresas" data-transition="fade">
 # ------------------------------------------------------------------ complementario: empresas por opción
 RE = pd.read_csv(DATOS / 'efecto_por_empresa_resumen.csv', index_col='opción', encoding='utf-8-sig')
 cm, ce, pm, pe_, cp = 'mejoran (> 0,5 MM$/mes)', 'empeoran (< −0,5 MM$/mes)', 'MM$/mes de las que mejoran', 'MM$/mes de las que empeoran', 'cambian menos de 0,5'
-e9 = min(escala(RE[ce].max(), 290, 45), escala(RE[cm].max(), 400, 45)); NE = int(RE['empresas'].iloc[0])
+e9 = min(escala(-RE[pe_].min(), 470, 125), escala(RE[pm].max(), 570, 125)); NE = int(RE['empresas'].iloc[0])   # largo de la barra = plata
 filas = [f'<div class="fila-em tot">\n<p class="c-tf">Total del sistema</p><p class="c-tf">{es(NE)} empresas</p>\n</div>']
 for c in ORDEN:
     r = RE.loc[c]; ct, cn, rc = clases(c)
-    filas.append(f'<div class="fila-em{rc}">\n<p class="{ct}">{NOM[c][0]}</p><p class="{ct}">{NOM[c][1]}</p>\n{barra_izq(r[ce], e9, es(r[ce]))}\n{barra_der(r[cm], e9, es(r[cm]))}\n'
-                 f'<p class="{cn}">{sg(r[pe_])}</p><p class="{cn}">{sg(r[pm])}</p><p class="{cn}">{es(r[cp])}</p>\n</div>')
+    filas.append(f'<div class="fila-em{rc}">\n<p class="{ct}">{NOM[c][0]}</p><p class="{ct}">{NOM[c][1]}</p>\n{barra_izq(r[pe_], e9, f"{es(r[ce])} · {sg(r[pe_])}")}\n'
+                 f'{barra_der(r[pm], e9, f"{es(r[cm])} · {sg(r[pm])}")}\n<p class="{cn}">{es(r[cp])}</p>\n</div>')
 rr, rh = RE.loc[REC], RE.loc[HOY]
 escribe('ap-empresas-met', f"""<section id="ap-empresas-met" data-transition="fade">
 <p class="eyebrow">MATERIAL COMPLEMENTARIO</p>
-<h2>Cuántas empresas mejoran y empeoran con cada opción</h2>
+<h2>Cuántas empresas mejoran y empeoran, y por cuánto</h2>
 <div class="chart">
 <div class="grp-em">
-<div></div><p class="g-pn">Empresas que cambian más de 0,5 MM$/mes</p><p class="g-tr">MM$/mes de cada grupo · resto</p>
+<div></div><p class="g-pn">Empresas que cambian más de 0,5 MM$/mes: cuántas · cuánta plata (MM$/mes)</p><p class="g-tr">Resto</p>
 </div>
 <div class="cab-em">
-<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hb">← Empeoran</p><p class="c-hs">Mejoran →</p><p class="c-hn">Empeoran</p><p class="c-hn">Mejoran</p><p class="c-hn">Cambian menos</p>
+<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hb">← Empeoran: empresas · MM$/mes</p><p class="c-hs">Mejoran: empresas · MM$/mes →</p><p class="c-hn">Menos de 0,5</p>
 </div>
 {chr(10).join(filas)}
 </div>
 <div class="pie-chart">
-<p class="nota">Mejora = recibe más por su inyección o paga menos por sus retiros. Primera estimación a precio de nudo, sin reliquidación.</p>
+<p class="nota">Largo de la barra = plata. Mejora = recibe más por su inyección o paga menos por sus retiros. Primera estimación, sin reliquidación.</p>
 </div>
-<aside>Por cada opción, cuántas empresas quedan mejor y cuántas peor que con la asignación vigente, contando solo las que cambian más de medio millón de pesos al mes, y cuánta plata suma cada grupo. La última columna son las empresas que cambian menos que eso. Con la opción recomendada mejoran {es(rr[cm])} empresas ({sg(rr[pm])} millones al mes) y empeoran {es(rr[ce])} ({sg(rr[pe_])}). Con el cálculo actual y el ENT mejoran {es(rh[cm])} y empeoran {es(rh[ce])}. Son pocas empresas frente a las barras que cambian porque la mitad de esas barras no tiene inyección ni retiro, y porque muchas empresas cambian montos muy chicos. {BAL}.</aside>
+<aside>Por cada opción, cuántas empresas quedan mejor y cuántas peor que con la asignación vigente, contando solo las que cambian más de medio millón de pesos al mes. En cada barra van dos cifras: el número de empresas y la plata que suma ese grupo en millones de pesos al mes; el largo de la barra es la plata. La última columna son las empresas que cambian menos que eso. Con la opción recomendada mejoran {es(rr[cm])} empresas ({sg(rr[pm])} millones al mes) y empeoran {es(rr[ce])} ({sg(rr[pe_])}). Con el cálculo actual y el ENT mejoran {es(rh[cm])} y empeoran {es(rh[ce])}. Son pocas empresas frente a las barras que cambian porque la mitad de esas barras no tiene inyección ni retiro, y porque muchas empresas cambian montos muy chicos. {BAL}.</aside>
 </section>
 """)
 
