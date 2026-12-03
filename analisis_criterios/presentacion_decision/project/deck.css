@@ -166,5 +166,6 @@ b { font-weight:600; }
 .mx-h { font-size:24px; font-weight:600; color:#4B556B; text-align:right; padding:0 12px 10px 0; border-bottom:2px solid #1B2437; white-space:nowrap; }
 .mx-m { font-size:28px; color:#1B2437; padding:22px 0; border-bottom:1px solid #DDD6C8; white-space:nowrap; }
 .mx-c { font-family:'Space Grotesk', Arial, sans-serif; font-size:44px; font-weight:600; color:#1B2437; text-align:right; padding:12px 12px 12px 0; border-bottom:1px solid #DDD6C8; font-variant-numeric:tabular-nums; position:relative; }
-.mx-c span { position:absolute; right:12px; bottom:3px; font-family:Inter, Arial, sans-serif; font-size:18px; font-weight:600; color:#B04A12; line-height:1; }
+.mx-c span { display:block; font-family:Inter, Arial, sans-serif; font-size:20px; font-weight:400; color:#4B556B; line-height:1.2; white-space:nowrap; }
+.mx-c i { font-style:normal; font-weight:600; color:#B04A12; }
 .lx-pts { display:flex; flex-direction:column; gap:22px; padding-top:40px; }

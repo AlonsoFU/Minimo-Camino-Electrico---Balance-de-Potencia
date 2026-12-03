@@ -285,14 +285,14 @@ _met = [('Actual, sin referir', 'Actual'), ('Referido', 'Referido X'), ('Ref + t
 _dat = [('ENT actual', 'ENT '), ('ENT corregido', 'ENT corregido '), ('PowerFactory', 'PF ')]
 _mx = ['<p class="mx-h" style="text-align:left">Método</p>' + ''.join(f'<p class="mx-h">{d}</p>' for d, _ in _dat)]
 for m, k in _met:
-    celdas = ''.join(f'<p class="mx-c">{es(M.loc[pre + k, "abs"])}{"<span>hoy</span>" if pre + k == HOY else ""}</p>' for _, pre in _dat)
+    celdas = ''.join(f'<p class="mx-c">{es(M.loc[pre + k, "abs"])}<span>{es(M.loc[pre + k, "distintas"])} barras{"<i> (hoy)</i>" if pre + k == HOY else ""}</span></p>' for _, pre in _dat)
     _mx.append(f'<p class="mx-m">{m}</p>{celdas}')
 escribe('lectura', f'''<section id="lectura" data-transition="fade">
 <p class="eyebrow">QUÉ NOS DICE</p>
 <h2>Qué mueve más: el método o los datos</h2>
 <div class="lx">
 <div class="lx-izq">
-<p class="mx-t">MM$/mes que mueve cada combinación respecto de PN2604</p>
+<p class="mx-t">Respecto de PN2604: MM$/mes que mueve cada combinación y barras que cambian de troncal</p>
 <div class="mx">
 {chr(10).join(_mx)}
 </div>
