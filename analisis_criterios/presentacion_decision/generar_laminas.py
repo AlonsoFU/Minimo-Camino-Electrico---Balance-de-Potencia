@@ -187,13 +187,12 @@ for c in ORDEN:
                  f'<p class="{cn}">{es(t)} · {pc(100 * t / N)}</p><p class="c-k">{sg(r.prom_baja, 1)} % / {sg(r.prom_sube, 1)} %</p><p class="c-k">{sg(r.prom_total, 2)} %</p><p class="c-k">{es(r.n5)} · {pc(100 * r.n5 / N)}</p>\n</div>')
 escribe('precios', f'''<section id="precios" data-transition="fade">
 <h2>Precio de nudo: cuántas barras cambian</h2>
-<p class="lead">Solo precios, sin MW: cuántas barras cambian de precio y cuánto.</p>
 <div class="chart">
 <div class="grp-pr">
 <div></div><p class="g-pn">Barras cuyo precio de nudo cambia</p><p class="g-tr">Tamaño del cambio</p>
 </div>
 <div class="cab-pr">
-<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hb">← Baja</p><p class="c-hs">Sube →</p><p class="c-hn">Barras · %</p><p class="c-hk">Prom. baja / sube</p><p class="c-hk">Neto</p><p class="c-hk">Más de 5 %</p>
+<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hb">← Baja<br><span class="c-u">barras</span></p><p class="c-hs">Sube →<br><span class="c-u">barras</span></p><p class="c-hn">Cambian<br><span class="c-u">barras / %</span></p><p class="c-hk">Prom. baja / sube<br><span class="c-u">% del precio vigente</span></p><p class="c-hk">Neto<br><span class="c-u">% promedio</span></p><p class="c-hk">Más de 5 %<br><span class="c-u">barras / %</span></p>
 </div>
 {chr(10).join(filas)}
 </div>
@@ -241,13 +240,12 @@ for c in ORDEN:
                  f'<p class="c-m">{es(r.c50)} / {es(r.l50)}</p>\n<p class="{cn} c-dn">{es(r.distintas)} · {pc(100 * r.distintas / N)} · {es(r.dist_mw)}</p>\n{k(r.k100)}\n</div>')
 escribe('distancia', f'''<section id="distancia" data-transition="fade">
 <h2>Distancia: qué tan lejos queda la troncal</h2>
-<p class="lead">Más cerca + más lejos = total que cambia. Con MW = con inyección o retiro.</p>
 <div class="chart">
 <div class="grp">
 <div></div><p class="g-pn">Respecto de PN2604</p><p class="g-pn">Total vs PN2604</p><p class="g-tr">Respecto de su troncal</p>
 </div>
 <div class="cab-d">
-<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hb">← Más cerca</p><p class="c-hs">Más lejos →</p><p class="c-hm">Más de 50 km</p><p class="c-hn c-dn">Cambian · % · con MW</p><p class="c-hk">A más de 100 km · %</p>
+<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hb">← Más cerca<br><span class="c-u">barras</span></p><p class="c-hs">Más lejos →<br><span class="c-u">barras</span></p><p class="c-hm">Más de 50 km<br><span class="c-u">cerca / lejos, barras</span></p><p class="c-hn c-dn">Cambian<br><span class="c-u">barras / % / con MW</span></p><p class="c-hk">A más de 100 km<br><span class="c-u">barras / %</span></p>
 </div>
 {chr(10).join(filas)}
 </div>
@@ -352,7 +350,7 @@ escribe('ap-empresas', f'''<section id="ap-empresas" data-transition="fade">
 </div>
 <div class="chart">
 <div class="cab-e">
-<p class="c-h">Las 6 que más suben y más bajan</p><p class="c-hb">← Baja</p><p class="c-hs">Sube = paga menos o recibe más →</p><p class="c-hk">Viene de</p>
+<p class="c-h">Las 6 que más suben y más bajan<br><span class="c-u">empresa</span></p><p class="c-hb">← Baja<br><span class="c-u">MM$/mes</span></p><p class="c-hs">Sube = paga menos o recibe más →<br><span class="c-u">MM$/mes</span></p><p class="c-hk">Viene de<br><span class="c-u">lado del Balance</span></p>
 </div>
 {chr(10).join(filas)}
 </div>
@@ -377,10 +375,10 @@ escribe('ap-empresas-met', f"""<section id="ap-empresas-met" data-transition="fa
 <h2>Empresas: cambio de ingreso neto con cada opción</h2>
 <div class="chart">
 <div class="grp-em">
-<div></div><p class="g-pn">Empresas que cambian más de 0,5 MM$/mes: cuántas · monto (MM$/mes)</p><p class="g-tr">Resto</p>
+<div></div><p class="g-pn">Empresas que cambian más de 0,5 MM$/mes</p><p class="g-tr">Resto</p>
 </div>
 <div class="cab-em">
-<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hb">← Baja: empresas · MM$/mes</p><p class="c-hs">Sube: empresas · MM$/mes →</p><p class="c-hn">Menos de 0,5</p>
+<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hb">← Baja<br><span class="c-u">empresas / MM$/mes</span></p><p class="c-hs">Sube →<br><span class="c-u">empresas / MM$/mes</span></p><p class="c-hn">Menos de 0,5<br><span class="c-u">empresas</span></p>
 </div>
 {chr(10).join(filas)}
 </div>
@@ -419,17 +417,17 @@ escribe('ap-fuentes', f'''<section id="ap-fuentes" data-transition="fade">
 <div class="ap">
 <div class="ap-izq">
 <div class="cab-a">
-<p class="c-h">Mismo método, distintos datos</p><p class="c-ha">PowerFactory vs ENT actual</p><p class="c-ha">PowerFactory vs ENT corregido</p>
+<p class="c-h">Mismo método, distintos datos</p><p class="c-ha">PowerFactory vs<br>ENT actual<br><span class="c-u">barras / MM$/mes</span></p><p class="c-ha">PowerFactory vs<br>ENT corregido<br><span class="c-u">barras / MM$/mes</span></p>
 </div>
 {chr(10).join(filas)}
 <p class="nota ap-nota">Barras con troncal distinta entre las dos fuentes · MM$/mes (MW × diferencia de precio de nudo). {es(N)} barras, con X.</p>
 </div>
 <div class="ap-der">
 <p class="punto"><b>Por qué difieren las {es(tn)} barras</b> (Ref + subestación)</p>
-<p class="punto"><b>{es(gv("1", "n"))} · {pc(100 * gv("1", "mm") / tm)} del monto:</b> dato del ENT. Corregido, coincide.</p>
-<p class="punto"><b>{es(gv("4", "n"))} · {pc(100 * gv("4", "mm") / tm)}:</b> casi empate (menos de 5 % de margen).</p>
-<p class="punto"><b>{es(ub_n)} · {pc(100 * ub_m / tm)}:</b> ubicación de la barra.</p>
-<p class="punto"><b>{es(gv("5", "n"))} · {pc(100 * gv("5", "mm") / tm)}:</b> sin explicar. Parte, interruptores abiertos.</p>
+<p class="punto"><b>{es(gv("1", "n"))} barras · {pc(100 * gv("1", "mm") / tm)} del monto:</b> dato del ENT. Corregido, coincide.</p>
+<p class="punto"><b>{es(gv("4", "n"))} barras · {pc(100 * gv("4", "mm") / tm)}:</b> casi empate (menos de 5 % de margen).</p>
+<p class="punto"><b>{es(ub_n)} barras · {pc(100 * ub_m / tm)}:</b> ubicación de la barra.</p>
+<p class="punto"><b>{es(gv("5", "n"))} barras · {pc(100 * gv("5", "mm") / tm)}:</b> sin explicar. Parte, interruptores abiertos.</p>
 </div>
 </div>
 <aside>Con el mismo método, PowerFactory difiere de PN2604 en {es(rec.distintas)} barras y el ENT actual en {es(ers.distintas)}: un número parecido, pero no son las mismas. Entre sí asignan distinta troncal a {es(tn)} barras. Cerca de {pc(100 * gv("1", "mm") / tm)} de la plata de esa diferencia es dato del ENT: son barras que, al corregir el ENT con los valores validados contra CNE e Infotécnica, quedan igual que con PowerFactory. El ejemplo más grande es el transformador Los Almendros 220/110: el ENT lo tiene con el triple de reactancia; con el valor validado, que coincide con el de PowerFactory, varias barras de Santiago oriente pasan a A.Jahuel. Solo {pc(100 * gv("4", "mm") / tm)} de la plata son casi empates entre las dos troncales en disputa. Queda {pc(100 * gv("5", "mm") / tm)} sin explicar: ahí puede haber diferencias de topología entre las dos redes. Corregir todo el ENT no elimina la diferencia: baja de {es(DIF["Ref+Sub X"][0])} a {es(DIF["Ref+Sub X"][2])} barras y de {es(DIF["Ref+Sub X"][1])} a {es(DIF["Ref+Sub X"][3])} millones al mes, y con el ENT corregido el total respecto de PN2604 sube a {es(erc["abs"])}. Hay además una diferencia de red: PowerFactory respeta los interruptores abiertos del caso de estudio y el ENT trata todo tramo como cerrado. Un interruptor abierto corta un camino, así que la distancia eléctrica a cada troncal cambia y la barra puede quedar con otra troncal. Prueba: si en PowerFactory se cierran todos los interruptores, {es(SI_N)} barras cambian de troncal; {es(SI_ENT)} pasan a la troncal que les da el ENT, y de esas {es(SI_N)} las que coinciden con PN2604 bajan de {es(SI_PN0)} a {es(SI_PN1)}. Ejemplo: San Bernardo 13 queda en C.Chena con los interruptores reales, igual que PN2604, y en A.Jahuel con todo cerrado, igual que el ENT.</aside>

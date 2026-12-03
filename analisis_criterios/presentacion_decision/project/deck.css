@@ -41,8 +41,8 @@ b { font-weight:600; }
 .fila { display:grid; grid-template-columns:215px 235px 300px 380px 170px 180px 184px; align-items:center; height:42px; border-bottom:1px solid #DDD6C8; }
 .cab { display:grid; grid-template-columns:215px 235px 300px 380px 170px 180px 184px; align-items:center; height:36px; border-bottom:2px solid #1B2437; }
 /* gráfico de precios */
-.fila-pr { display:grid; grid-template-columns:215px 235px 270px 230px 170px 250px 140px 154px; align-items:center; height:42px; border-bottom:1px solid #DDD6C8; }
-.cab-pr { display:grid; grid-template-columns:215px 235px 270px 230px 170px 250px 140px 154px; align-items:center; height:36px; border-bottom:2px solid #1B2437; }
+.fila-pr { display:grid; grid-template-columns:215px 235px 270px 230px 170px 240px 136px 168px; align-items:center; height:42px; border-bottom:1px solid #DDD6C8; }
+.cab-pr { display:grid; grid-template-columns:215px 235px 270px 230px 170px 240px 136px 168px; align-items:center; height:36px; border-bottom:2px solid #1B2437; }
 .grp-pr { display:grid; grid-template-columns:450px 670px 544px; align-items:end; margin-bottom:6px; }
 .c-k { font-size:24px; font-weight:600; white-space:nowrap; padding-left:24px; color:#1B2437; font-variant-numeric:tabular-nums; }
 /* gráfico de distancia */
@@ -186,3 +186,7 @@ b { font-weight:600; }
 .cab-n .c-hm { line-height:1.15; }
 .cab { height:64px; align-items:end; padding-bottom:4px; }
 .cab p { line-height:1.15; }
+.cab-pr, .cab-d, .cab-e, .cab-em { height:64px; align-items:end; padding-bottom:4px; }
+.cab-pr p, .cab-d p, .cab-e p, .cab-em p, .cab-a p { line-height:1.15; }
+.kpis-e { margin-top:12px; }
+.kpi { padding-top:6px; }
