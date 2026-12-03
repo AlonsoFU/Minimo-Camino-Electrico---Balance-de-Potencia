@@ -2,6 +2,7 @@
 datos/resultados_por_barra.csv, el Balance (hojas 03 y 05), márgenes, pf_vs_ent, efecto_por_empresa y la lista ≥50 km.
 Correr DESPUÉS de scripts/recalcular_todo.sh.   Uso: python3 generar_laminas.py <carpeta project/slides del deck>
 Las opciones se comparan con X; las filas se ordenan de menor a mayor plata movida respecto de PN2604."""
+import re
 import math
 import sys
 import warnings
@@ -105,6 +106,10 @@ def barra_der(v, esc, txt=None, cb='bs', cn='ns'):
 
 def escribe(nombre, html):
     html = html.replace(' · ', ' / ')   # separador entre cifras de una misma celda: slash
+    # encabezado + unidad: dos <p> propios (el editor de láminas no respeta el tamaño de un <span>)
+    html = re.sub(r'<p class="([^"]+)">((?:(?!</p>).)*?)<br><span style="[^"]*">([^<]*)</span></p>',
+                  r'<div class="\1 hx"><p>\2</p><p class="u">\3</p></div>', html)
+    html = re.sub(r'<span style="[^"]*">([^<]*)</span>', r'\1', html)
     (SAL / f'{nombre}.html').write_text(html, encoding='utf-8'); print('→', nombre)
 
 
@@ -129,7 +134,7 @@ escribe('plata', f'''<section id="plata" data-transition="fade">
 <div></div><p class="g-pn">MM$/mes = MW × cambio de precio de nudo</p><div></div>
 </div>
 <div class="cab">
-<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hb">← Baja el precio<br><span class="c-u">MM$</span></p><p class="c-hs">Sube el precio →<br><span class="c-u">MM$</span></p><p class="c-hn">Suma<br><span class="c-u">con signo, MM$</span></p><p class="c-hn">Total abs.<br><span class="c-u">sin signo, MM$</span></p><p class="c-hn">% del total<br><span class="c-u">comparado</span></p>
+<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hb">← Baja el precio<br><span style="font-size:18px; font-weight:400; color:#6B7488">MM$</span></p><p class="c-hs">Sube el precio →<br><span style="font-size:18px; font-weight:400; color:#6B7488">MM$</span></p><p class="c-hn">Suma<br><span style="font-size:18px; font-weight:400; color:#6B7488">con signo, MM$</span></p><p class="c-hn">Total abs.<br><span style="font-size:18px; font-weight:400; color:#6B7488">sin signo, MM$</span></p><p class="c-hn">% del total<br><span style="font-size:18px; font-weight:400; color:#6B7488">comparado</span></p>
 </div>
 {chr(10).join(filas)}
 </div>
@@ -141,25 +146,22 @@ escribe('plata', f'''<section id="plata" data-transition="fade">
 ''')
 
 # ------------------------------------------------------------------ lámina: generación y retiros (sin signos: la dirección va en palabras; a la derecha = sube el precio)
-gi = M['iny']; gr = M['ret']                       # > 0: la generación recibe más; los retiros pagan más
-ei = min(escala(max(-gi.min(), 1), 120, 50), escala(max(gi.max(), 1), 140, 60)); er = min(escala(max(-gr.min(), 1), 120, 55), escala(max(gr.max(), 1), 140, 60))
 N_I, N_R = int((iny > 0).sum()), int((ret > 0).sum())
 def cambian(col, w):   # barras con inyección (o retiro) cuya troncal cambia respecto de PN2604
     return int(((w > 0) & (R[col][comun] != PN[comun])).sum())
 
 
 
-def neto(v, esc):
-    t = es(abs(v))
-    return (barra_izq(v, esc, t, 'bb', 'nb') + '<div class="z-s"></div>') if v < 0 else ('<div class="z-b"></div>' + barra_der(v, esc, t, 'bs', 'ns'))
+def neto(v):   # con signo y color (sin barra: la lámina no cabe en el editor con 24 barras más)
+    return f'<p class="c-nf {"az" if v < 0 else "na" if v > 0 else ""}">{con_signo(v)}</p>'
 
 
-filas = [f'<div class="fila-l tot">\n<p class="c-tf">Total comparado</p><p class="c-tf">{es(N)} barras</p><p class="c-nf">{es(N_I)}</p><p class="c-nf">{miles(TOT_I)}</p><p></p><div class="z-b"></div><div class="z-s"></div><p class="c-nf">{es(N_R)}</p><p class="c-nf">{miles(TOT_R)}</p>\n</div>']
+filas = [f'<div class="fila-l tot">\n<p class="c-tf">Total comparado</p><p class="c-tf">{es(N)} barras</p><p class="c-nf">{es(N_I)}</p><p class="c-nf">{miles(TOT_I)}</p><p></p><p></p><p class="c-nf">{es(N_R)}</p><p class="c-nf">{miles(TOT_R)}</p>\n</div>']
 for c in ORDEN:
     r = M.loc[c]; ct, cn, rc = clases(c)
     filas.append(f'<div class="fila-l{rc}">\n<p class="{ct}">{NOM[c][0]}</p><p class="{ct}">{NOM[c][1]}</p>'
-                 f'<p class="{cn}">{es(cambian(c, iny))}</p><p class="{cn}">{es(r["iny+"] - r["iny-"])}</p><p class="c-n">{es(-r["iny-"])} / {es(r["iny+"])}</p>{neto(r["iny"], ei)}'
-                 f'<p class="{cn}">{es(cambian(c, ret))}</p><p class="{cn}">{es(r["ret+"] - r["ret-"])}</p><p class="c-n">{es(-r["ret-"])} / {es(r["ret+"])}</p>{neto(r["ret"], er)}\n</div>')
+                 f'<p class="{cn}">{es(cambian(c, iny))}</p><p class="{cn}">{es(r["iny+"] - r["iny-"])}</p><p class="c-n">{es(-r["iny-"])} / {es(r["iny+"])}</p>{neto(r["iny"])}'
+                 f'<p class="{cn}">{es(cambian(c, ret))}</p><p class="{cn}">{es(r["ret+"] - r["ret-"])}</p><p class="c-n">{es(-r["ret-"])} / {es(r["ret+"])}</p>{neto(r["ret"])}\n</div>')
 escribe('lados', f"""<section id="lados" data-transition="fade">
 <h2>Impacto económico: generación y retiros</h2>
 <div class="chart">
@@ -167,14 +169,14 @@ escribe('lados', f"""<section id="lados" data-transition="fade">
 <div></div><p class="g-pn">Generación: lo que recibe</p><p class="g-tr">Retiros: lo que pagan</p>
 </div>
 <div class="cab-l">
-<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hd">Barras<br><span class="c-u">n°</span></p><p class="c-hd">Total abs.<br><span class="c-u">MM$</span></p><p class="c-hd">Menos / más<br><span class="c-u">MM$</span></p><div class="c-neto"><p class="c-nl az">← menos</p><p class="c-nr na">más →</p><p class="c-nt">Neto <span class="c-u">MM$</span></p></div><p class="c-hd">Barras<br><span class="c-u">n°</span></p><p class="c-hd">Total abs.<br><span class="c-u">MM$</span></p><p class="c-hd">Menos / más<br><span class="c-u">MM$</span></p><div class="c-neto"><p class="c-nl az">← menos</p><p class="c-nr na">más →</p><p class="c-nt">Neto <span class="c-u">MM$</span></p></div>
+<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hd">Barras<br><span style="font-size:18px; font-weight:400; color:#6B7488">n°</span></p><p class="c-hd">Total abs.<br><span style="font-size:18px; font-weight:400; color:#6B7488">MM$</span></p><p class="c-hd">Menos / más<br><span style="font-size:18px; font-weight:400; color:#6B7488">MM$</span></p><p class="c-hd">Neto<br><span style="font-size:18px; font-weight:400; color:#6B7488">más − menos, MM$</span></p><p class="c-hd">Barras<br><span style="font-size:18px; font-weight:400; color:#6B7488">n°</span></p><p class="c-hd">Total abs.<br><span style="font-size:18px; font-weight:400; color:#6B7488">MM$</span></p><p class="c-hd">Menos / más<br><span style="font-size:18px; font-weight:400; color:#6B7488">MM$</span></p><p class="c-hd">Neto<br><span style="font-size:18px; font-weight:400; color:#6B7488">más − menos, MM$</span></p>
 </div>
 {chr(10).join(filas)}
 </div>
 <div class="pie-chart">
 <p class="nota">MM$/mes. Barras: n° con inyección o retiro que cambian de troncal. Total abs. = menos + más, sin signo. Neto = más − menos.</p>
 </div>
-<aside>Misma plata de la lámina anterior, separada por lado. Todas las cifras son montos en millones de pesos al mes, sin signo: la dirección la dice el encabezado. Si el precio de nudo de una barra sube, la generación de esa barra recibe más plata y los retiros de esa barra pagan más. Si baja, al revés. La barra de color es el resultado neto de cada lado, y va a la derecha cuando el precio sube. Generación + retiros = el total abs. de la lámina anterior. Con la opción recomendada la generación {"recibe" if rec["iny"] > 0 else "deja de recibir"} {es(abs(rec["iny"]))} millones {"más" if rec["iny"] > 0 else ""} y los retiros pagan {es(abs(rec["ret"]))} millones {"menos" if rec["ret"] < 0 else "más"}. Con el cálculo actual y el ENT la generación {"recibe" if hoy["iny"] > 0 else "deja de recibir"} {es(abs(hoy["iny"]))} millones {"más" if hoy["iny"] > 0 else ""} y los retiros pagan {es(abs(hoy["ret"]))} millones {"menos" if hoy["ret"] < 0 else "más"}. Referencia: la generación de las barras comparadas a precio vigente son unos {es(TOT_I / 1000)} mil millones al mes y los retiros unos {es(TOT_R / 1000)} mil millones; las barras comparadas cubren {pc(COB_I)} de la generación del Balance y {pc(COB_R)} de los retiros, por eso la generación aparece más chica. Los netos de los dos lados no se compensan porque se valoriza la misma potencia a otro precio; no es un balance cerrado. {BAL}.</aside>
+<aside>Misma plata de la lámina anterior, separada por lado. Las cifras son montos en millones de pesos al mes, sin signo salvo el neto: la dirección la dice el encabezado. Si el precio de nudo de una barra sube, la generación de esa barra recibe más plata y los retiros de esa barra pagan más. Si baja, al revés. El neto de cada lado va con signo: naranja si el precio sube, azul si baja. Generación + retiros = el total abs. de la lámina anterior. Con la opción recomendada la generación {"recibe" if rec["iny"] > 0 else "deja de recibir"} {es(abs(rec["iny"]))} millones {"más" if rec["iny"] > 0 else ""} y los retiros pagan {es(abs(rec["ret"]))} millones {"menos" if rec["ret"] < 0 else "más"}. Con el cálculo actual y el ENT la generación {"recibe" if hoy["iny"] > 0 else "deja de recibir"} {es(abs(hoy["iny"]))} millones {"más" if hoy["iny"] > 0 else ""} y los retiros pagan {es(abs(hoy["ret"]))} millones {"menos" if hoy["ret"] < 0 else "más"}. Referencia: la generación de las barras comparadas a precio vigente son unos {es(TOT_I / 1000)} mil millones al mes y los retiros unos {es(TOT_R / 1000)} mil millones; las barras comparadas cubren {pc(COB_I)} de la generación del Balance y {pc(COB_R)} de los retiros, por eso la generación aparece más chica. Los netos de los dos lados no se compensan porque se valoriza la misma potencia a otro precio; no es un balance cerrado. {BAL}.</aside>
 </section>
 """)
 
@@ -192,7 +194,7 @@ escribe('precios', f'''<section id="precios" data-transition="fade">
 <div></div><p class="g-pn">Barras cuyo precio de nudo cambia</p><p class="g-tr">Tamaño del cambio</p>
 </div>
 <div class="cab-pr">
-<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hb">← Baja<br><span class="c-u">barras</span></p><p class="c-hs">Sube →<br><span class="c-u">barras</span></p><p class="c-hn">Cambian<br><span class="c-u">barras / %</span></p><p class="c-hk">Prom. baja / sube<br><span class="c-u">% del precio vigente</span></p><p class="c-hk">Neto<br><span class="c-u">% promedio</span></p><p class="c-hk">Más de 5 %<br><span class="c-u">barras / %</span></p>
+<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hb">← Baja<br><span style="font-size:18px; font-weight:400; color:#6B7488">barras</span></p><p class="c-hs">Sube →<br><span style="font-size:18px; font-weight:400; color:#6B7488">barras</span></p><p class="c-hn">Cambian<br><span style="font-size:18px; font-weight:400; color:#6B7488">barras / %</span></p><p class="c-hk">Prom. baja / sube<br><span style="font-size:18px; font-weight:400; color:#6B7488">% del precio vigente</span></p><p class="c-hk">Neto<br><span style="font-size:18px; font-weight:400; color:#6B7488">% promedio</span></p><p class="c-hk">Más de 5 %<br><span style="font-size:18px; font-weight:400; color:#6B7488">barras / %</span></p>
 </div>
 {chr(10).join(filas)}
 </div>
@@ -217,7 +219,7 @@ escribe('nivel', f'''<section id="nivel" data-transition="fade">
 <div></div><p class="g-pn">Todas las barras, sin ponderar</p><p class="g-pn">Inyecciones (pond. por MW)</p><p class="g-tr">Retiros (pond. por MW)</p>
 </div>
 <div class="cab-n">
-<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hd">Promedio<br><span class="c-u">$/kW-mes</span></p><p class="c-hm">Cambio<br><span class="c-u">vs PN2604, $ / %</span></p><p class="c-hd">Promedio<br><span class="c-u">$/kW-mes</span></p><p class="c-hm">Cambio<br><span class="c-u">vs PN2604, $ / %</span></p><p class="c-hd">Promedio<br><span class="c-u">$/kW-mes</span></p><p class="c-hm">Cambio<br><span class="c-u">vs PN2604, $ / %</span></p>
+<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hd">Promedio<br><span style="font-size:18px; font-weight:400; color:#6B7488">$/kW-mes</span></p><p class="c-hm">Cambio<br><span style="font-size:18px; font-weight:400; color:#6B7488">vs PN2604, $ / %</span></p><p class="c-hd">Promedio<br><span style="font-size:18px; font-weight:400; color:#6B7488">$/kW-mes</span></p><p class="c-hm">Cambio<br><span style="font-size:18px; font-weight:400; color:#6B7488">vs PN2604, $ / %</span></p><p class="c-hd">Promedio<br><span style="font-size:18px; font-weight:400; color:#6B7488">$/kW-mes</span></p><p class="c-hm">Cambio<br><span style="font-size:18px; font-weight:400; color:#6B7488">vs PN2604, $ / %</span></p>
 </div>
 {chr(10).join(filas)}
 </div>
@@ -229,10 +231,10 @@ escribe('nivel', f'''<section id="nivel" data-transition="fade">
 ''')
 
 # ------------------------------------------------------------------ lámina: barras y distancia
-e5 = min(escala(M.cerca.max(), 160, 50), escala(M.lejos.max(), 310, 50)); e6 = escala(max(M.k100.max(), K100_PN), 264 - 22, 125)
+e5 = min(escala(M.cerca.max(), 160, 50), escala(M.lejos.max(), 310, 75))
 N_MW = int((mw > 0).sum())
-k = lambda v: f'<div class="z-k"><div class="bk" style="width:{round(v * e6)}px"></div><p class="nk">{es(v)} · {pc(100 * v / N)}</p></div>'
-filas = [f'<div class="fila-d tot">\n<p class="c-tf">Total comparado</p><p class="c-tf">{es(N)} barras</p><div></div><div></div><div></div><p class="c-nf c-dn">{es(N)} · 100 % · {es(N_MW)}</p><div class="z-k"></div>\n</div>',
+k = lambda v: f'<p class="c-k">{es(v)} · {pc(100 * v / N)}</p>'   # sin barra: la lámina no cabe en el editor
+filas = [f'<div class="fila-d tot">\n<p class="c-tf">Total comparado</p><p class="c-tf">{es(N)} barras</p><div></div><div></div><div></div><p class="c-nf c-dn">{es(N)} · 100 % · {es(N_MW)}</p><p class="c-k"></p>\n</div>',
          f'<div class="fila-d">\n<p class="c-t">PN2604 (vigente)</p><p class="c-t">—</p>\n<div class="z-b"></div>\n<div class="z-s"></div>\n<p class="c-m">—</p>\n<p class="c-n c-dn">—</p>\n{k(K100_PN)}\n</div>']
 for c in ORDEN:
     r = M.loc[c]; ct, cn, rc = clases(c)
@@ -245,7 +247,7 @@ escribe('distancia', f'''<section id="distancia" data-transition="fade">
 <div></div><p class="g-pn">Respecto de PN2604</p><p class="g-pn">Total vs PN2604</p><p class="g-tr">Respecto de su troncal</p>
 </div>
 <div class="cab-d">
-<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hb">← Más cerca<br><span class="c-u">barras</span></p><p class="c-hs">Más lejos →<br><span class="c-u">barras</span></p><p class="c-hm">Más de 50 km<br><span class="c-u">cerca / lejos, barras</span></p><p class="c-hn c-dn">Cambian<br><span class="c-u">barras / % / con MW</span></p><p class="c-hk">A más de 100 km<br><span class="c-u">barras / %</span></p>
+<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hb">← Más cerca<br><span style="font-size:18px; font-weight:400; color:#6B7488">barras</span></p><p class="c-hs">Más lejos →<br><span style="font-size:18px; font-weight:400; color:#6B7488">barras</span></p><p class="c-hm">Más de 50 km<br><span style="font-size:18px; font-weight:400; color:#6B7488">cerca / lejos, barras</span></p><p class="c-hn c-dn">Cambian<br><span style="font-size:18px; font-weight:400; color:#6B7488">barras / % / con MW</span></p><p class="c-hk">A más de 100 km<br><span style="font-size:18px; font-weight:400; color:#6B7488">barras / %</span></p>
 </div>
 {chr(10).join(filas)}
 </div>
@@ -343,14 +345,14 @@ me, em = int(_re.loc[REC].iloc[1]), int(_re.loc[REC].iloc[3]); mh, eh = int(_re.
 escribe('ap-empresas', f'''<section id="ap-empresas" data-transition="fade">
 <h2>Empresas: cambio de ingreso neto con la recomendada</h2>
 <div class="kpis-e">
-<div class="kpi kb"><p class="kpi-n">{em} <span>empresas</span></p><p class="kpi-l">bajan: {sg(ne[ne < -.5].sum())} MM$/mes</p></div>
-<div class="kpi ks"><p class="kpi-n">{me} <span>empresas</span></p><p class="kpi-l">suben: {sg(ne[ne > .5].sum())} MM$/mes</p></div>
-<div class="kpi"><p class="kpi-n">{poco} <span>empresas</span></p><p class="kpi-l">cambian menos de 0,5 MM$/mes</p></div>
-<div class="kpi"><p class="kpi-n">{nada} <span>empresas</span></p><p class="kpi-l">no cambian</p></div>
+<div class="kpi kb"><div class="kpi-r"><p class="kpi-n">{em}</p><p class="kpi-u">empresas</p></div><p class="kpi-l">bajan: {sg(ne[ne < -.5].sum())} MM$/mes</p></div>
+<div class="kpi ks"><div class="kpi-r"><p class="kpi-n">{me}</p><p class="kpi-u">empresas</p></div><p class="kpi-l">suben: {sg(ne[ne > .5].sum())} MM$/mes</p></div>
+<div class="kpi"><div class="kpi-r"><p class="kpi-n">{poco}</p><p class="kpi-u">empresas</p></div><p class="kpi-l">cambian menos de 0,5 MM$/mes</p></div>
+<div class="kpi"><div class="kpi-r"><p class="kpi-n">{nada}</p><p class="kpi-u">empresas</p></div><p class="kpi-l">no cambian</p></div>
 </div>
 <div class="chart">
 <div class="cab-e">
-<p class="c-h">Las 6 que más suben y más bajan<br><span class="c-u">empresa</span></p><p class="c-hb">← Baja<br><span class="c-u">MM$/mes</span></p><p class="c-hs">Sube = paga menos o recibe más →<br><span class="c-u">MM$/mes</span></p><p class="c-hk">Viene de<br><span class="c-u">lado del Balance</span></p>
+<p class="c-h">Las 6 que más suben y más bajan<br><span style="font-size:18px; font-weight:400; color:#6B7488">empresa</span></p><p class="c-hb">← Baja<br><span style="font-size:18px; font-weight:400; color:#6B7488">MM$/mes</span></p><p class="c-hs">Sube = paga menos o recibe más →<br><span style="font-size:18px; font-weight:400; color:#6B7488">MM$/mes</span></p><p class="c-hk">Viene de<br><span style="font-size:18px; font-weight:400; color:#6B7488">lado del Balance</span></p>
 </div>
 {chr(10).join(filas)}
 </div>
@@ -378,7 +380,7 @@ escribe('ap-empresas-met', f"""<section id="ap-empresas-met" data-transition="fa
 <div></div><p class="g-pn">Empresas que cambian más de 0,5 MM$/mes</p><p class="g-tr">Resto</p>
 </div>
 <div class="cab-em">
-<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hb">← Baja<br><span class="c-u">empresas / MM$/mes</span></p><p class="c-hs">Sube →<br><span class="c-u">empresas / MM$/mes</span></p><p class="c-hn">Menos de 0,5<br><span class="c-u">empresas</span></p>
+<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hb">← Baja<br><span style="font-size:18px; font-weight:400; color:#6B7488">empresas / MM$/mes</span></p><p class="c-hs">Sube →<br><span style="font-size:18px; font-weight:400; color:#6B7488">empresas / MM$/mes</span></p><p class="c-hn">Menos de 0,5<br><span style="font-size:18px; font-weight:400; color:#6B7488">empresas</span></p>
 </div>
 {chr(10).join(filas)}
 </div>
@@ -417,7 +419,7 @@ escribe('ap-fuentes', f'''<section id="ap-fuentes" data-transition="fade">
 <div class="ap">
 <div class="ap-izq">
 <div class="cab-a">
-<p class="c-h">Mismo método, distintos datos</p><p class="c-ha">PowerFactory vs<br>ENT actual<br><span class="c-u">barras / MM$/mes</span></p><p class="c-ha">PowerFactory vs<br>ENT corregido<br><span class="c-u">barras / MM$/mes</span></p>
+<p class="c-h">Mismo método, distintos datos</p><p class="c-ha">PowerFactory vs<br>ENT actual<br><span style="font-size:18px; font-weight:400; color:#6B7488">barras / MM$/mes</span></p><p class="c-ha">PowerFactory vs<br>ENT corregido<br><span style="font-size:18px; font-weight:400; color:#6B7488">barras / MM$/mes</span></p>
 </div>
 {chr(10).join(filas)}
 <p class="nota ap-nota">Barras con troncal distinta entre las dos fuentes · MM$/mes (MW × diferencia de precio de nudo). {es(N)} barras, con X.</p>

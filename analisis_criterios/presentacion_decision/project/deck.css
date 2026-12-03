@@ -132,9 +132,9 @@ b { font-weight:600; }
 .cab-n { display:grid; grid-template-columns:215px 235px 150px 254px 150px 254px 150px 256px; align-items:center; height:36px; border-bottom:2px solid #1B2437; }
 .grp-n { display:grid; grid-template-columns:450px 404px 404px 406px; align-items:end; margin-bottom:6px; }
 /* a quién le toca: inyecciones y retiros */
-.fila-l { display:grid; grid-template-columns:215px 235px 70px 125px 150px 120px 140px 70px 125px 150px 120px 140px; align-items:center; height:42px; border-bottom:1px solid #DDD6C8; }
-.cab-l { display:grid; grid-template-columns:215px 235px 70px 125px 150px 120px 140px 70px 125px 150px 120px 140px; align-items:end; height:64px; padding-bottom:4px; border-bottom:2px solid #1B2437; }
-.grp-l { display:grid; grid-template-columns:450px 605px 605px; align-items:end; margin-bottom:6px; }
+.fila-l { display:grid; grid-template-columns:215px 235px 110px 130px 170px 190px 110px 130px 170px 190px; align-items:center; height:42px; border-bottom:1px solid #DDD6C8; }
+.cab-l { display:grid; grid-template-columns:215px 235px 110px 130px 170px 190px 110px 130px 170px 190px; align-items:end; height:64px; padding-bottom:4px; border-bottom:2px solid #1B2437; }
+.grp-l { display:grid; grid-template-columns:450px 600px 600px; align-items:end; margin-bottom:6px; }
 /* empresas por opción */
 .fila-em { display:grid; grid-template-columns:215px 235px 470px 570px 174px; align-items:center; height:42px; border-bottom:1px solid #DDD6C8; }
 .cab-em { display:grid; grid-template-columns:215px 235px 470px 570px 174px; align-items:center; height:36px; border-bottom:2px solid #1B2437; }
@@ -190,3 +190,12 @@ b { font-weight:600; }
 .cab-pr p, .cab-d p, .cab-e p, .cab-em p, .cab-a p { line-height:1.15; }
 .kpis-e { margin-top:12px; }
 .kpi { padding-top:6px; }
+.hx p { line-height:1.15; white-space:nowrap; }
+.hx .u { font-size:18px; font-weight:400; color:#6B7488; }
+.kpi-r { display:flex; flex-direction:row; align-items:baseline; gap:10px; }
+.kpi-u { font-size:24px; font-weight:600; color:#1B2437; }
+.kpi.kb .kpi-u { color:#2A5F9E; }
+.kpi.ks .kpi-u { color:#B04A12; }
+.c-nf.az { color:#2A5F9E; }
+.c-nf.na { color:#B04A12; }
+.c-k { font-size:24px; font-weight:600; white-space:nowrap; color:#1B2437; font-variant-numeric:tabular-nums; padding-left:24px; }
