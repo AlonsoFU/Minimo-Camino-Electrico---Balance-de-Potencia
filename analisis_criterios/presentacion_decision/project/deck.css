@@ -132,9 +132,9 @@ b { font-weight:600; }
 .cab-n { display:grid; grid-template-columns:215px 235px 150px 254px 150px 254px 150px 256px; align-items:center; height:36px; border-bottom:2px solid #1B2437; }
 .grp-n { display:grid; grid-template-columns:450px 404px 404px 406px; align-items:end; margin-bottom:6px; }
 /* a quién le toca: inyecciones y retiros */
-.fila-l { display:grid; grid-template-columns:200px 220px 75px 100px 127px 120px 140px 75px 100px 127px 120px 140px 120px; align-items:center; height:42px; border-bottom:1px solid #DDD6C8; }
-.cab-l { display:grid; grid-template-columns:200px 220px 75px 100px 127px 120px 140px 75px 100px 127px 120px 140px 120px; align-items:end; height:64px; padding-bottom:4px; border-bottom:2px solid #1B2437; }
-.grp-l { display:grid; grid-template-columns:420px 562px 562px 120px; align-items:end; margin-bottom:6px; }
+.fila-l { display:grid; grid-template-columns:200px 220px 70px 110px 140px 110px 130px 70px 110px 140px 110px 130px 120px; align-items:center; height:42px; border-bottom:1px solid #DDD6C8; }
+.cab-l { display:grid; grid-template-columns:200px 220px 70px 110px 140px 110px 130px 70px 110px 140px 110px 130px 120px; align-items:end; height:64px; padding-bottom:4px; border-bottom:2px solid #1B2437; }
+.grp-l { display:grid; grid-template-columns:420px 560px 560px 120px; align-items:end; margin-bottom:6px; }
 /* empresas por opción */
 .fila-em { display:grid; grid-template-columns:215px 235px 470px 570px 174px; align-items:center; height:42px; border-bottom:1px solid #DDD6C8; }
 .cab-em { display:grid; grid-template-columns:215px 235px 470px 570px 174px; align-items:center; height:36px; border-bottom:2px solid #1B2437; }
@@ -173,12 +173,14 @@ b { font-weight:600; }
 .c-dn { padding-right:20px; }
 .c-sum { border-left:2px solid #1B2437; height:100%; display:flex; align-items:center; justify-content:flex-end; }
 .cab-l .c-sum { align-items:flex-end; }
-.cab-l p { font-size:21px; }
+.cab-l p { font-size:20px; }
 .c-u { font-size:18px; font-weight:400; color:#6B7488; }
-.c-neto { grid-column:span 2; display:grid; grid-template-columns:120px 140px; align-self:end; }
-.c-neto p { font-size:21px; font-weight:600; line-height:1.15; white-space:nowrap; }
+.c-neto { grid-column:span 2; display:grid; grid-template-columns:110px 130px; align-self:end; }
+.c-neto p { font-size:20px; font-weight:600; line-height:1.15; white-space:nowrap; }
 .c-nt { grid-column:span 2; text-align:center; color:#4B556B; }
 .c-nl { text-align:right; padding-right:8px; }
 .c-nr { padding-left:8px; }
 .c-neto .c-u { font-size:18px; font-weight:400; color:#6B7488; }
 .cab-l .c-sumh { flex-direction:column; justify-content:flex-end; align-items:flex-end; line-height:1.15; padding-right:12px; }
+.cab-n { height:64px; align-items:end; padding-bottom:4px; }
+.cab-n .c-hm { line-height:1.15; }

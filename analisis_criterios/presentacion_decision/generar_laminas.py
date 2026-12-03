@@ -165,7 +165,7 @@ escribe('lados', f"""<section id="lados" data-transition="fade">
 <div></div><p class="g-pn">Generación: lo que recibe</p><p class="g-pn">Retiros: lo que pagan</p><p class="g-tr">Gen + ret</p>
 </div>
 <div class="cab-l">
-<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hd">Barras<br><span class="c-u">n°</span></p><p class="c-hd">Total<br><span class="c-u">abs. MM$</span></p><p class="c-hd">Menos / más<br><span class="c-u">MM$</span></p><div class="c-neto"><p class="c-nl az">← menos</p><p class="c-nr na">más →</p><p class="c-nt">Neto <span class="c-u">MM$</span></p></div><p class="c-hd">Barras<br><span class="c-u">n°</span></p><p class="c-hd">Total<br><span class="c-u">abs. MM$</span></p><p class="c-hd">Menos / más<br><span class="c-u">MM$</span></p><div class="c-neto"><p class="c-nl az">← menos</p><p class="c-nr na">más →</p><p class="c-nt">Neto <span class="c-u">MM$</span></p></div><p class="c-hd c-sum c-sumh"><span>Total</span><span class="c-u">abs. MM$</span></p>
+<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hd">Barras<br><span class="c-u">n°</span></p><p class="c-hd">Total abs.<br><span class="c-u">MM$</span></p><p class="c-hd">Menos / más<br><span class="c-u">MM$</span></p><div class="c-neto"><p class="c-nl az">← menos</p><p class="c-nr na">más →</p><p class="c-nt">Neto <span class="c-u">MM$</span></p></div><p class="c-hd">Barras<br><span class="c-u">n°</span></p><p class="c-hd">Total abs.<br><span class="c-u">MM$</span></p><p class="c-hd">Menos / más<br><span class="c-u">MM$</span></p><div class="c-neto"><p class="c-nl az">← menos</p><p class="c-nr na">más →</p><p class="c-nt">Neto <span class="c-u">MM$</span></p></div><p class="c-hd c-sum c-sumh"><span>Total abs.</span><span class="c-u">MM$</span></p>
 </div>
 {chr(10).join(filas)}
 </div>
@@ -211,13 +211,12 @@ for c in ORDEN:
                  f'<p class="{cn}">{es(r.p_iny)}</p><p class="c-m">{cam(r.p_iny, P0["iny"])}</p><p class="{cn}">{es(r.p_ret)}</p><p class="c-m">{cam(r.p_ret, P0["ret"])}</p>\n</div>')
 escribe('nivel', f'''<section id="nivel" data-transition="fade">
 <h2>Precio de nudo: promedio con cada opción</h2>
-<p class="lead">Precio de nudo promedio en $/kW-mes: de todas las barras, de las que inyectan y de las que retiran.</p>
 <div class="chart">
 <div class="grp-n">
 <div></div><p class="g-pn">Todas las barras, sin ponderar</p><p class="g-pn">Inyecciones (pond. por MW)</p><p class="g-tr">Retiros (pond. por MW)</p>
 </div>
 <div class="cab-n">
-<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hn">$/kW-mes</p><p class="c-hm">Cambio $ / %</p><p class="c-hn">$/kW-mes</p><p class="c-hm">Cambio $ / %</p><p class="c-hn">$/kW-mes</p><p class="c-hm">Cambio $ / %</p>
+<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hd">Promedio<br><span class="c-u">$/kW-mes</span></p><p class="c-hm">Cambio<br><span class="c-u">vs PN2604, $ / %</span></p><p class="c-hd">Promedio<br><span class="c-u">$/kW-mes</span></p><p class="c-hm">Cambio<br><span class="c-u">vs PN2604, $ / %</span></p><p class="c-hd">Promedio<br><span class="c-u">$/kW-mes</span></p><p class="c-hm">Cambio<br><span class="c-u">vs PN2604, $ / %</span></p>
 </div>
 {chr(10).join(filas)}
 </div>
