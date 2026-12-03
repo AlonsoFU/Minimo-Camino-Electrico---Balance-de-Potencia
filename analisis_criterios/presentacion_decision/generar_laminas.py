@@ -120,7 +120,7 @@ for c in ORDEN:
                  f'<p class="{cn}">{es(r["abs"])}</p><p class="{cn}">{pc(100 * r["abs"] / TOT, 2)}</p>\n</div>')
 escribe('plata', f'''<section id="plata" data-transition="fade">
 <h2>Cuánta plata mueve cada opción</h2>
-<p class="lead">MW × cambio del precio de nudo de cada barra respecto de PN2604, de menor a mayor. Destacada: la recomendada.</p>
+<p class="lead">Total = lo que mueve la generación + lo que mueven los retiros, sin signo. De menor a mayor.</p>
 <div class="chart">
 <div class="grp-p">
 <div></div><p class="g-pn">MM$/mes = MW × cambio de precio de nudo</p><p class="g-tr">% del total</p>
@@ -131,7 +131,7 @@ escribe('plata', f'''<section id="plata" data-transition="fade">
 {chr(10).join(filas)}
 </div>
 <div class="pie-chart">
-<p class="nota">MW vigentes en octubre 2026 (Balance 2610 def), inyección + retiro. Total comparado: {es(N)} de {es(NTOT)} barras, {pc(COB)} de los MW.</p>
+<p class="nota">MW de octubre 2026. Se comparan {es(N)} de {es(NTOT)} barras, {pc(COB)} de los MW.</p>
 </div>
 <aside>Cada fila es una combinación de datos y método. Azul a la izquierda: plata de barras cuyo precio baja. Naranjo a la derecha: plata de barras cuyo precio sube. Total es la suma sin signo, y al lado va qué porcentaje es de la potencia valorizada de las barras comparadas (inyección más retiro a precio vigente, unos {es(TOT / 1000)} mil millones al mes). Se comparan {es(N)} de las {es(NTOT)} barras del Balance, que tienen {pc(COB)} de los MW. El cálculo actual con el ENT mueve {es(hoy["abs"])} millones al mes, {pc(100 * hoy["abs"] / TOT, 2)} de la plata. La opción recomendada mueve {es(rec["abs"])}, {pc(100 * rec["abs"] / TOT, 2)}. Quién gana y quién pierde va en la lámina siguiente. Con |Z| (R y X) los resultados son parecidos en la mayoría de las opciones y peores con PowerFactory; el detalle está en el Excel.</aside>
 </section>
@@ -155,18 +155,18 @@ for c in ORDEN:
                  f'<p class="c-n">{es(r["ret+"])} / {es(-r["ret-"])}</p>{neto(-r["ret"], er)}\n</div>')
 escribe('lados', f"""<section id="lados" data-transition="fade">
 <h2>A quién le conviene: generación y retiros</h2>
-<p class="lead">MM$/mes respecto de PN2604. Verde a la derecha = le conviene: la generación recibe más plata, los retiros pagan menos.</p>
+<p class="lead">MM$/mes respecto de PN2604. Verde = le conviene.</p>
 <div class="chart">
 <div class="grp-l">
 <div></div><p class="g-pn">Generación: plata que recibe</p><p class="g-tr">Retiros: plata que pagan</p>
 </div>
 <div class="cab-l">
-<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hn">Detalle</p><p class="c-hm2">← Recibe menos</p><p class="c-hg">Recibe más →</p><p class="c-hn">Detalle</p><p class="c-hm2">← Pagan más</p><p class="c-hg">Pagan menos →</p>
+<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hd">Menos / más</p><p class="c-hm2">← Menos</p><p class="c-hg">Más →</p><p class="c-hd">Más / menos</p><p class="c-hm2">← Más</p><p class="c-hg">Menos →</p>
 </div>
 {chr(10).join(filas)}
 </div>
 <div class="pie-chart">
-<p class="nota">Detalle: generación recibe menos / más; retiros pagan más / menos. Barra: neto. No es un balance cerrado: los lados no se compensan.</p>
+<p class="nota">Barra = neto. Las cuatro cifras de cada fila suman el total de la lámina anterior.</p>
 </div>
 <aside>Misma plata de la lámina anterior, separada por lado. Todas las cifras son montos en millones de pesos al mes, sin signo: la dirección la dice el encabezado. Si el precio de nudo de una barra sube, la generación de esa barra recibe más plata y los retiros de esa barra pagan más. Si baja, al revés. La barra de color es el resultado neto de cada lado, y va a la derecha cuando le conviene. Con la opción recomendada la generación {"recibe" if rec["iny"] > 0 else "deja de recibir"} {es(abs(rec["iny"]))} millones {"más" if rec["iny"] > 0 else ""} y los retiros pagan {es(abs(rec["ret"]))} millones {"menos" if rec["ret"] < 0 else "más"}. Con el cálculo actual y el ENT la generación {"recibe" if hoy["iny"] > 0 else "deja de recibir"} {es(abs(hoy["iny"]))} millones {"más" if hoy["iny"] > 0 else ""} y los retiros pagan {es(abs(hoy["ret"]))} millones {"menos" if hoy["ret"] < 0 else "más"}. Referencia: la generación de las barras comparadas a precio vigente son unos {es(TOT_I / 1000)} mil millones al mes y los retiros unos {es(TOT_R / 1000)} mil millones; las barras comparadas cubren {pc(COB_I)} de la generación del Balance y {pc(COB_R)} de los retiros, por eso la generación aparece más chica. Los netos de los dos lados no se compensan porque se valoriza la misma potencia a otro precio; no es un balance cerrado. {BAL}.</aside>
 </section>
@@ -181,7 +181,7 @@ for c in ORDEN:
                  f'<p class="{cn}">{es(t)} · {pc(100 * t / N)}</p><p class="c-k">{sg(r.prom_baja, 1)} % / {sg(r.prom_sube, 1)} %</p><p class="c-k">{sg(r.prom_total, 2)} %</p><p class="c-k">{es(r.n5)} · {pc(100 * r.n5 / N)}</p>\n</div>')
 escribe('precios', f'''<section id="precios" data-transition="fade">
 <h2>Cómo cambian los precios de nudo</h2>
-<p class="lead">Solo precios, sin MW: barras con precio de nudo distinto al vigente (PN2604). Filas ordenadas de menor a mayor MM$/mes.</p>
+<p class="lead">Solo precios, sin MW: cuántas barras cambian de precio y cuánto.</p>
 <div class="chart">
 <div class="grp-pr">
 <div></div><p class="g-pn">Barras cuyo precio de nudo cambia</p><p class="g-tr">Tamaño del cambio</p>
@@ -192,7 +192,7 @@ escribe('precios', f'''<section id="precios" data-transition="fade">
 {chr(10).join(filas)}
 </div>
 <div class="pie-chart">
-<p class="nota">Prom. baja / sube: de las barras que cambian, en % de su precio vigente. Neto: cambio del precio promedio de todas. Más de 5 %: sube o baja.</p>
+<p class="nota">Prom. baja / sube: % sobre el precio vigente, solo barras que cambian. Neto: sobre todas las barras.</p>
 </div>
 <aside>Esta lámina mira solo precios, sin multiplicar por MW. Barras azules: cuántas barras quedan con un precio de nudo más bajo que el vigente. Naranjas: cuántas con uno más alto. A la derecha, de qué tamaño es el cambio: promedio de las que bajan y de las que suben, y el cambio del precio promedio de todas las barras. La última columna cuenta las barras cuyo precio cambia más de 5 %: con la opción recomendada son {es(rec.n5)}; con el método actual y el ENT, {es(hoy.n5)}.</aside>
 </section>
@@ -207,7 +207,7 @@ for c in ORDEN:
                  f'<p class="{cn}">{es(r.p_iny)}</p><p class="c-m">{cam(r.p_iny, P0["iny"])}</p><p class="{cn}">{es(r.p_ret)}</p><p class="c-m">{cam(r.p_ret, P0["ret"])}</p>\n</div>')
 escribe('nivel', f'''<section id="nivel" data-transition="fade">
 <h2>Precio de nudo promedio con cada opción</h2>
-<p class="lead">En pesos por kW-mes. Promedio de todas las barras, y lo que en promedio reciben las inyecciones y pagan los retiros.</p>
+<p class="lead">Lo mismo en $/kW-mes, y ponderado por los MW de inyecciones y de retiros.</p>
 <div class="chart">
 <div class="grp-n">
 <div></div><p class="g-pn">Todas las barras (simple)</p><p class="g-pn">Inyecciones (pond. por MW)</p><p class="g-tr">Retiros (pond. por MW)</p>
@@ -218,7 +218,7 @@ escribe('nivel', f'''<section id="nivel" data-transition="fade">
 {chr(10).join(filas)}
 </div>
 <div class="pie-chart">
-<p class="nota">Promedios sobre las {es(N)} barras comparadas, en $/kW-mes, y su cambio respecto de PN2604. MW vigentes en octubre 2026.</p>
+<p class="nota">Cambio respecto de PN2604, en $/kW-mes y en %. MW de octubre 2026.</p>
 </div>
 <aside>Esta lámina muestra el nivel del precio de nudo, en pesos, con cada opción. Primera fila: lo vigente. Tres miradas: el promedio simple de las {es(N)} barras; el precio promedio que reciben las inyecciones, ponderado por sus MW; y el precio promedio que pagan los retiros, ponderado por sus MW. Es un resumen: la plata de las otras láminas se calcula barra por barra, no con estos promedios. Con la opción recomendada el promedio simple cambia {sg(rec.p_simple - P0["simple"], 1)} pesos, el de las inyecciones {sg(rec.p_iny - P0["iny"], 1)} y el de los retiros {sg(rec.p_ret - P0["ret"], 1)} pesos por kW-mes. En promedio los precios casi no se mueven; lo que cambia es qué barras quedan con qué precio.</aside>
 </section>
@@ -236,7 +236,7 @@ for c in ORDEN:
                  f'<p class="c-m">{es(r.c50)} / {es(r.l50)}</p>\n{k(r.k100)}\n<p class="{cn}">{es(r.distintas)} · {pc(100 * r.distintas / N)} · {es(r.dist_mw)}</p>\n</div>')
 escribe('distancia', f'''<section id="distancia" data-transition="fade">
 <h2>Cuántas barras cambian y qué tan lejos quedan</h2>
-<p class="lead">Más cerca + más lejos que con PN2604 = total que cambia. Aparte: a más de 100 km de su troncal. Con MW: con inyección o retiro.</p>
+<p class="lead">Más cerca + más lejos = total que cambia. Con MW = con inyección o retiro.</p>
 <div class="chart">
 <div class="grp">
 <div></div><p class="g-pn">Respecto de PN2604</p><p class="g-pn">Respecto de su troncal</p><p class="g-tr">Total vs PN2604</p>
@@ -260,20 +260,20 @@ escribe('problema', f'''<section id="problema" data-transition="fade">
 <div class="card">
 <p class="card-big">×4</p>
 <h3 class="card-t">El método mezcla tensiones</h3>
-<p class="card-p">Un ohm en 110 kV equivale a 4 ohm en 220 kV. Hoy se suman como si fueran iguales, y los caminos rodean los trafos.</p>
+<p class="card-p">1 ohm en 110 kV equivale a 4 en 220 kV. Hoy se suman como iguales.</p>
 </div>
 <div class="card">
 <p class="card-big">668</p>
 <h3 class="card-t">Los datos del ENT tienen diferencias</h3>
-<p class="card-p">668 grupos de tramos del ENT (circuitos en paralelo) difieren 15 % o más de CNE o Infotécnica.</p>
+<p class="card-p">668 grupos de tramos difieren 15 % o más de CNE o Infotécnica.</p>
 </div>
 <div class="card">
 <p class="card-big">{es(hoy.distintas)}</p>
 <h3 class="card-t">El resultado ya difiere de lo vigente</h3>
-<p class="card-p">{es(hoy.distintas)} de {es(N)} barras quedan en otra troncal que la vigente ({es(hoy.dist_mw)} con MW). Eso mueve {es(hoy["abs"])} MM$/mes de precio.</p>
+<p class="card-p">{es(hoy.distintas)} de {es(N)} barras quedan en otra troncal. Mueve {es(hoy["abs"])} MM$/mes.</p>
 </div>
 </div>
-<p class="nota pie-problema">PN2604 = asignación vigente de cada barra a su subestación troncal. Todo se compara contra ella, con el {BAL}.</p>
+<p class="nota pie-problema">PN2604 = asignación vigente. Todo se compara contra ella, con el {BAL}.</p>
 <aside>Tres problemas distintos. Uno: el método suma ohm de distintas tensiones, lo que no tiene base física. Dos: el catastro ENT tiene 668 grupos de tramos cuya reactancia difiere 15 % o más de las otras fuentes. Tres: el cálculo actual no reproduce la asignación vigente: {es(hoy.distintas)} barras distintas y {es(hoy["abs"])} millones al mes que cambian de precio.</aside>
 </section>
 ''')
@@ -283,11 +283,11 @@ escribe('lectura', f'''<section id="lectura" data-transition="fade">
 <div class="hallazgos">
 <div class="hz">
 <div class="hz-num"><p class="hz-n">{es(hoy["abs"])} → {es(pfa["abs"])}</p><p class="hz-u">MM$/mes, mismo método actual</p></div>
-<div class="hz-tx"><h3>Los datos pesan tanto como el método</h3><p class="hz-p">Sin tocar el método, cambiar el ENT por PowerFactory baja la plata movida a {pc(100 * pfa["abs"] / hoy["abs"])} de lo que era.</p></div>
+<div class="hz-tx"><h3>Los datos pesan tanto como el método</h3><p class="hz-p">Mismo método, PowerFactory en vez del ENT: {pc(100 * pfa["abs"] / hoy["abs"])} de la plata.</p></div>
 </div>
 <div class="hz">
 <div class="hz-num"><p class="hz-n">{es(hoy["abs"])} → {es(ers["abs"])}</p><p class="hz-u">MM$/mes, ENT, método propuesto</p></div>
-<div class="hz-tx"><h3>Con el ENT, referir y unir la subestación acerca a lo vigente</h3><p class="hz-p">Baja a {pc(100 * ers["abs"] / hoy["abs"])} de lo que era. Con PowerFactory el método propuesto mueve {es(rec["abs"])} y el actual {es(pfa["abs"])}.</p></div>
+<div class="hz-tx"><h3>Con el ENT, el método propuesto acerca a lo vigente</h3><p class="hz-p">Baja a {pc(100 * ers["abs"] / hoy["abs"])}. Con PowerFactory: propuesto {es(rec["abs"])}, actual {es(pfa["abs"])}.</p></div>
 </div>
 <div class="hz">
 <div class="hz-num"><p class="hz-n">{es(ers["abs"])} → {es(erc["abs"])}</p><p class="hz-u">MM$/mes, al corregir el ENT</p></div>
@@ -295,7 +295,7 @@ escribe('lectura', f'''<section id="lectura" data-transition="fade">
 </div>
 <div class="hz">
 <div class="hz-num"><p class="hz-n">{es(n50)} barras</p><p class="hz-u">con la troncal más de 50 km más cerca o más lejos</p></div>
-<div class="hz-tx"><h3>Lo geográficamente raro es poco</h3><p class="hz-p">Con la opción recomendada pesan {pc(100 * rec.plata50 / rec["abs"])} de la plata. Se revisan una a una antes de aplicar.</p></div>
+<div class="hz-tx"><h3>Lo geográficamente raro es poco</h3><p class="hz-p">Con la recomendada pesan {pc(100 * rec.plata50 / rec["abs"])} de la plata. Se revisan una a una.</p></div>
 </div>
 </div>
 <aside>Primera lectura: buena parte de la diferencia con lo vigente viene de los datos del ENT, no solo del método. Segunda: con el ENT el método propuesto baja la plata a cerca de la mitad, y da un total parecido con las dos fuentes ({es(ers["abs"])} y {es(rec["abs"])}), aunque no en las mismas barras. Con PowerFactory el método actual mueve menos plata ({es(pfa["abs"])}) que el propuesto ({es(rec["abs"])}): el propuesto se recomienda por su base física, no por mover menos. Tercera: corregir el ENT aleja de PN2604 porque PN2604 se hizo con datos viejos; no es un error. Cuarta: las barras cuya distancia a la troncal cambia en más de 50 km, más cerca o más lejos, son {es(n50)} y mueven poca plata.</aside>

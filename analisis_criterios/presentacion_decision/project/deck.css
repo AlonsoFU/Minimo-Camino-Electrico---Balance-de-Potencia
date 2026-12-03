@@ -144,5 +144,6 @@ b { font-weight:600; }
 .bm { height:22px; background:#7A6480; border-radius:3px; }
 .ng { font-size:24px; font-weight:600; color:#176558; white-space:nowrap; font-variant-numeric:tabular-nums; }
 .nm { font-size:24px; font-weight:600; color:#5E4A66; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.c-hd { font-size:24px; font-weight:600; white-space:nowrap; padding-right:12px; color:#4B556B; display:flex; justify-content:flex-end; }
 .c-hg { font-size:24px; font-weight:600; white-space:nowrap; padding-left:12px; color:#176558; }
 .c-hm2 { font-size:24px; font-weight:600; white-space:nowrap; padding-right:12px; color:#5E4A66; text-align:right; }

@@ -6,19 +6,19 @@
 <p class="eyebrow">MÉTODO: CÓMO SE MIDE LA DISTANCIA</p>
 <div class="op">
 <p class="op-n">1</p>
-<div class="op-tx"><h3>Actual, sin referir</h3><p class="op-p">Suma los ohm de cada tramo tal como vienen, mezclando tensiones. Es lo que hace el código hoy.</p></div>
+<div class="op-tx"><h3>Actual, sin referir</h3><p class="op-p">Suma los ohm tal como vienen, mezclando tensiones. Es el código de hoy.</p></div>
 </div>
 <div class="op">
 <p class="op-n">2</p>
-<div class="op-tx"><h3>Referido</h3><p class="op-p">Lleva todos los tramos a 220 kV antes de sumar. Corrige la base física.</p></div>
+<div class="op-tx"><h3>Referido</h3><p class="op-p">Lleva todo a 220 kV antes de sumar.</p></div>
 </div>
 <div class="op">
 <p class="op-n">3</p>
-<div class="op-tx"><h3>Referido + trafo troncal</h3><p class="op-p">Además, el trafo que toca la barra troncal no suma distancia.</p></div>
+<div class="op-tx"><h3>Referido + trafo troncal</h3><p class="op-p">Además, el trafo de la troncal cuenta 0 Ω.</p></div>
 </div>
 <div class="op">
 <p class="op-n">4</p>
-<div class="op-tx"><h3>Referido + subestación</h3><p class="op-p">Además, ningún trafo de la subestación troncal suma: toda la subestación cuenta como la troncal.</p></div>
+<div class="op-tx"><h3>Referido + subestación</h3><p class="op-p">Además, todos los trafos de la subestación troncal cuentan 0 Ω.</p></div>
 </div>
 </div>
 <div class="col-dat">
@@ -33,7 +33,7 @@
 </div>
 <div class="op">
 <p class="op-l">C</p>
-<div class="op-tx"><h3>PowerFactory</h3><p class="op-p">El modelo del propio Balance. Se exporta la red y el cálculo se hace afuera, auditable sin licencia.</p></div>
+<div class="op-tx"><h3>PowerFactory</h3><p class="op-p">El modelo del propio Balance, exportado. El cálculo se hace afuera.</p></div>
 </div>
 </div>
 </div>
