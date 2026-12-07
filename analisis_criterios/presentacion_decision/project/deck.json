@@ -17,7 +17,6 @@
     "problema",
     "opciones",
     "distancia",
-    "precios",
     "plata",
     "lados",
     "ap-empresas-met",
@@ -25,6 +24,7 @@
     "decision",
     "ap-empresas",
     "ap-fuentes",
+    "precios",
     "ap-pendientes"
   ],
   "cover": "portada",
@@ -34,7 +34,7 @@
       "start": "portada"
     },
     "s2": {
-      "description": "Las opciones de método y de datos y, respecto de lo vigente: qué barras cambian de troncal, cómo cambia su precio de nudo, cuánto mueve eso y el efecto por empresa.",
+      "description": "Las opciones de método y de datos y, respecto de lo vigente: qué barras cambian de troncal, cuánto mueve eso y el efecto por empresa.",
       "start": "opciones"
     },
     "s3": {
@@ -42,7 +42,7 @@
       "start": "lectura"
     },
     "s4": {
-      "description": "Material complementario: en qué difieren PowerFactory y ENT, qué barras quedan fuera de la comparación y qué falta.",
+      "description": "Material complementario: en qué difieren PowerFactory y ENT, cuánto cambia el precio de nudo de las barras, qué barras quedan fuera de la comparación y qué falta.",
       "start": "ap-fuentes"
     }
   },
