@@ -132,9 +132,9 @@ b { font-weight:600; }
 .cab-n { display:grid; grid-template-columns:215px 235px 150px 254px 150px 254px 150px 256px; align-items:center; height:36px; border-bottom:2px solid #1B2437; }
 .grp-n { display:grid; grid-template-columns:450px 404px 404px 406px; align-items:end; margin-bottom:6px; }
 /* a quién le toca: inyecciones y retiros */
-.fila-l { display:grid; grid-template-columns:215px 235px 110px 130px 170px 190px 110px 130px 170px 190px; align-items:center; height:42px; border-bottom:1px solid #DDD6C8; }
-.cab-l { display:grid; grid-template-columns:215px 235px 110px 130px 170px 190px 110px 130px 170px 190px; align-items:end; height:64px; padding-bottom:4px; border-bottom:2px solid #1B2437; }
-.grp-l { display:grid; grid-template-columns:450px 600px 600px; align-items:end; margin-bottom:6px; }
+.fila-l { display:grid; grid-template-columns:210px 230px 85px 120px 160px 160px 85px 120px 160px 160px 165px; align-items:center; height:42px; border-bottom:1px solid #DDD6C8; }
+.cab-l { display:grid; grid-template-columns:210px 230px 85px 120px 160px 160px 85px 120px 160px 160px 165px; align-items:end; height:64px; padding-bottom:4px; border-bottom:2px solid #1B2437; }
+.grp-l { display:grid; grid-template-columns:440px 525px 525px 165px; align-items:end; margin-bottom:6px; }
 /* empresas por opción */
 .fila-em { display:grid; grid-template-columns:215px 235px 470px 570px 174px; align-items:center; height:42px; border-bottom:1px solid #DDD6C8; }
 .cab-em { display:grid; grid-template-columns:215px 235px 470px 570px 174px; align-items:center; height:36px; border-bottom:2px solid #1B2437; }

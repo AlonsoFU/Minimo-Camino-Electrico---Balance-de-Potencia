@@ -71,7 +71,6 @@ def medir(col):
             'iny-': di[di < 0].sum(), 'iny+': di[di > 0].sum(), 'iny': di.sum(), 'ret-': dr[dr < 0].sum(), 'ret+': dr[dr > 0].sum(), 'ret': dr.sum(),
             'n_baja': int((d < 0).sum()), 'n_sube': int((d > 0).sum()), 'prom_baja': rel[d < 0].mean(), 'prom_sube': rel[d > 0].mean(),
             'prom_total': 100 * d.mean() / pv.mean(), 'n5': int((rel.abs() > 5).sum()),
-            'p_simple': (pv + d).mean(), 'p_iny': ((pv + d) * iny).sum() / iny.sum(), 'p_ret': ((pv + d) * ret).sum() / ret.sum(),
             'cerca': int((dk < 0).sum()), 'lejos': int((dk > 0).sum()), 'igual': int(len(ch) - (dk < 0).sum() - (dk > 0).sum()), 'c50': int((dk < -50).sum()), 'l50': int((dk > 50).sum()), 'k100': k100,
             'plata50': dt.abs().reindex(lej50).sum()}
 
@@ -79,7 +78,6 @@ def medir(col):
 M = pd.DataFrame([medir(c) for c in NOM]).set_index('col').sort_values('abs')
 ORDEN = list(M.index)
 K100_PN = sum(1 for b in comun if km(src(b), PN[b]) > 100)
-P0 = {'simple': pv.mean(), 'iny': (pv * iny).sum() / iny.sum(), 'ret': (pv * ret).sum() / ret.sum()}
 
 # ------------------------------------------------------------------ formato
 es = lambda x, d=0: f'{x:,.{d}f}'.replace(',', 'X').replace('.', ',').replace('X', '.')
@@ -161,22 +159,22 @@ for c in ORDEN:
     r = M.loc[c]; ct, cn, rc = clases(c)
     filas.append(f'<div class="fila-l{rc}">\n<p class="{ct}">{NOM[c][0]}</p><p class="{ct}">{NOM[c][1]}</p>'
                  f'<p class="{cn}">{es(cambian(c, iny))}</p><p class="{cn}">{es(r["iny+"] - r["iny-"])}</p><p class="c-n">{es(-r["iny-"])} / {es(r["iny+"])}</p>{neto(r["iny"])}'
-                 f'<p class="{cn}">{es(cambian(c, ret))}</p><p class="{cn}">{es(r["ret+"] - r["ret-"])}</p><p class="c-n">{es(-r["ret-"])} / {es(r["ret+"])}</p>{neto(r["ret"])}\n</div>')
+                 f'<p class="{cn}">{es(cambian(c, ret))}</p><p class="{cn}">{es(r["ret+"] - r["ret-"])}</p><p class="c-n">{es(-r["ret-"])} / {es(r["ret+"])}</p>{neto(r["ret"])}{neto(r["iny"] + r["ret"])}\n</div>')
 escribe('lados', f"""<section id="lados" data-transition="fade">
 <h2>Impacto económico: generación y retiros</h2>
 <div class="chart">
 <div class="grp-l">
-<div></div><p class="g-pn">Generación: lo que recibe</p><p class="g-tr">Retiros: lo que pagan</p>
+<div></div><p class="g-pn">Generación: lo que recibe</p><p class="g-pn">Retiros: lo que pagan</p><p class="g-tr">Gen. + retiros</p>
 </div>
 <div class="cab-l">
-<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hd">Barras<br><span style="font-size:18px; font-weight:400; color:#6B7488">n°</span></p><p class="c-hd">Total abs.<br><span style="font-size:18px; font-weight:400; color:#6B7488">MM$</span></p><p class="c-hd">Menos / más<br><span style="font-size:18px; font-weight:400; color:#6B7488">MM$</span></p><p class="c-hd">Neto<br><span style="font-size:18px; font-weight:400; color:#6B7488">con signo, MM$</span></p><p class="c-hd">Barras<br><span style="font-size:18px; font-weight:400; color:#6B7488">n°</span></p><p class="c-hd">Total abs.<br><span style="font-size:18px; font-weight:400; color:#6B7488">MM$</span></p><p class="c-hd">Menos / más<br><span style="font-size:18px; font-weight:400; color:#6B7488">MM$</span></p><p class="c-hd">Neto<br><span style="font-size:18px; font-weight:400; color:#6B7488">con signo, MM$</span></p>
+<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hd">Barras<br><span style="font-size:18px; font-weight:400; color:#6B7488">n°</span></p><p class="c-hd">Total abs.<br><span style="font-size:18px; font-weight:400; color:#6B7488">MM$</span></p><p class="c-hd">Menos / más<br><span style="font-size:18px; font-weight:400; color:#6B7488">MM$</span></p><p class="c-hd">Neto<br><span style="font-size:18px; font-weight:400; color:#6B7488">con signo, MM$</span></p><p class="c-hd">Barras<br><span style="font-size:18px; font-weight:400; color:#6B7488">n°</span></p><p class="c-hd">Total abs.<br><span style="font-size:18px; font-weight:400; color:#6B7488">MM$</span></p><p class="c-hd">Menos / más<br><span style="font-size:18px; font-weight:400; color:#6B7488">MM$</span></p><p class="c-hd">Neto<br><span style="font-size:18px; font-weight:400; color:#6B7488">con signo, MM$</span></p><p class="c-hd">Neto<br><span style="font-size:18px; font-weight:400; color:#6B7488">con signo, MM$</span></p>
 </div>
 {chr(10).join(filas)}
 </div>
 <div class="pie-chart">
 <p class="nota">MM$/mes. Barras: n° con inyección o retiro que cambian de troncal. Total abs. = menos + más, sin signo. Neto = más − menos.</p>
 </div>
-<aside>Misma plata de la lámina anterior, separada por lado. Las cifras son montos en millones de pesos al mes, sin signo salvo el neto: la dirección la dice el encabezado. Si el precio de nudo de una barra sube, la generación de esa barra recibe más plata y los retiros de esa barra pagan más. Si baja, al revés. El neto de cada lado va con signo: naranja si el precio sube, azul si baja. Generación + retiros = el total abs. de la lámina anterior. Con la opción recomendada la generación {"recibe" if rec["iny"] > 0 else "deja de recibir"} {es(abs(rec["iny"]))} millones {"más" if rec["iny"] > 0 else ""} y los retiros pagan {es(abs(rec["ret"]))} millones {"menos" if rec["ret"] < 0 else "más"}. Con el cálculo actual y el ENT la generación {"recibe" if hoy["iny"] > 0 else "deja de recibir"} {es(abs(hoy["iny"]))} millones {"más" if hoy["iny"] > 0 else ""} y los retiros pagan {es(abs(hoy["ret"]))} millones {"menos" if hoy["ret"] < 0 else "más"}. Referencia: la generación de las barras comparadas a precio vigente son unos {es(TOT_I / 1000)} mil millones al mes y los retiros unos {es(TOT_R / 1000)} mil millones; las barras comparadas cubren {pc(COB_I)} de la generación del Balance y {pc(COB_R)} de los retiros, por eso la generación aparece más chica. Los netos de los dos lados no se compensan porque se valoriza la misma potencia a otro precio; no es un balance cerrado. {BAL}.</aside>
+<aside>Misma plata de la lámina anterior, separada por lado. Las cifras son montos en millones de pesos al mes, sin signo salvo el neto: la dirección la dice el encabezado. Si el precio de nudo de una barra sube, la generación de esa barra recibe más plata y los retiros de esa barra pagan más. Si baja, al revés. El neto de cada lado va con signo: naranja si el precio sube, azul si baja. Generación + retiros = el total abs. de la lámina anterior, y la suma de los dos netos es la suma con signo de la lámina anterior. Con la opción recomendada la generación {"recibe" if rec["iny"] > 0 else "deja de recibir"} {es(abs(rec["iny"]))} millones {"más" if rec["iny"] > 0 else ""} y los retiros pagan {es(abs(rec["ret"]))} millones {"menos" if rec["ret"] < 0 else "más"}. Con el cálculo actual y el ENT la generación {"recibe" if hoy["iny"] > 0 else "deja de recibir"} {es(abs(hoy["iny"]))} millones {"más" if hoy["iny"] > 0 else ""} y los retiros pagan {es(abs(hoy["ret"]))} millones {"menos" if hoy["ret"] < 0 else "más"}. Referencia: la generación de las barras comparadas a precio vigente son unos {es(TOT_I / 1000)} mil millones al mes y los retiros unos {es(TOT_R / 1000)} mil millones; las barras comparadas cubren {pc(COB_I)} de la generación del Balance y {pc(COB_R)} de los retiros, por eso la generación aparece más chica. Los netos de los dos lados no se compensan porque se valoriza la misma potencia a otro precio; no es un balance cerrado. {BAL}.</aside>
 </section>
 """)
 
@@ -202,31 +200,6 @@ escribe('precios', f'''<section id="precios" data-transition="fade">
 <p class="nota">Prom. baja / sube: % sobre el precio vigente, solo barras que cambian. Neto: sobre todas las barras.</p>
 </div>
 <aside>Esta lámina mira solo precios, sin multiplicar por MW. Barras azules: cuántas barras quedan con un precio de nudo más bajo que el vigente. Naranjas: cuántas con uno más alto. A la derecha, de qué tamaño es el cambio: promedio de las que bajan y de las que suben, y el cambio del precio promedio de todas las barras. La última columna cuenta las barras cuyo precio cambia más de 5 %: con la opción recomendada son {es(rec.n5)}; con el método actual y el ENT, {es(hoy.n5)}.</aside>
-</section>
-''')
-
-# ------------------------------------------------------------------ lámina: nivel del precio
-cam = lambda nuevo, base: f'{sg(nuevo - base, 1)} · {sg(100 * (nuevo - base) / base, 2)} %'
-filas = [f'<div class="fila-n tot">\n<p class="c-tf">PN2604 (vigente)</p><p class="c-tf">—</p><p class="c-nf">{es(P0["simple"])}</p><p class="c-m">—</p><p class="c-nf">{es(P0["iny"])}</p><p class="c-m">—</p><p class="c-nf">{es(P0["ret"])}</p><p class="c-m">—</p>\n</div>']
-for c in ORDEN:
-    r = M.loc[c]; ct, cn, rc = clases(c)
-    filas.append(f'<div class="fila-n{rc}">\n<p class="{ct}">{NOM[c][0]}</p><p class="{ct}">{NOM[c][1]}</p><p class="{cn}">{es(r.p_simple)}</p><p class="c-m">{cam(r.p_simple, P0["simple"])}</p>'
-                 f'<p class="{cn}">{es(r.p_iny)}</p><p class="c-m">{cam(r.p_iny, P0["iny"])}</p><p class="{cn}">{es(r.p_ret)}</p><p class="c-m">{cam(r.p_ret, P0["ret"])}</p>\n</div>')
-escribe('nivel', f'''<section id="nivel" data-transition="fade">
-<h2>Precio de nudo: promedio con cada opción</h2>
-<div class="chart">
-<div class="grp-n">
-<div></div><p class="g-pn">Todas las barras, sin ponderar</p><p class="g-pn">Inyecciones (pond. por MW)</p><p class="g-tr">Retiros (pond. por MW)</p>
-</div>
-<div class="cab-n">
-<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hd">Promedio<br><span style="font-size:18px; font-weight:400; color:#6B7488">$/kW-mes</span></p><p class="c-hm">Cambio<br><span style="font-size:18px; font-weight:400; color:#6B7488">vs PN2604, $ / %</span></p><p class="c-hd">Promedio<br><span style="font-size:18px; font-weight:400; color:#6B7488">$/kW-mes</span></p><p class="c-hm">Cambio<br><span style="font-size:18px; font-weight:400; color:#6B7488">vs PN2604, $ / %</span></p><p class="c-hd">Promedio<br><span style="font-size:18px; font-weight:400; color:#6B7488">$/kW-mes</span></p><p class="c-hm">Cambio<br><span style="font-size:18px; font-weight:400; color:#6B7488">vs PN2604, $ / %</span></p>
-</div>
-{chr(10).join(filas)}
-</div>
-<div class="pie-chart">
-<p class="nota">Cambio respecto de PN2604. Cada barra toma el precio de su troncal (casi todas entre 7.300 y 8.900): por eso los promedios se parecen.</p>
-</div>
-<aside>Esta lámina muestra el nivel del precio de nudo, en pesos, con cada opción. Primera fila: lo vigente. Tres miradas: el promedio simple de las {es(N)} barras; el precio promedio que reciben las inyecciones, ponderado por sus MW; y el precio promedio que pagan los retiros, ponderado por sus MW. Es un resumen: la plata de las otras láminas se calcula barra por barra, no con estos promedios. Con la opción recomendada el promedio simple cambia {sg(rec.p_simple - P0["simple"], 1)} pesos, el de las inyecciones {sg(rec.p_iny - P0["iny"], 1)} y el de los retiros {sg(rec.p_ret - P0["ret"], 1)} pesos por kW-mes. En promedio los precios casi no se mueven; lo que cambia es qué barras quedan con qué precio.</aside>
 </section>
 ''')
 
