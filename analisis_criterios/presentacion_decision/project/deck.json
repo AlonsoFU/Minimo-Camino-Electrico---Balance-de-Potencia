@@ -20,10 +20,10 @@
     "plata",
     "lados",
     "ap-empresas-met",
-    "lectura",
     "decision",
     "ap-empresas",
     "ap-fuentes",
+    "lectura",
     "precios",
     "ap-pendientes"
   ],
@@ -38,11 +38,11 @@
       "start": "opciones"
     },
     "s3": {
-      "description": "Qué nos dicen los números, la recomendación y lo que hay que decidir.",
-      "start": "lectura"
+      "description": "La recomendación y lo que hay que decidir.",
+      "start": "decision"
     },
     "s4": {
-      "description": "Material complementario: en qué difieren PowerFactory y ENT, cuánto cambia el precio de nudo de las barras, qué barras quedan fuera de la comparación y qué falta.",
+      "description": "Material complementario: en qué difieren PowerFactory y ENT, qué mueve más (el método o los datos), cuánto cambia el precio de nudo de las barras, qué barras quedan fuera de la comparación y qué falta.",
       "start": "ap-fuentes"
     }
   },

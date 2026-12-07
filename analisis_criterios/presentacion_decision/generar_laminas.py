@@ -234,24 +234,13 @@ n50 = rec.c50 + rec.l50
 escribe('problema', f'''<section id="problema" data-transition="fade">
 <p class="eyebrow">EL PROBLEMA</p>
 <h2>La norma pide “mínima distancia eléctrica”, pero no dice cómo calcularla</h2>
-<div class="cards">
-<div class="card">
-<p class="card-big">×4</p>
-<h3 class="card-t">El método mezcla tensiones</h3>
-<p class="card-p">1 ohm en 110 kV equivale a 4 en 220 kV. Hoy se suman como iguales.</p>
-</div>
-<div class="card">
-<p class="card-big">668</p>
-<h3 class="card-t">Los datos del ENT tienen diferencias</h3>
-<p class="card-p">668 grupos de tramos difieren 15 % o más de CNE o Infotécnica.</p>
-</div>
-<div class="card">
-<p class="card-big">{es(hoy.distintas)}</p>
-<h3 class="card-t">El resultado ya difiere de lo vigente</h3>
-<p class="card-p">{es(hoy.distintas)} de {es(N)} barras quedan en otra troncal. Mueve {es(hoy["abs"])} MM$/mes.</p>
-</div>
-</div>
-<p class="nota pie-problema">PN2604 = asignación vigente. Todo se compara contra ella, con el {BAL}.</p>
+<ul class="lista-p">
+<li><b>El método mezcla tensiones:</b> 1 ohm en 110 kV equivale a 4 en 220 kV, y hoy se suman como iguales.</li>
+<li><b>Los datos del ENT tienen diferencias:</b> 668 grupos de tramos difieren 15 % o más de CNE o Infotécnica.</li>
+<li><b>El resultado ya difiere de lo vigente:</b> {es(hoy.distintas)} de {es(N)} barras quedan en otra troncal y se mueven {es(hoy["abs"])} MM$/mes.</li>
+</ul>
+<div class="espacio"></div>
+<p class="nota">PN2604 = asignación vigente. Todo se compara contra ella, con el {BAL}.</p>
 <aside>Tres problemas distintos. Uno: el método suma ohm de distintas tensiones, lo que no tiene base física. Dos: el catastro ENT tiene 668 grupos de tramos cuya reactancia difiere 15 % o más de las otras fuentes. Tres: el cálculo actual no reproduce la asignación vigente: {es(hoy.distintas)} barras distintas y {es(hoy["abs"])} millones al mes que cambian de precio.</aside>
 </section>
 ''')
@@ -263,20 +252,20 @@ for m, k in _met:
     celdas = ''.join(f'<p class="mx-c">{es(M.loc[pre + k, "abs"])}<span>{es(M.loc[pre + k, "distintas"])} barras{"<i> (hoy)</i>" if pre + k == HOY else ""}</span></p>' for _, pre in _dat)
     _mx.append(f'<p class="mx-m">{m}</p>{celdas}')
 escribe('lectura', f'''<section id="lectura" data-transition="fade">
-<p class="eyebrow">QUÉ NOS DICE</p>
+<p class="eyebrow">MATERIAL COMPLEMENTARIO</p>
 <h2>Qué mueve más: el método o los datos</h2>
 <div class="lx">
 <div class="lx-izq">
-<p class="mx-t">Respecto de PN2604: total abs. en MM$/mes (sin signo) que mueve cada combinación y barras que cambian de troncal</p>
+<p class="mx-t">Total abs. (MM$/mes) y barras que cambian, respecto de PN2604</p>
 <div class="mx">
 {chr(10).join(_mx)}
 </div>
 </div>
 <div class="lx-pts">
-<p class="punto"><b>El método.</b> Con el ENT, pasar de Actual a Ref + subestación baja de {es(hoy["abs"])} a {es(ers["abs"])}.</p>
-<p class="punto"><b>Los datos.</b> Con el método actual, el ENT da {es(hoy["abs"])} y PowerFactory {es(pfa["abs"])}.</p>
-<p class="punto"><b>Con Ref + subestación</b>, ENT y PowerFactory dan casi el mismo total ({es(ers["abs"])} y {es(rec["abs"])}), pero difieren en {es(_tn)} barras.</p>
-<p class="punto"><b>Corregir el ENT</b> sube la diferencia con PN2604 ({es(ers["abs"])} → {es(erc["abs"])}): PN2604 se calculó con datos antiguos.</p>
+<p class="punto"><b>Método</b> (ENT): {es(hoy["abs"])} → {es(ers["abs"])}.</p>
+<p class="punto"><b>Datos</b> (método actual): ENT {es(hoy["abs"])} / PowerFactory {es(pfa["abs"])}.</p>
+<p class="punto"><b>Ref + subestación:</b> ENT {es(ers["abs"])} / PowerFactory {es(rec["abs"])}.</p>
+<p class="punto"><b>ENT corregido:</b> {es(ers["abs"])} → {es(erc["abs"])}; PN2604 usó datos antiguos.</p>
 </div>
 </div>
 <aside>La tabla ordena las doce combinaciones de la lámina de impacto económico: filas por método, columnas por fuente de datos. Leerla por fila muestra el efecto de los datos; por columna, el efecto del método. Con el ENT, el método propuesto baja el monto a cerca de la mitad ({es(hoy["abs"])} a {es(ers["abs"])}). Con el método actual, cambiar el ENT por PowerFactory también lo baja ({es(hoy["abs"])} a {es(pfa["abs"])}): los datos pesan tanto como el método. Con Ref + subestación las dos fuentes dan un total parecido ({es(ers["abs"])} y {es(rec["abs"])}), pero asignan distinta troncal a {es(_tn)} barras; el detalle está en el material complementario. Corregir el ENT aleja de PN2604 porque PN2604 se hizo con datos antiguos; no es un error del cálculo.</aside>
