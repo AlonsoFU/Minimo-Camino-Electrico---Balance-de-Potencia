@@ -201,3 +201,7 @@ b { font-weight:600; }
 .c-k { font-size:24px; font-weight:600; white-space:nowrap; color:#1B2437; font-variant-numeric:tabular-nums; padding-left:24px; }
 .lista-p { font-size:36px; line-height:1.35; color:#1B2437; padding-left:48px; margin-top:56px; }
 .lista-p li { margin-top:22px; margin-bottom:22px; }
+/* ENT corregido */
+.fila-c { display:grid; grid-template-columns:720px 180px 764px; align-items:center; height:48px; border-bottom:1px solid #DDD6C8; }
+.cab-c { display:grid; grid-template-columns:720px 180px 764px; align-items:end; height:64px; padding-bottom:4px; border-bottom:2px solid #1B2437; }
+.cab-c p { line-height:1.15; }

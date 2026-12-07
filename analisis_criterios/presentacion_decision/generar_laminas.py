@@ -398,6 +398,31 @@ escribe('ap-fuentes', f'''<section id="ap-fuentes" data-transition="fade">
 </section>
 ''')
 
+# ------------------------------------------------------------------ complementario: qué es el ENT corregido
+# Grupos y tramos corregidos: scripts/referido/dos_por_dos.py (bloques = tramos DISCREPA de
+# revision/output/homologacion_clasificada.xlsx con valor sugerido, paralelos juntos). 116 / 48: LOGICA.md §4.
+CORR = [('CNE e Infotécnica coinciden entre sí; el ENT no', 297, 'Promedio CNE + Infotécnica'),
+        ('CNE e Infotécnica no coinciden entre sí', 241, 'La más cercana al ENT'),
+        ('Solo hay dato confiable de CNE', 102, 'CNE'),
+        ('Solo hay dato confiable de Infotécnica', 87, 'Infotécnica')]
+_fc = ''.join(f'<div class="fila-c"><p class="c-t">{a}</p><p class="c-n">{es(n)}</p><p class="c-t">{v}</p></div>\n' for a, n, v in CORR)
+escribe('ap-corregido', f'''<section id="ap-corregido" data-transition="fade">
+<p class="eyebrow">MATERIAL COMPLEMENTARIO</p>
+<h2>ENT corregido: los tramos que difieren de CNE o Infotécnica, al valor sugerido</h2>
+<div class="chart">
+<div class="cab-c">
+<p class="c-h">Caso</p><p class="c-hd">Tramos<br><span style="font-size:18px; font-weight:400; color:#6B7488">n°</span></p><p class="c-h">Valor de X que se usa<br><span style="font-size:18px; font-weight:400; color:#6B7488">R: de la misma fuente</span></p>
+</div>
+{_fc}<div class="fila-c tot"><p class="c-tf">Total: X difiere 15 % o más</p><p class="c-nf">{es(sum(n for _, n, _ in CORR))}</p><p class="c-tf">Se corrigen en 668 grupos (los paralelos juntos)</p></div>
+</div>
+<ul class="lista-c">
+<li>Se corrigen todos de una vez, con el valor sugerido de la validación, sin revisar uno por uno.</li>
+<li>De los 668 grupos, 116 cambian la troncal de alguna barra y 48 son imprescindibles: corregir esos 48 da lo mismo que los 116.</li>
+</ul>
+<aside>El ENT corregido es el mismo catastro ENT con un cambio: los tramos cuya reactancia difiere 15 % o más de CNE o de Infotécnica toman el valor sugerido por la validación previa. Si CNE e Infotécnica coinciden entre sí, se usa su promedio; si no coinciden, la más cercana al ENT; si solo una es confiable, esa. La R se toma de la misma fuente. Los tramos en paralelo se corrigen juntos, por eso se habla de 668 grupos (727 tramos). No hubo revisión manual tramo a tramo: sirve para medir cuánto pesan los datos. De los 668 grupos, 116 cambian la troncal de alguna barra y 48 son imprescindibles.</aside>
+</section>
+''')
+
 # ------------------------------------------------------------------ complementario: fuera de la comparación y pendientes
 fuera = R.index.difference(comun); mwf = (iny_t.add(ret_t, fill_value=0)).reindex(fuera).fillna(0)
 sin_pf = int(R.loc[fuera, 'PF Ref+Sub X'].isna().sum()); sin_ent = int(R.loc[fuera, 'ENT Ref+Sub X'].isna().sum())

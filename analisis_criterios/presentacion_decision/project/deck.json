@@ -23,6 +23,7 @@
     "decision",
     "ap-empresas",
     "ap-fuentes",
+    "ap-corregido",
     "lectura",
     "precios",
     "ap-pendientes"
@@ -42,7 +43,7 @@
       "start": "decision"
     },
     "s4": {
-      "description": "Material complementario: en qué difieren PowerFactory y ENT, qué mueve más (el método o los datos), cuánto cambia el precio de nudo de las barras, qué barras quedan fuera de la comparación y qué falta.",
+      "description": "Material complementario: en qué difieren PowerFactory y ENT, qué es el ENT corregido, qué mueve más (el método o los datos), cuánto cambia el precio de nudo de las barras, qué barras quedan fuera de la comparación y qué falta.",
       "start": "ap-fuentes"
     }
   },
