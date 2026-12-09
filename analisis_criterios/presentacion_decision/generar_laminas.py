@@ -234,6 +234,10 @@ n50 = rec.c50 + rec.l50
 escribe('problema', f'''<section id="problema" data-transition="fade">
 <p class="eyebrow">EL PROBLEMA</p>
 <h2>La norma pide “mínima distancia eléctrica”, pero no dice cómo calcularla</h2>
+<div class="cita">
+<p class="cita-t">“Tanto el precio de nudo de energía como el precio de nudo de potencia aplicables a las inyecciones efectuadas por los medios de generación de pequeña escala a que se refiere el artículo segundo transitorio del decreto Nº 88/2019, del Ministerio de Energía, corresponderán al precio de nudo de la subestación del Sistema de Transmisión Nacional más cercana. A estos efectos, la subestación del Sistema de Transmisión Nacional más cercana corresponderá a la que se encuentre a la <b>mínima distancia eléctrica</b> entre el punto de inyección y la subestación respectiva del Sistema de Transmisión Nacional, determinada por el Coordinador.”</p>
+<p class="cita-f">Decretos de precio de nudo, numeral 2.2: Precio de nudo aplicable a las inyecciones de medios de generación de pequeña escala.</p>
+</div>
 <ul class="lista-p">
 <li><b>El método mezcla tensiones:</b> 1 ohm en 110 kV equivale a 4 en 220 kV, y hoy se suman como iguales.</li>
 <li><b>Los datos del ENT tienen diferencias:</b> 668 grupos de tramos difieren 15 % o más de CNE o Infotécnica.</li>

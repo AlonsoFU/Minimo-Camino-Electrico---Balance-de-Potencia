@@ -205,3 +205,9 @@ b { font-weight:600; }
 .fila-c { display:grid; grid-template-columns:720px 180px 764px; align-items:center; height:48px; border-bottom:1px solid #DDD6C8; }
 .cab-c { display:grid; grid-template-columns:720px 180px 764px; align-items:end; height:64px; padding-bottom:4px; border-bottom:2px solid #1B2437; }
 .cab-c p { line-height:1.15; }
+/* cita de la norma */
+.cita { margin-top:32px; padding:18px 28px; border-left:6px solid #D9691E; background:#FFFDF8; display:flex; flex-direction:column; gap:10px; }
+.cita-t { font-size:24px; line-height:1.4; color:#1B2437; font-style:italic; }
+.cita-f { font-size:20px; color:#6B7488; }
+.cita + .lista-p { margin-top:20px; font-size:30px; }
+.cita + .lista-p li { margin-top:12px; margin-bottom:12px; }
