@@ -208,7 +208,7 @@ e5 = min(escala(M.cerca.max(), 160, 50), escala(M.lejos.max(), 310, 75))
 N_MW = int((mw > 0).sum())
 k = lambda v: f'<p class="c-k">{es(v)} · {pc(100 * v / N)}</p>'   # sin barra: la lámina no cabe en el editor
 filas = [f'<div class="fila-d tot">\n<p class="c-tf">Total comparado</p><p class="c-tf">{es(N)} barras</p><div></div><div></div><div></div><p class="c-nf c-dn">{es(N)} · 100 % · {es(N_MW)}</p><p class="c-k"></p>\n</div>',
-         f'<div class="fila-d">\n<p class="c-t">PN2604 (vigente)</p><p class="c-t">—</p>\n<div class="z-b"></div>\n<div class="z-s"></div>\n<p class="c-m">—</p>\n<p class="c-n c-dn">—</p>\n{k(K100_PN)}\n</div>']
+         f'<div class="fila-d">\n<p class="c-t">Vigente</p><p class="c-t">—</p>\n<div class="z-b"></div>\n<div class="z-s"></div>\n<p class="c-m">—</p>\n<p class="c-n c-dn">—</p>\n{k(K100_PN)}\n</div>']
 for c in ORDEN:
     r = M.loc[c]; ct, cn, rc = clases(c)
     filas.append(f'<div class="fila-d{rc}">\n<p class="{ct}">{NOM[c][0]}</p><p class="{ct}">{NOM[c][1]}</p>\n{barra_izq(r.cerca, e5, es(r.cerca))}\n{barra_der(r.lejos, e5, es(r.lejos))}\n'
@@ -217,14 +217,14 @@ escribe('distancia', f'''<section id="distancia" data-transition="fade">
 <h2>Distancia: qué tan lejos queda la troncal</h2>
 <div class="chart">
 <div class="grp">
-<div></div><p class="g-pn">Respecto de PN2604</p><p class="g-pn">Total vs PN2604</p><p class="g-tr">Respecto de su troncal</p>
+<div></div><p class="g-pn">Respecto de lo vigente</p><p class="g-pn">Total vs vigente</p><p class="g-tr">Respecto de su troncal</p>
 </div>
 <div class="cab-d">
 <p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hb">← Más cerca<br><span style="font-size:18px; font-weight:400; color:#6B7488">barras</span></p><p class="c-hs">Más lejos →<br><span style="font-size:18px; font-weight:400; color:#6B7488">barras</span></p><p class="c-hm">Más de 50 km<br><span style="font-size:18px; font-weight:400; color:#6B7488">cerca / lejos, barras</span></p><p class="c-hn c-dn">Cambian<br><span style="font-size:18px; font-weight:400; color:#6B7488">barras / % / con MW</span></p><p class="c-hk">A más de 100 km<br><span style="font-size:18px; font-weight:400; color:#6B7488">barras / %</span></p>
 </div>
 {chr(10).join(filas)}
 </div>
-<aside>Dos bloques. Respecto de PN2604: barras azules y naranjas son las que quedan con la troncal más cerca o más lejos que hoy; entre las dos suman todas las barras que cambian. La columna siguiente dice cuántas lo están por más de 50 km, que son las que hay que revisar una a una. A la derecha, respecto de su troncal: una medida aparte, cuántas barras quedan a más de 100 km de la troncal que les toca, sin comparar con nadie; la asignación vigente ya tiene {es(K100_PN)}. Al lado de los más de 50 km va el total de barras que cambian de troncal, qué porcentaje son de las {es(N)} y cuántas de ellas tienen inyección o retiro: solo esas mueven plata. Con la opción recomendada cambian {es(rec.distintas)} barras y {es(rec.dist_mw)} tienen MW; de las {es(N)} barras, {es(N_MW)} tienen MW. El método actual con el ENT cambia {pc(100 * hoy.distintas / N)} de las barras y aleja {es(hoy.lejos)} ({es(hoy.l50)} por más de 50 km). La opción recomendada cambia {pc(100 * rec.distintas / N)}, acerca {es(rec.cerca)} y aleja {es(rec.lejos)}; solo {es(rec.c50)} y {es(rec.l50)} superan los 50 km.</aside>
+<aside>Dos bloques. Respecto de lo vigente (PN2604): barras azules y naranjas son las que quedan con la troncal más cerca o más lejos que hoy; entre las dos suman todas las barras que cambian. La columna siguiente dice cuántas lo están por más de 50 km, que son las que hay que revisar una a una. A la derecha, respecto de su troncal: una medida aparte, cuántas barras quedan a más de 100 km de la troncal que les toca, sin comparar con nadie; la asignación vigente ya tiene {es(K100_PN)}. Al lado de los más de 50 km va el total de barras que cambian de troncal, qué porcentaje son de las {es(N)} y cuántas de ellas tienen inyección o retiro: solo esas mueven plata. Con la opción recomendada cambian {es(rec.distintas)} barras y {es(rec.dist_mw)} tienen MW; de las {es(N)} barras, {es(N_MW)} tienen MW. El método actual con el ENT cambia {pc(100 * hoy.distintas / N)} de las barras y aleja {es(hoy.lejos)} ({es(hoy.l50)} por más de 50 km). La opción recomendada cambia {pc(100 * rec.distintas / N)}, acerca {es(rec.cerca)} y aleja {es(rec.lejos)}; solo {es(rec.c50)} y {es(rec.l50)} superan los 50 km.</aside>
 </section>
 ''')
 
@@ -240,11 +240,11 @@ escribe('problema', f'''<section id="problema" data-transition="fade">
 </div>
 <ul class="lista-p">
 <li><b>El método mezcla tensiones:</b> 1 ohm en 110 kV equivale a 4 en 220 kV, y hoy se suman como iguales.</li>
-<li><b>Los datos del ENT tienen diferencias:</b> 668 grupos de tramos difieren 15 % o más de CNE o Infotécnica.</li>
+<li><b>Los datos del ENT tienen diferencias:</b> 727 tramos de la red difieren 15 % o más de CNE o Infotécnica.</li>
 <li><b>El resultado ya difiere de lo vigente:</b> {es(hoy.distintas)} de {es(N)} barras quedan en otra troncal y se mueven {es(hoy["abs"])} MM$/mes.</li>
 </ul>
 <div class="espacio"></div>
-<p class="nota">PN2604 = asignación vigente. Todo se compara contra ella, con el {BAL}.</p>
+<p class="nota">Vigente = asignación PN2604. Todo se compara contra ella, con el {BAL}.</p>
 <aside>Tres problemas distintos. Uno: el método suma ohm de distintas tensiones, lo que no tiene base física. Dos: el catastro ENT tiene 668 grupos de tramos cuya reactancia difiere 15 % o más de las otras fuentes. Tres: el cálculo actual no reproduce la asignación vigente: {es(hoy.distintas)} barras distintas y {es(hoy["abs"])} millones al mes que cambian de precio.</aside>
 </section>
 ''')
@@ -260,7 +260,7 @@ escribe('lectura', f'''<section id="lectura" data-transition="fade">
 <h2>Qué mueve más: el método o los datos</h2>
 <div class="lx">
 <div class="lx-izq">
-<p class="mx-t">Total abs. (MM$/mes) y barras que cambian, respecto de PN2604</p>
+<p class="mx-t">Total abs. (MM$/mes) y barras que cambian, respecto de lo vigente</p>
 <div class="mx">
 {chr(10).join(_mx)}
 </div>
@@ -269,7 +269,7 @@ escribe('lectura', f'''<section id="lectura" data-transition="fade">
 <p class="punto"><b>Método</b> (ENT): {es(hoy["abs"])} → {es(ers["abs"])}.</p>
 <p class="punto"><b>Datos</b> (método actual): ENT {es(hoy["abs"])} / PowerFactory {es(pfa["abs"])}.</p>
 <p class="punto"><b>Ref + subestación:</b> ENT {es(ers["abs"])} / PowerFactory {es(rec["abs"])}.</p>
-<p class="punto"><b>ENT corregido:</b> {es(ers["abs"])} → {es(erc["abs"])}; PN2604 usó datos antiguos.</p>
+<p class="punto"><b>ENT corregido:</b> {es(ers["abs"])} → {es(erc["abs"])}; lo vigente usó datos antiguos.</p>
 </div>
 </div>
 <aside>La tabla ordena las doce combinaciones de la lámina de impacto económico: filas por método, columnas por fuente de datos. Leerla por fila muestra el efecto de los datos; por columna, el efecto del método. Con el ENT, el método propuesto baja el monto a cerca de la mitad ({es(hoy["abs"])} a {es(ers["abs"])}). Con el método actual, cambiar el ENT por PowerFactory también lo baja ({es(hoy["abs"])} a {es(pfa["abs"])}): los datos pesan tanto como el método. Con Ref + subestación las dos fuentes dan un total parecido ({es(ers["abs"])} y {es(rec["abs"])}), pero asignan distinta troncal a {es(_tn)} barras; el detalle está en el material complementario. Corregir el ENT aleja de PN2604 porque PN2604 se hizo con datos antiguos; no es un error del cálculo.</aside>
@@ -288,7 +288,7 @@ escribe('decision', f'''<section id="decision" class="oscura">
 </div>
 </div>
 <div class="espacio"></div>
-<p class="plan-b">Si PowerFactory no se aprueba: mismo método con el ENT, corrigiendo por grupos los tramos imprescindibles.</p>
+<p class="plan-b">Si PowerFactory no se aprueba: mismo método con el ENT, corrigiendo solo los tramos imprescindibles.</p>
 <aside>Recomendación: referir a 220 kV, tratar toda la subestación troncal como la troncal, usar solo X y tomar la red de PowerFactory, que es el modelo del propio Balance. Razones: tiene base física, da un total parecido con las dos fuentes, no depende de corregir los datos del ENT y es auditable porque el cálculo se hace fuera de PowerFactory. Ojo: con PowerFactory el método actual mueve menos plata ({es(pfa["abs"])} MM$/mes) que el propuesto; se recomienda el propuesto porque el actual suma ohm de distintas tensiones. Plan B: mismo método con el ENT corrigiendo los tramos imprescindibles. Lo que hay que decidir: el método, la fuente de datos, si se usa un radio geográfico como resguardo y si se revisan antes las barras de más plata y las de más de 50 km. Pendiente después de decidir: completar la minuta.</aside>
 </section>
 ''')
@@ -417,11 +417,11 @@ escribe('ap-corregido', f'''<section id="ap-corregido" data-transition="fade">
 <div class="cab-c">
 <p class="c-h">Caso</p><p class="c-hd">Tramos<br><span style="font-size:18px; font-weight:400; color:#6B7488">n°</span></p><p class="c-h">Valor de X que se usa<br><span style="font-size:18px; font-weight:400; color:#6B7488">R: de la misma fuente</span></p>
 </div>
-{_fc}<div class="fila-c tot"><p class="c-tf">Total: X difiere 15 % o más</p><p class="c-nf">{es(sum(n for _, n, _ in CORR))}</p><p class="c-tf">Se corrigen en 668 grupos (los paralelos juntos)</p></div>
+{_fc}<div class="fila-c tot"><p class="c-tf">Total: X difiere 15 % o más</p><p class="c-nf">{es(sum(n for _, n, _ in CORR))}</p><p class="c-tf">Los tramos en paralelo van juntos: 668 correcciones</p></div>
 </div>
 <ul class="lista-c">
 <li>Se corrigen todos de una vez, con el valor sugerido de la validación, sin revisar uno por uno.</li>
-<li>De los 668 grupos, 116 cambian la troncal de alguna barra y 48 son imprescindibles: corregir esos 48 da lo mismo que los 116.</li>
+<li>De las 668 correcciones, 116 cambian la troncal de alguna barra y 48 son imprescindibles: corregir esos 48 da lo mismo que los 116.</li>
 </ul>
 <aside>El ENT corregido es el mismo catastro ENT con un cambio: los tramos cuya reactancia difiere 15 % o más de CNE o de Infotécnica toman el valor sugerido por la validación previa. Si CNE e Infotécnica coinciden entre sí, se usa su promedio; si no coinciden, la más cercana al ENT; si solo una es confiable, esa. La R se toma de la misma fuente. Los tramos en paralelo se corrigen juntos, por eso se habla de 668 grupos (727 tramos). No hubo revisión manual tramo a tramo: sirve para medir cuánto pesan los datos. De los 668 grupos, 116 cambian la troncal de alguna barra y 48 son imprescindibles.</aside>
 </section>
@@ -449,14 +449,14 @@ escribe('ap-pendientes', f'''<section id="ap-pendientes">
 <li>Se comparan {es(N)}: las con resultado en las tres fuentes.</li>
 <li>{es(sin_pf)} sin PowerFactory, {es(sin_ent)} sin ENT ({es(sin_match)} no están en el ENT){"; " + es(otras) + " sin ENT corregido" if otras else ""}.</li>
 <li>{es(int((mwf > 0).sum()))} con MW: {es(mwf.sum())} MW ({pc(100 * mwf.sum() / MWTOT, 1)}). Mayor: {mayor.replace("_", " ").split()[0]}, {es(mwf.max())} MW.</li>
-<li>Las {es(PFF_N)} con PowerFactory sí se compararon con PN2604 (recomendada): {es(PFF_CH)} cambian, {es(PFF_MM)} MM$/mes.</li>
+<li>Las {es(PFF_N)} con PowerFactory sí se compararon con lo vigente (recomendada): {es(PFF_CH)} cambian, {es(PFF_MM)} MM$/mes.</li>
 </ul>
 </div>
 <div class="ap-col">
 <h3>Pendientes</h3>
 <ul class="lista-c">
 <li>Casi empates (menos de 5 % de margen): {pc(100 * (MPf < 5).mean())} con PowerFactory, {pc(100 * (MEn < 5).mean())} con ENT.</li>
-<li>{es(len(L50))} barras a más de 50 km de PN2604: {es(por_rev)} por revisar.</li>
+<li>{es(len(L50))} barras a más de 50 km de lo vigente: {es(por_rev)} por revisar.</li>
 <li>Interruptores: estado real o red toda cerrada, por decidir.</li>
 <li>Efecto por empresa: falta pasarlo por el Balance completo.</li>
 <li>Coordenadas con error en algunas barras.</li>
