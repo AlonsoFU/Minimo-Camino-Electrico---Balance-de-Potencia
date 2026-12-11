@@ -109,6 +109,11 @@
   }
  },
  "gana_actual_con_cne_en_trafo_rahue": "P.MONTT_______220",
+ "d_actual_con_cne_en_trafo_rahue": {
+  "Rahue": 89.93,
+  "P. Montt": 74.83,
+  "Melipulli": 74.9
+ },
  "x_cne_trafo_rahue": 120.965142,
  "pf_trafo_rahue_sin_referir": 75.65,
  "grilla": {

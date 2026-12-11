@@ -45,7 +45,7 @@ for m, (rf, an) in MET.items():
 V = pd.read_excel(f'{REPO}/revision/output/homologacion_clasificada.xlsx').set_index('nombre_ENT')
 x_cne = float(V.loc[TRAFO_RAHUE, 'X_CNE'])
 o = oper.copy(); o.loc[o.Nombre == TRAFO_RAHUE, 'X'] = x_cne
-_, gana_cne = distancias(o, False, None)
+d_cne, gana_cne = distancias(o, False, None)
 fuentes = {}
 for k, serie in TRAMOS.items():
     if len(serie) == 1 and isinstance(serie[0], str) and serie[0] in V.index:
@@ -66,7 +66,7 @@ grilla = {f: {m: R.loc[BARRA, f'{p} {c}'] for m, c in COL.items()} for f, p in
           [('ENT actual', 'ENT'), ('ENT corregido', 'ENT corregido'), ('PowerFactory', 'PF')]}
 E = pd.read_pickle(f'{DAT}/criterios_ev.pkl'); precio = dict(zip(E.PN2604, E.precio_PN2604))
 out = {'barra': BARRA, 'mw': round(float(R.loc[BARRA, 'MW iny+ret']), 3), 'vigente': R.loc[BARRA, 'PN2604'],
-       'distancias': dist, 'tramos': fuentes, 'gana_actual_con_cne_en_trafo_rahue': gana_cne, 'x_cne_trafo_rahue': x_cne,
+       'distancias': dist, 'tramos': fuentes, 'gana_actual_con_cne_en_trafo_rahue': gana_cne, 'd_actual_con_cne_en_trafo_rahue': d_cne, 'x_cne_trafo_rahue': x_cne,
        'pf_trafo_rahue_sin_referir': round(pf_rahue, 2), 'grilla': grilla,
        'precio': {k: precio[t] for k, t in TR.items()}}
 json.dump(out, open(f'{DAT}/caso_puerto_varas.json', 'w'), ensure_ascii=False, indent=1)
