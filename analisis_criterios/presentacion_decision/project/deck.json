@@ -16,6 +16,8 @@
     "portada",
     "problema",
     "opciones",
+    "caso",
+    "caso-datos",
     "distancia",
     "plata",
     "lados",
@@ -35,7 +37,7 @@
       "start": "portada"
     },
     "s2": {
-      "description": "Las opciones de método y de datos y, respecto de lo vigente: qué barras cambian de troncal, cuánto mueve eso y el efecto por empresa.",
+      "description": "Las opciones de método y de datos, un caso real (Puerto Varas) y, respecto de lo vigente: qué barras cambian de troncal, cuánto mueve eso y el efecto por empresa.",
       "start": "opciones"
     },
     "s3": {

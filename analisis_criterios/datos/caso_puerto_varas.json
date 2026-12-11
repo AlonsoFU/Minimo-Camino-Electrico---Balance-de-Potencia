@@ -1,0 +1,139 @@
+{
+ "barra": "P.VARAS_______013",
+ "mw": 37.286,
+ "vigente": "MELIPULLI_____220",
+ "distancias": {
+  "Actual": {
+   "d": {
+    "Rahue": 51.11,
+    "P. Montt": 74.83,
+    "Melipulli": 74.9
+   },
+   "gana": "RAHUE_________220"
+  },
+  "Referido": {
+   "d": {
+    "Rahue": 98.55,
+    "P. Montt": 83.44,
+    "Melipulli": 83.52
+   },
+   "gana": "P.MONTT_______220"
+  },
+  "Ref+TT": {
+   "d": {
+    "Rahue": 64.9,
+    "P. Montt": 37.6,
+    "Melipulli": 37.52
+   },
+   "gana": "MELIPULLI_____220"
+  },
+  "Ref+Sub": {
+   "d": {
+    "Rahue": 64.9,
+    "P. Montt": 37.6,
+    "Melipulli": 37.52
+   },
+   "gana": "MELIPULLI_____220"
+  }
+ },
+ "tramos": {
+  "rahue_pilauco": {
+   "X_ENT": 31.111,
+   "X_CNE": 120.965,
+   "X_Infotec": 124.194,
+   "valor_sugerido": null,
+   "clase": "SIN_REFERENCIA",
+   "X_ENT_eq": 31.111
+  },
+  "llanq_trafo": {
+   "X_ENT": 67.879,
+   "X_CNE": 67.879,
+   "X_Infotec": 71.815,
+   "valor_sugerido": 69.847,
+   "clase": "CORRECTO",
+   "X_ENT_eq": 67.879
+  },
+  "melip_trafo": {
+   "X_ENT": 236.02,
+   "X_CNE": 98.376,
+   "X_Infotec": 111.057,
+   "valor_sugerido": 104.716,
+   "clase": "DISCREPA_ENT_FUENTES_COINCIDEN",
+   "X_ENT_eq": 236.02
+  },
+  "llanq_pvaras": {
+   "X_ENT": 0.852,
+   "X_CNE": 1.704,
+   "X_Infotec": 8.009,
+   "valor_sugerido": 1.704,
+   "clase": "DISCREPA_PARCIAL_CNE",
+   "X_ENT_eq": 0.852
+  },
+  "pvaras_sangra": {
+   "X_ENT": 2.006,
+   "X_CNE": 3.771,
+   "X_Infotec": 4.011,
+   "valor_sugerido": 3.891,
+   "clase": "DISCREPA_ENT_FUENTES_COINCIDEN",
+   "X_ENT_eq": 2.006
+  },
+  "sangra_melip": {
+   "X_ENT": 1.371,
+   "X_CNE": 2.585,
+   "X_Infotec": 2.742,
+   "valor_sugerido": 2.664,
+   "clase": "DISCREPA_ENT_FUENTES_COINCIDEN",
+   "X_ENT_eq": 1.371
+  },
+  "llanq_pmontt": {
+   "X_ENT": 6.096,
+   "X_CNE": 2.452,
+   "X_Infotec": 1.157,
+   "valor_sugerido": 2.452,
+   "clase": "DISCREPA_PARCIAL_CNE",
+   "X_ENT_eq": 6.096
+  },
+  "pmontt_melip": {
+   "X_ENT": 0.078,
+   "X_CNE": 0.077,
+   "X_Infotec": 0.029,
+   "valor_sugerido": 0.077,
+   "clase": "CORRECTO_PARCIAL_CNE",
+   "X_ENT_eq": 0.078
+  },
+  "osorno_66": {
+   "X_ENT_eq": 19.146
+  },
+  "rahue_llanq_220": {
+   "X_ENT_eq": 21.203
+  }
+ },
+ "gana_actual_con_cne_en_trafo_rahue": "P.MONTT_______220",
+ "x_cne_trafo_rahue": 120.965142,
+ "pf_trafo_rahue_sin_referir": 75.65,
+ "grilla": {
+  "ENT actual": {
+   "Actual": "RAHUE_________220",
+   "Referido": "P.MONTT_______220",
+   "Ref+TT": "MELIPULLI_____220",
+   "Ref+Sub": "MELIPULLI_____220"
+  },
+  "ENT corregido": {
+   "Actual": "RAHUE_________220",
+   "Referido": "P.MONTT_______220",
+   "Ref+TT": "MELIPULLI_____220",
+   "Ref+Sub": "MELIPULLI_____220"
+  },
+  "PowerFactory": {
+   "Actual": "P.MONTT_______220",
+   "Referido": "P.MONTT_______220",
+   "Ref+TT": "MELIPULLI_____220",
+   "Ref+Sub": "MELIPULLI_____220"
+  }
+ },
+ "precio": {
+  "Rahue": 8657.57,
+  "P. Montt": 8452.18,
+  "Melipulli": 8452.18
+ }
+}

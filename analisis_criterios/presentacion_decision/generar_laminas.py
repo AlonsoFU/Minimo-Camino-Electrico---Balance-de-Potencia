@@ -402,6 +402,104 @@ escribe('ap-fuentes', f'''<section id="ap-fuentes" data-transition="fade">
 </section>
 ''')
 
+# ------------------------------------------------------------------ caso real: Puerto Varas (scripts/referido/caso_puerto_varas.py)
+import json  # noqa: E402
+CP = json.load(open(DATOS / 'caso_puerto_varas.json', encoding='utf-8'))
+TRN = {'RAHUE_________220': 'Rahue', 'P.MONTT_______220': 'P. Montt', 'MELIPULLI_____220': 'Melipulli'}
+TMP, D_, TV = CP['tramos'], CP['distancias'], TRN[CP['vigente']]
+gana = {m: TRN[v['gana']] for m, v in D_.items()}
+METS = [('Actual', '1', 'Actual'), ('Referido', '2', 'Referido'), ('Ref+TT', '3', 'Ref + trafo'), ('Ref+Sub', '4', 'Ref + subestación')]
+con = {t: ' y '.join(n for m, n, _ in METS if gana[m] == t) for t in TRN.values()}
+x1 = lambda k: es(TMP[k]['X_ENT_eq'], 1)
+x2 = lambda k: es(TMP[k]['X_ENT_eq'], 2)
+REFK = (220 / 66) ** 2
+# nodos del dibujo (host 1040×620): columnas 0 / 370 / 740, filas 0 / 180 / 360 / 540, caja 230×80
+NOD = [('Pilauco', '66 kV, en Osorno', 0, 0, ''), ('Llanquihue', '66 kV', 0, 180, ''), ('Puerto Varas', f'66 kV, {es(CP["mw"])} MW', 0, 360, ' pv'),
+       ('Sangra', '66 kV', 0, 540, ''), ('Melipulli', '66 kV', 370, 540, ''),
+       ('Rahue', f'troncal, gana con {con["Rahue"]}', 740, 0, ' tr'), ('Llanquihue', '220 kV', 740, 180, ''),
+       ('P. Montt', f'troncal, gana con {con["P. Montt"]}', 740, 360, ' tr'), ('Melipulli', f'troncal, gana con {con["Melipulli"]}', 740, 540, ' tr')]
+_nod = ''.join(f'<div class="nd{c}" style="left:{x}px; top:{y}px"><p class="nd-n">{n}</p><p class="nd-k">{k}</p></div>\n' for n, k, x, y, c in NOD)
+L66, L220, LTR = '#D9691E', '#16213A', '#6B7488'
+_lin = [(115, 80, 115, 180, L66, ''), (115, 260, 115, 360, L66, ''), (115, 440, 115, 540, L66, ''), (230, 580, 370, 580, L66, ''),
+        (855, 80, 855, 180, L220, ''), (855, 260, 855, 360, L220, ''), (855, 440, 855, 540, L220, ''),
+        (230, 40, 740, 40, LTR, ' stroke-dasharray="12 9"'), (230, 220, 740, 220, LTR, ' stroke-dasharray="12 9"'),
+        (600, 580, 740, 580, LTR, ' stroke-dasharray="12 9"')]
+_svg = ('<svg style="position:absolute; left:0; top:0" width="1040" height="620" viewBox="0 0 1040 620" aria-label="red de 66 y 220 kV entre Osorno y Puerto Montt">'
+        + ''.join(f'<line x1="{a}" y1="{b}" x2="{c}" y2="{d}" stroke="{col}" stroke-width="5" stroke-linecap="round"{ds}/>' for a, b, c, d, col, ds in _lin) + '</svg>\n')
+ED = [(127, 112, 236, f'{x1("osorno_66")} Ω, 5 tramos'), (127, 292, 150, f'{x2("llanq_pvaras")} Ω'), (127, 472, 150, f'{x2("pvaras_sangra")} Ω'),
+      (240, 538, 120, f'{x2("sangra_melip")} Ω', 1), (867, 112, 160, f'{x1("rahue_llanq_220")} Ω'), (867, 292, 160, f'{x1("llanq_pmontt")} Ω'),
+      (867, 472, 160, f'{x2("pmontt_melip")} Ω'), (385, 0, 210, f'trafo {x1("rahue_pilauco")} Ω', 1), (385, 180, 210, f'trafo {x1("llanq_trafo")} Ω', 1),
+      (604, 538, 130, f'trafo {es(TMP["melip_trafo"]["X_ENT_eq"], 0)} Ω', 1)]
+_ed = ''.join(f'<p class="ed{" edc" if c[1:] else ""}" style="left:{x}px; top:{y}px; width:{w}px">{c[0]}</p>\n' for x, y, w, *c in ED)
+def _fk(m, n, nom):
+    d = D_[m]['d']
+    celdas = ''.join(f'<p class="{"c-nf kw" if t == gana[m] else "c-n"}">{es(d[t], 1)}</p>' for t in TRN.values())
+    return f'<div class="fila-k"><p class="c-t"><b>{n}</b> {nom}</p>{celdas}</div>\n'
+_tk = ''.join(_fk(m, n, nom) for m, n, nom in METS)
+dprec = CP['precio']['Rahue'] - CP['precio'][TV]
+osorno_ref = (TMP['osorno_66']['X_ENT_eq'] + TMP['llanq_pvaras']['X_ENT_eq']) * REFK
+escribe('caso', f'''<section id="caso" data-transition="fade">
+<p class="eyebrow">CASO REAL</p>
+<h2>Puerto Varas: tres troncales distintas según el método</h2>
+<div class="caso-dos">
+<div class="caso-host">
+{_svg}{_nod}{_ed}</div>
+<div class="caso-der">
+<p class="mx-t">Distancia desde Puerto Varas, Ω (datos ENT)</p>
+<div class="cab-k"><p class="c-h">Método</p><p class="c-hn">Rahue</p><p class="c-hn">P. Montt</p><p class="c-hn">Melipulli</p></div>
+{_tk}<ul class="lista-k">
+<li><b>1:</b> sin referir, los ohm de 66 kV valen igual que los de 220. La línea a Osorno ({x1("osorno_66")} Ω) parece corta y gana Rahue.</li>
+<li><b>2:</b> referidos, los ohm de 66 kV valen {es(REFK, 1)} veces más: la ruta a Osorno pasa a {es(osorno_ref)} Ω. Gana P. Montt, por el trafo de Llanquihue.</li>
+<li><b>3 y 4:</b> el trafo que llega a Melipulli ({es(TMP["melip_trafo"]["X_ENT_eq"], 0)} Ω) cuenta 0. Gana Melipulli, la troncal vigente.</li>
+</ul>
+<div class="ley"><p class="l66">━ 66 kV</p><p class="l220">━ 220 kV</p><p class="ltr">┅ trafo, Ω en 220 kV</p></div>
+</div>
+</div>
+<p class="nota caso-nota">P. Montt y Melipulli tienen el mismo precio de nudo. Rahue cuesta {es(dprec)} $/kW-mes más: con el método 1, Puerto Varas movería {es(dprec * CP["mw"] / 1000, 1)} MM$/mes.</p>
+<aside>Un caso real para ver qué hace cada método. Puerto Varas ({es(CP["mw"])} MW) puede llegar a tres troncales: Rahue por la red de 66 kV hacia Osorno, P. Montt por el trafo de Llanquihue, o Melipulli por Sangra. Los valores del dibujo son la reactancia del ENT de cada tramo, en la tensión en que viene; los trafos ya vienen en ohm de 220 kV. El método actual suma esos ohm tal cual, así que los de 66 kV pesan once veces menos de lo que deberían y la línea larga a Osorno parece corta. Al referir todo a 220 kV esa línea pasa a {es(osorno_ref)} ohm y deja de ganar. Con trafo o subestación en cero, el trafo de {es(TMP["melip_trafo"]["X_ENT_eq"], 0)} ohm que llega a Melipulli deja de contar y Puerto Varas queda en Melipulli, que es lo vigente. P. Montt y Melipulli tienen el mismo precio, así que para la plata solo importa si queda en Rahue.</aside>
+</section>
+''')
+
+# ------------------------------------------------------------------ caso real: datos de entrada
+FUE = [('Trafo Rahue 220/66 (Pilauco)', 'rahue_pilauco', 1), ('Trafo Llanquihue 220/66', 'llanq_trafo', 1),
+       ('Trafo Melipulli 220/66', 'melip_trafo', 1), ('Línea Llanquihue – P. Varas 66 kV', 'llanq_pvaras', 2),
+       ('Línea P. Varas – Sangra 66 kV', 'pvaras_sangra', 2), ('Línea Sangra – Melipulli 66 kV', 'sangra_melip', 2),
+       ('Línea Llanquihue – P. Montt 220 kV', 'llanq_pmontt', 2)]
+def _fq(nom, k, d):
+    t = TMP[k]; cor = t['valor_sugerido'] if str(t['clase']).startswith('DISCREPA') else None
+    cel = lambda v: es(v, d) if v is not None else '—'
+    dest = ' dest' if k == 'rahue_pilauco' else ''
+    return (f'<div class="fila-q{dest}"><p class="c-t">{nom}</p><p class="c-n">{cel(t["X_ENT"])}</p><p class="c-n">{cel(t["X_CNE"])}</p>'
+            f'<p class="c-n">{cel(t["X_Infotec"])}</p><p class="c-n">{cel(cor) if cor is not None else "igual"}</p></div>\n')
+_tq = ''.join(_fq(*f) for f in FUE)
+def _fg(fuente):
+    g = CP['grilla'][fuente]
+    cel = ''.join(f'<p class="{"c-tf kw" if CP["precio"][TRN[g[m]]] != CP["precio"][TV] else "c-t"}">{TRN[g[m]]}</p>' for m, _, _ in METS)
+    return f'<div class="fila-g"><p class="c-t">{fuente}</p>{cel}</div>\n'
+_tg = ''.join(_fg(f) for f in CP['grilla'])
+escribe('caso-datos', f'''<section id="caso-datos" data-transition="fade">
+<p class="eyebrow">CASO REAL</p>
+<h2>Puerto Varas: qué dice cada fuente de datos</h2>
+<div class="caso-dos">
+<div class="caso-izq">
+<p class="mx-t">X de los tramos del dibujo, Ω (los trafos, en Ω de 220 kV)</p>
+<div class="cab-q"><p class="c-h">Tramo</p><p class="c-hn">ENT</p><p class="c-hn">CNE</p><p class="c-hn">Infotécnica</p><p class="c-hn">ENT corregido</p></div>
+{_tq}</div>
+<div class="caso-der2">
+<p class="mx-t">Troncal de Puerto Varas, por datos y método</p>
+<div class="cab-g"><p class="c-h">Datos</p>{"".join(f'<p class="c-h">{n}<br><span style="font-size:18px; font-weight:400; color:#6B7488">{c}</span></p>' for (_, n, _), c in zip(METS, ['Actual', 'Referido', 'Ref + trafo', 'Ref + sub.']))}</div>
+{_tg}<div class="fila-g tot"><p class="c-tf">Vigente</p><p class="c-tf" style="grid-column:span 4">{TV}</p></div>
+</div>
+</div>
+<ul class="lista-c">
+<li>Con el método actual decide el trafo de Rahue: el ENT dice {x1("rahue_pilauco")} Ω y CNE e Infotécnica cerca de {es(round(TMP["rahue_pilauco"]["X_CNE"], -1))}. Con el valor de CNE, Puerto Varas pasa a {TRN[CP["gana_actual_con_cne_en_trafo_rahue"]]}.</li>
+<li>El ENT corregido no lo cambia: la validación lo dejó sin referencia. En PowerFactory ese trafo suma {es(CP["pf_trafo_rahue_sin_referir"], 1)} Ω y ya no lleva a Rahue.</li>
+<li>Desde el método referido, las tres fuentes llegan a la misma troncal.</li>
+</ul>
+<aside>Los mismos tramos del dibujo, con la reactancia que da cada fuente. Los trafos van en ohm de 220 kV y las líneas en ohm de su propia tensión. La columna ENT corregido es el valor que toma cada tramo en esa opción: el valor sugerido de la validación cuando el ENT difiere 15 % o más; "igual" cuando no se corrige. El trafo de Rahue es el que decide con el método actual: con 31 ohm la red de 66 kV hacia Osorno gana; con el valor de CNE o Infotécnica (alrededor de 120) Puerto Varas pasa a P. Montt. La validación no lo corrigió porque no marcó ninguna fuente como confiable para ese trafo. En la tabla de la derecha, en naranjo las troncales con otro precio que la vigente. Desde el método referido el resultado ya no depende de la fuente de datos.</aside>
+</section>
+''')
+
 # ------------------------------------------------------------------ complementario: qué es el ENT corregido
 # Grupos y tramos corregidos: scripts/referido/dos_por_dos.py (bloques = tramos DISCREPA de
 # revision/output/homologacion_clasificada.xlsx con valor sugerido, paralelos juntos). 116 / 48: LOGICA.md §4.

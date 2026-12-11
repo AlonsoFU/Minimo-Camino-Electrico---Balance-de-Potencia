@@ -211,3 +211,39 @@ b { font-weight:600; }
 .cita-f { font-size:20px; color:#6B7488; }
 .cita + .lista-p { margin-top:20px; font-size:30px; }
 .cita + .lista-p li { margin-top:12px; margin-bottom:12px; }
+
+/* caso real: Puerto Varas */
+.caso-dos { display:flex; flex-direction:row; gap:56px; margin-top:28px; }
+.caso-host { position:relative; width:1040px; height:620px; }
+.caso-der { width:568px; display:flex; flex-direction:column; }
+.caso-izq { width:1000px; display:flex; flex-direction:column; }
+.caso-der2 { width:608px; display:flex; flex-direction:column; }
+.nd { position:absolute; width:230px; height:80px; box-sizing:border-box; border:2px solid #C9C1B1; background:#FFFDF8; border-radius:12px; display:flex; flex-direction:column; justify-content:center; padding:0 14px; }
+.nd-n { font-size:24px; font-weight:600; line-height:1.15; white-space:nowrap; color:#1B2437; }
+.nd-k { font-size:18px; line-height:1.25; white-space:nowrap; color:#6B7488; }
+.nd.tr { background:#16213A; border-color:#16213A; }
+.nd.tr .nd-n { color:#F6F3EC; }
+.nd.tr .nd-k { color:#B9C4D8; }
+.nd.pv { background:#FBE3CF; border-color:#D9691E; }
+.ed { position:absolute; height:30px; font-size:22px; font-weight:600; line-height:30px; white-space:nowrap; color:#1B2437; }
+.edc { text-align:center; }
+.cab-k, .fila-k { display:grid; grid-template-columns:230px 108px 115px 115px; align-items:center; }
+.cab-k { height:40px; border-bottom:2px solid #1B2437; }
+.fila-k { height:44px; border-bottom:1px solid #DDD6C8; }
+.cab-k p, .fila-k p, .cab-g p, .fila-g p { font-size:22px; }
+.kw { color:#B04A12; }
+.lista-k { font-size:24px; line-height:1.3; color:#1B2437; padding-left:30px; margin-top:18px; }
+.lista-k li { margin-top:8px; margin-bottom:8px; }
+.ley { display:flex; flex-direction:row; gap:28px; margin-top:10px; }
+.ley p { font-size:20px; font-weight:600; white-space:nowrap; }
+.l66 { color:#D9691E; }
+.l220 { color:#16213A; }
+.ltr { color:#6B7488; }
+.cab-q, .fila-q { display:grid; grid-template-columns:400px 120px 120px 170px 190px; align-items:center; }
+.cab-q { height:44px; border-bottom:2px solid #1B2437; }
+.fila-q { height:46px; border-bottom:1px solid #DDD6C8; }
+.fila-q.dest { background:#FBE3CF; }
+.cab-g, .fila-g { display:grid; grid-template-columns:176px 108px 108px 108px 108px; align-items:center; }
+.cab-g { height:64px; align-items:end; border-bottom:2px solid #1B2437; padding-bottom:4px; }
+.fila-g { height:46px; border-bottom:1px solid #DDD6C8; }
+.caso-nota { margin-top:20px; }
