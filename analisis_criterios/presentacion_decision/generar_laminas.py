@@ -423,12 +423,11 @@ pt = lambda c: (PX[c[0]], YT if c[1] == 'T' else YB)
 v1 = {k: t['X_ENT_eq'] for k, t in TMP.items()}
 v2 = {k: x * REFK if TRAM[k][2] == '66' else x for k, x in v1.items()}
 v3 = {**v2, 'rahue_pilauco': 0.0, 'melip_trafo': 0.0}
-v4 = {**v1, 'rahue_pilauco': CP['x_cne_trafo_rahue']}
 fx = lambda x: '0' if x == 0 else es(x, 2) if x < 1 else es(x, 1) if x < 100 else es(x)
 PAN = [('1 Actual', v1, D_['Actual']['d'], TRN[D_['Actual']['gana']]),
        ('2 Referido', v2, D_['Referido']['d'], TRN[D_['Referido']['gana']]),
-       ('3 y 4 Ref + trafo / subestación', v3, D_['Ref+TT']['d'], TRN[D_['Ref+TT']['gana']]),
-       ('1 Actual, con dato de CNE', v4, CP['d_actual_con_cne_en_trafo_rahue'], TRN[CP['gana_actual_con_cne_en_trafo_rahue']])]
+       ('3 Ref + trafo', v3, D_['Ref+TT']['d'], TRN[D_['Ref+TT']['gana']]),
+       ('4 Ref + subestación', v3, D_['Ref+Sub']['d'], TRN[D_['Ref+Sub']['gana']])]
 assert D_['Ref+Sub']['gana'] == D_['Ref+TT']['gana'] and D_['Ref+Sub']['d'] == D_['Ref+TT']['d']
 def panel(tit, v, d, gana):
     ruta = RUTA[gana]
@@ -471,7 +470,7 @@ escribe('caso', f'''<section id="caso" data-transition="fade">
 <div class="pans">
 {"".join(panel(*p) for p in PAN)}</div>
 <p class="nota pan-nota">Ω de cada tramo (ENT). Arriba 66 kV, abajo 220 kV; punteado: trafo. En naranjo, el camino más corto. Rahue cuesta {es(dprec)} $/kW-mes más que P. Montt y Melipulli: {es(dprec * CP["mw"] / 1000, 1)} MM$/mes para Puerto Varas ({es(CP["mw"])} MW).</p>
-<aside>La misma red cuatro veces: arriba la red de 66 kV de Osorno a Puerto Montt, abajo la de 220 kV, unidas por trafos (punteados). Los números son la reactancia del ENT de cada tramo, en ohm; los resaltados son los que cambia cada método. Con el método actual se suman tal cual: la ruta de 66 kV a Osorno suma poco y Puerto Varas queda en Rahue. Al referir a 220 kV, los ohm de 66 kV se multiplican por {es(REFK, 1)}: esa ruta pasa a más de 200 ohm y gana P. Montt, por el trafo de Llanquihue. Con trafo o subestación en cero, el trafo que llega a Melipulli deja de contar y gana Melipulli, que es lo vigente. El cuarto dibujo muestra el peso del dato: con el método actual, si el trafo de Rahue toma el valor de CNE ({es(CP["x_cne_trafo_rahue"], 1)} ohm en vez de {es(TMP["rahue_pilauco"]["X_ENT_eq"], 1)}; Infotécnica dice {es(TMP["rahue_pilauco"]["X_Infotec"], 1)}), Puerto Varas ya no queda en Rahue. La validación dejó ese trafo sin referencia, por eso el ENT corregido no lo cambia; en PowerFactory suma {es(CP["pf_trafo_rahue_sin_referir"], 1)} ohm y con el método actual da P. Montt. P. Montt y Melipulli tienen el mismo precio de nudo; para la plata solo importa si queda en Rahue.</aside>
+<aside>La misma red cuatro veces, una por método: arriba la red de 66 kV de Osorno a Puerto Montt, abajo la de 220 kV, unidas por trafos (punteados). Los números son la reactancia del ENT de cada tramo, en ohm; los resaltados son los que cambia cada método. Con el método actual se suman tal cual: la ruta de 66 kV a Osorno suma poco y Puerto Varas queda en Rahue. Al referir a 220 kV, los ohm de 66 kV se multiplican por {es(REFK, 1)}: esa ruta pasa a más de 200 ohm y gana P. Montt, por el trafo de Llanquihue. Con trafo o subestación en cero, el trafo que llega a Melipulli deja de contar y gana Melipulli, que es lo vigente; en este caso los métodos 3 y 4 dan lo mismo. P. Montt y Melipulli tienen el mismo precio de nudo; para la plata solo importa si queda en Rahue.</aside>
 </section>
 ''')
 
