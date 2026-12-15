@@ -229,3 +229,17 @@ b { font-weight:600; }
 .pe.c { font-weight:700; color:#1B2437; }
 .pn.izq { text-align:left; }
 .pan-nota { margin-top:22px; font-size:22px; }
+
+/* versión resumida: tablas con menos columnas (RESUMIDA=1 en generar_laminas.py) */
+.fila-p2, .cab-p2 { display:grid; grid-template-columns:215px 235px 360px 440px 190px 224px; align-items:center; }
+.fila-dr, .cab-dr { display:grid; grid-template-columns:215px 235px 400px 520px 294px; align-items:center; }
+.fila-l2, .cab-l2 { display:grid; grid-template-columns:215px 235px 404px 404px 406px; align-items:center; }
+.fila-e2, .cab-e2 { display:grid; grid-template-columns:215px 235px 560px 654px; align-items:center; }
+.fila-p2, .fila-dr, .fila-l2, .fila-e2 { height:42px; border-bottom:1px solid #DDD6C8; }
+.cab-p2, .cab-dr, .cab-l2, .cab-e2 { height:64px; align-items:end; padding-bottom:4px; border-bottom:2px solid #1B2437; }
+.cab-p2 p, .cab-dr p, .cab-l2 p, .cab-e2 p { line-height:1.15; }
+.grp-p2, .grp-e2 { display:grid; grid-template-columns:450px 1214px; align-items:end; margin-bottom:6px; }
+.grp-dr { display:grid; grid-template-columns:450px 920px 294px; align-items:end; margin-bottom:6px; }
+.grp-l2 { display:grid; grid-template-columns:450px 404px 404px 406px; align-items:end; margin-bottom:6px; }
+.fila-l2 .c-nf { padding-right:40px; }
+section.compl { padding-top:88px; }   /* la eyebrow agregada no debe empujar la tabla fuera de la lámina */

@@ -1,7 +1,9 @@
 """Genera las láminas con cifras de la presentación de decisión, todas desde los datos vigentes (nada escrito a mano):
 datos/resultados_por_barra.csv, el Balance (hojas 03 y 05), márgenes, pf_vs_ent, efecto_por_empresa y la lista ≥50 km.
 Correr DESPUÉS de scripts/recalcular_todo.sh.   Uso: python3 generar_laminas.py <carpeta project/slides del deck>
-Las opciones se comparan con X; las filas se ordenan de menor a mayor plata movida respecto de PN2604."""
+Las opciones se comparan con X; las filas se ordenan de menor a mayor plata movida respecto de PN2604.
+Con RESUMIDA=1 genera la versión resumida (menos columnas; generación/retiros y empresas pasan a complementario)."""
+import os
 import re
 import math
 import sys
@@ -17,6 +19,8 @@ from config import BALANCE_XLSM, DATOS, INSUMOS, balance_mes   # noqa: E402
 warnings.filterwarnings('ignore')
 SAL = Path(sys.argv[1]) if len(sys.argv) > 1 else AQUI / 'slides'
 SAL.mkdir(parents=True, exist_ok=True)
+RES = os.environ.get('RESUMIDA') == '1'
+COMPL = {'lados', 'ap-empresas-met', 'ap-empresas', 'precios'}   # en la resumida van al material complementario
 bf, FIJ, MES = balance_mes()   # hoja 05: filas vigentes en el mes del balance; fijación de ese mes (hoja 01)
 REC = 'PF Ref+Sub X'          # opción recomendada
 HOY = 'ENT Actual'            # cálculo actual con el ENT
@@ -108,6 +112,8 @@ def escribe(nombre, html):
     html = re.sub(r'<p class="([^"]+)">((?:(?!</p>).)*?)<br><span style="[^"]*">([^<]*)</span></p>',
                   r'<div class="\1 hx"><p>\2</p><p class="u">\3</p></div>', html)
     html = re.sub(r'<span style="[^"]*">([^<]*)</span>', r'\1', html)
+    if RES and nombre in COMPL and 'class="eyebrow"' not in html:
+        html = re.sub(r'<section ([^>]*)>\n', r'<section class="compl" \1>\n<p class="eyebrow">MATERIAL COMPLEMENTARIO</p>\n', html, count=1)
     (SAL / f'{nombre}.html').write_text(html, encoding='utf-8'); print('→', nombre)
 
 
@@ -125,7 +131,31 @@ for c in ORDEN:
     r = M.loc[c]; ct, cn, rc = clases(c)
     filas.append(f'<div class="fila{rc}">\n<p class="{ct}">{NOM[c][0]}</p><p class="{ct}">{NOM[c][1]}</p>\n{barra_izq(r.baja, e1)}\n{barra_der(r.sube, e1)}\n'
                  f'<p class="{cn}">{con_signo(r.baja + r.sube)}</p><p class="{cn}">{es(r["abs"])}</p><p class="{cn}">{pc(100 * r["abs"] / TOT, 2)}</p>\n</div>')
-escribe('plata', f'''<section id="plata" data-transition="fade">
+if RES:
+    filas = [f'<div class="fila-p2 tot">\n<p class="c-tf">Total comparado</p><p class="c-tf">{es(N)} barras</p><div class="z-b"></div><div class="z-s"></div><p></p><p></p>\n</div>']
+    for c in ORDEN:
+        r = M.loc[c]; ct, cn, rc = clases(c)
+        filas.append(f'<div class="fila-p2{rc}">\n<p class="{ct}">{NOM[c][0]}</p><p class="{ct}">{NOM[c][1]}</p>\n{barra_izq(r.baja, e1)}\n{barra_der(r.sube, e1)}\n'
+                     f'<p class="{cn}">{con_signo(r.baja + r.sube)}</p><p class="{cn}">{es(r["abs"])}</p>\n</div>')
+    escribe('plata', f'''<section id="plata" data-transition="fade">
+<h2>Impacto económico: cuánto mueve cada opción</h2>
+<div class="chart">
+<div class="grp-p2">
+<div></div><p class="g-tr">MM$/mes = MW × cambio de precio de nudo</p>
+</div>
+<div class="cab-p2">
+<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hb">← Baja el precio<br><span style="font-size:18px; font-weight:400; color:#6B7488">MM$</span></p><p class="c-hs">Sube el precio →<br><span style="font-size:18px; font-weight:400; color:#6B7488">MM$</span></p><p class="c-hn">Suma<br><span style="font-size:18px; font-weight:400; color:#6B7488">con signo, MM$</span></p><p class="c-hn">Total abs.<br><span style="font-size:18px; font-weight:400; color:#6B7488">sin signo, MM$</span></p>
+</div>
+{chr(10).join(filas)}
+</div>
+<div class="pie-chart">
+<p class="nota">Total abs. = generación + retiros. MW de octubre 2026; se comparan {es(N)} de {es(NTOT)} barras, {pc(COB)} de los MW.</p>
+</div>
+<aside>Cada fila es una combinación de datos y método. Azul a la izquierda: plata de barras cuyo precio baja. Naranjo a la derecha: plata de barras cuyo precio sube. Suma: con signo; Total abs.: sin signo. La potencia valorizada de las barras comparadas es de unos {es(TOT / 1000)} mil millones al mes; el cálculo actual con el ENT mueve {es(hoy["abs"])} millones ({pc(100 * hoy["abs"] / TOT, 2)}) y la opción recomendada {es(rec["abs"])} ({pc(100 * rec["abs"] / TOT, 2)}). Se comparan {es(N)} de las {es(NTOT)} barras del Balance, con {pc(COB)} de los MW. La separación entre generación y retiros y el efecto por empresa están en el material complementario.</aside>
+</section>
+''')
+else:
+  escribe('plata', f'''<section id="plata" data-transition="fade">
 <h2>Impacto económico: cuánto mueve cada opción</h2>
 <div class="chart">
 <div class="grp-p">
@@ -160,7 +190,30 @@ for c in ORDEN:
     filas.append(f'<div class="fila-l{rc}">\n<p class="{ct}">{NOM[c][0]}</p><p class="{ct}">{NOM[c][1]}</p>'
                  f'<p class="{cn}">{es(cambian(c, iny))}</p><p class="{cn}">{es(r["iny+"] - r["iny-"])}</p><p class="c-n">{es(-r["iny-"])} / {es(r["iny+"])}</p>{neto(r["iny"])}'
                  f'<p class="{cn}">{es(cambian(c, ret))}</p><p class="{cn}">{es(r["ret+"] - r["ret-"])}</p><p class="c-n">{es(-r["ret-"])} / {es(r["ret+"])}</p>{neto(r["ret"])}{neto(r["iny"] + r["ret"])}\n</div>')
-escribe('lados', f"""<section id="lados" data-transition="fade">
+if RES:
+    filas = [f'<div class="fila-l2 tot">\n<p class="c-tf">Total comparado</p><p class="c-tf">{es(N)} barras</p>\n</div>']
+    for c in ORDEN:
+        r = M.loc[c]; ct, cn, rc = clases(c)
+        filas.append(f'<div class="fila-l2{rc}">\n<p class="{ct}">{NOM[c][0]}</p><p class="{ct}">{NOM[c][1]}</p>{neto(r["iny"])}{neto(r["ret"])}{neto(r["iny"] + r["ret"])}\n</div>')
+    escribe('lados', f"""<section id="lados" data-transition="fade">
+<h2>Impacto económico: generación y retiros</h2>
+<div class="chart">
+<div class="grp-l2">
+<div></div><p class="g-pn">Generación: lo que recibe</p><p class="g-pn">Retiros: lo que pagan</p><p class="g-tr">Gen. + retiros</p>
+</div>
+<div class="cab-l2">
+<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hd">Neto<br><span style="font-size:18px; font-weight:400; color:#6B7488">con signo, MM$</span></p><p class="c-hd">Neto<br><span style="font-size:18px; font-weight:400; color:#6B7488">con signo, MM$</span></p><p class="c-hd">Neto<br><span style="font-size:18px; font-weight:400; color:#6B7488">con signo, MM$</span></p>
+</div>
+{chr(10).join(filas)}
+</div>
+<div class="pie-chart">
+<p class="nota">MM$/mes. Neto = más − menos; naranjo: el precio sube, azul: baja.</p>
+</div>
+<aside>La plata de la lámina de impacto económico, separada por lado. Si el precio de nudo de una barra sube, la generación de esa barra recibe más y los retiros pagan más; si baja, al revés. Generación + retiros = la suma con signo de esa lámina. Con la opción recomendada la generación {"recibe" if rec["iny"] > 0 else "deja de recibir"} {es(abs(rec["iny"]))} millones {"más" if rec["iny"] > 0 else ""} y los retiros pagan {es(abs(rec["ret"]))} millones {"menos" if rec["ret"] < 0 else "más"}. Con el cálculo actual y el ENT la generación {"recibe" if hoy["iny"] > 0 else "deja de recibir"} {es(abs(hoy["iny"]))} millones {"más" if hoy["iny"] > 0 else ""} y los retiros pagan {es(abs(hoy["ret"]))} millones {"menos" if hoy["ret"] < 0 else "más"}. Los netos de los dos lados no se compensan porque se valoriza la misma potencia a otro precio; no es un balance cerrado. {BAL}.</aside>
+</section>
+""")
+else:
+  escribe('lados', f"""<section id="lados" data-transition="fade">
 <h2>Impacto económico: generación y retiros</h2>
 <div class="chart">
 <div class="grp-l">
@@ -213,7 +266,28 @@ for c in ORDEN:
     r = M.loc[c]; ct, cn, rc = clases(c)
     filas.append(f'<div class="fila-d{rc}">\n<p class="{ct}">{NOM[c][0]}</p><p class="{ct}">{NOM[c][1]}</p>\n{barra_izq(r.cerca, e5, es(r.cerca))}\n{barra_der(r.lejos, e5, es(r.lejos))}\n'
                  f'<p class="c-m">{es(r.c50)} / {es(r.l50)}</p>\n<p class="{cn} c-dn">{es(r.distintas)} · {pc(100 * r.distintas / N)} · {es(r.dist_mw)}</p>\n{k(r.k100)}\n</div>')
-escribe('distancia', f'''<section id="distancia" data-transition="fade">
+if RES:
+    filas = [f'<div class="fila-dr tot">\n<p class="c-tf">Total comparado</p><p class="c-tf">{es(N)} barras</p><div></div><div></div><p class="c-k"></p>\n</div>',
+             f'<div class="fila-dr">\n<p class="c-t">Vigente</p><p class="c-t">—</p>\n<div class="z-b"></div>\n<div class="z-s"></div>\n{k(K100_PN)}\n</div>']
+    for c in ORDEN:
+        r = M.loc[c]; ct, cn, rc = clases(c)
+        filas.append(f'<div class="fila-dr{rc}">\n<p class="{ct}">{NOM[c][0]}</p><p class="{ct}">{NOM[c][1]}</p>\n{barra_izq(r.cerca, e5, es(r.cerca))}\n{barra_der(r.lejos, e5, es(r.lejos))}\n{k(r.k100)}\n</div>')
+    escribe('distancia', f'''<section id="distancia" data-transition="fade">
+<h2>Distancia: qué tan lejos queda la troncal</h2>
+<div class="chart">
+<div class="grp-dr">
+<div></div><p class="g-pn">Respecto de lo vigente: barras que cambian</p><p class="g-tr">Respecto de su troncal</p>
+</div>
+<div class="cab-dr">
+<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hb">← Más cerca<br><span style="font-size:18px; font-weight:400; color:#6B7488">barras</span></p><p class="c-hs">Más lejos →<br><span style="font-size:18px; font-weight:400; color:#6B7488">barras</span></p><p class="c-hk">A más de 100 km<br><span style="font-size:18px; font-weight:400; color:#6B7488">barras / %</span></p>
+</div>
+{chr(10).join(filas)}
+</div>
+<aside>Respecto de lo vigente (PN2604): las barras azules y naranjas son las que quedan con la troncal más cerca o más lejos que hoy; entre las dos suman todas las barras que cambian. A la derecha, una medida aparte: cuántas barras quedan a más de 100 km de la troncal que les toca, sin comparar con nadie; la asignación vigente ya tiene {es(K100_PN)}. El método actual con el ENT cambia {es(hoy.distintas)} barras ({pc(100 * hoy.distintas / N)}) y aleja {es(hoy.lejos)}, {es(hoy.l50)} por más de 50 km. La opción recomendada cambia {es(rec.distintas)} ({pc(100 * rec.distintas / N)}), acerca {es(rec.cerca)} y aleja {es(rec.lejos)}; solo {es(rec.c50)} y {es(rec.l50)} superan los 50 km.</aside>
+</section>
+''')
+else:
+  escribe('distancia', f'''<section id="distancia" data-transition="fade">
 <h2>Distancia: qué tan lejos queda la troncal</h2>
 <div class="chart">
 <div class="grp">
@@ -339,7 +413,31 @@ for c in ORDEN:
     filas.append(f'<div class="fila-em{rc}">\n<p class="{ct}">{NOM[c][0]}</p><p class="{ct}">{NOM[c][1]}</p>\n{barra_izq(r[pe_], e9, f"{es(r[ce])} · {sg(r[pe_])}")}\n'
                  f'{barra_der(r[pm], e9, f"{es(r[cm])} · {sg(r[pm])}")}\n<p class="{cn}">{es(r[cp])}</p>\n</div>')
 rr, rh = RE.loc[REC], RE.loc[HOY]
-escribe('ap-empresas-met', f"""<section id="ap-empresas-met" data-transition="fade">
+if RES:
+    filas = [f'<div class="fila-e2 tot">\n<p class="c-tf">Total comparado</p><p class="c-tf">{es(NE)} empresas</p>\n</div>']
+    for c in ORDEN:
+        r = RE.loc[c]; ct, cn, rc = clases(c)
+        filas.append(f'<div class="fila-e2{rc}">\n<p class="{ct}">{NOM[c][0]}</p><p class="{ct}">{NOM[c][1]}</p>\n{barra_izq(r[pe_], e9, f"{es(r[ce])} · {sg(r[pe_])}")}\n'
+                     f'{barra_der(r[pm], e9, f"{es(r[cm])} · {sg(r[pm])}")}\n</div>')
+    escribe('ap-empresas-met', f"""<section id="ap-empresas-met" data-transition="fade">
+<h2>Empresas: cambio de ingreso neto con cada opción</h2>
+<div class="chart">
+<div class="grp-e2">
+<div></div><p class="g-tr">Empresas que cambian más de 0,5 MM$/mes</p>
+</div>
+<div class="cab-e2">
+<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hb">← Baja<br><span style="font-size:18px; font-weight:400; color:#6B7488">empresas / MM$/mes</span></p><p class="c-hs">Sube →<br><span style="font-size:18px; font-weight:400; color:#6B7488">empresas / MM$/mes</span></p>
+</div>
+{chr(10).join(filas)}
+</div>
+<div class="pie-chart">
+<p class="nota">Estimación: MW × cambio de precio de nudo, sin reliquidación del Balance.</p>
+</div>
+<aside>Por cada opción, cuántas empresas quedan mejor y cuántas peor que con la asignación vigente, contando solo las que cambian más de medio millón de pesos al mes. En cada barra van dos cifras: el número de empresas y la plata que suma ese grupo en millones de pesos al mes; el largo de la barra es la plata. Con la opción recomendada mejoran {es(rr[cm])} empresas ({sg(rr[pm])} millones al mes) y empeoran {es(rr[ce])} ({sg(rr[pe_])}). Con el cálculo actual y el ENT mejoran {es(rh[cm])} y empeoran {es(rh[ce])}. {BAL}.</aside>
+</section>
+""")
+else:
+  escribe('ap-empresas-met', f"""<section id="ap-empresas-met" data-transition="fade">
 <h2>Empresas: cambio de ingreso neto con cada opción</h2>
 <div class="chart">
 <div class="grp-em">

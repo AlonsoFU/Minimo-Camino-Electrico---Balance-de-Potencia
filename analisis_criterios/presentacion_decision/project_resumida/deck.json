@@ -1,0 +1,63 @@
+{
+  "v": 5,
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-12-15T15:24:51Z"
+  },
+  "lists": "css",
+  "format": {
+    "v": 1,
+    "shared": [
+      "project/deck.css"
+    ]
+  },
+  "title": "Mínimo camino eléctrico: qué decidir (resumida)",
+  "order": [
+    "portada",
+    "problema",
+    "opciones",
+    "caso",
+    "caso-ch",
+    "distancia",
+    "plata",
+    "decision",
+    "lados",
+    "ap-empresas-met",
+    "ap-empresas",
+    "precios",
+    "ap-fuentes",
+    "ap-corregido",
+    "lectura",
+    "ap-pendientes"
+  ],
+  "cover": "portada",
+  "sections": {
+    "s1": {
+      "description": "El problema: la norma no dice cómo calcular la distancia eléctrica, y el método y los datos actuales tienen fallas.",
+      "start": "portada"
+    },
+    "s2": {
+      "description": "Las opciones de método y de datos, dos casos reales (Puerto Varas y Chacahuín) y, respecto de lo vigente: qué barras cambian de troncal y cuánto mueve eso.",
+      "start": "opciones"
+    },
+    "s3": {
+      "description": "La recomendación y lo que hay que decidir.",
+      "start": "decision"
+    },
+    "s4": {
+      "description": "Material complementario: generación y retiros, efecto por empresa, precio de nudo, PowerFactory vs ENT, ENT corregido, qué mueve más y qué falta.",
+      "start": "lados"
+    }
+  },
+  "faces": {
+    "space-grotesk": {
+      "family": "Space Grotesk",
+      "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap"
+    },
+    "inter": {
+      "family": "Inter",
+      "href": "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600&display=swap"
+    }
+  },
+  "designSystems": []
+}
