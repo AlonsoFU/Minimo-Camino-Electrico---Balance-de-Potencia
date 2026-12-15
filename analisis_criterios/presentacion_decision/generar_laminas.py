@@ -425,10 +425,10 @@ v2 = {k: x * REFK if TRAM[k][2] == '66' else x for k, x in v1.items()}
 v3 = {**v2, 'rahue_pilauco': 0.0, 'melip_trafo': 0.0}
 v4 = {**v1, 'rahue_pilauco': CP['x_cne_trafo_rahue']}
 fx = lambda x: '0' if x == 0 else es(x, 2) if x < 1 else es(x, 1) if x < 100 else es(x)
-PAN = [('1 Actual: suma los ohm tal como vienen', v1, D_['Actual']['d'], TRN[D_['Actual']['gana']]),
-       ('2 Referido: los ohm de 66 kV, × ' + es(REFK, 1), v2, D_['Referido']['d'], TRN[D_['Referido']['gana']]),
-       ('3 y 4 Ref + trafo / sub.: el trafo a la troncal, 0', v3, D_['Ref+TT']['d'], TRN[D_['Ref+TT']['gana']]),
-       (f'1 Actual, con el trafo de Rahue de CNE ({es(CP["x_cne_trafo_rahue"])} Ω)', v4, CP['d_actual_con_cne_en_trafo_rahue'], TRN[CP['gana_actual_con_cne_en_trafo_rahue']])]
+PAN = [('1 Actual', v1, D_['Actual']['d'], TRN[D_['Actual']['gana']]),
+       ('2 Referido', v2, D_['Referido']['d'], TRN[D_['Referido']['gana']]),
+       ('3 y 4 Ref + trafo / subestación', v3, D_['Ref+TT']['d'], TRN[D_['Ref+TT']['gana']]),
+       ('1 Actual, con dato de CNE', v4, CP['d_actual_con_cne_en_trafo_rahue'], TRN[CP['gana_actual_con_cne_en_trafo_rahue']])]
 assert D_['Ref+Sub']['gana'] == D_['Ref+TT']['gana'] and D_['Ref+Sub']['d'] == D_['Ref+TT']['d']
 def panel(tit, v, d, gana):
     ruta = RUTA[gana]
@@ -446,7 +446,7 @@ def panel(tit, v, d, gana):
     ln.append(f'<circle cx="{PX[dict(ARR)["Puerto Varas"]]}" cy="{YT}" r="14" fill="#D9691E" stroke="#16213A" stroke-width="3"/>')
     svg = (f'<svg style="position:absolute; left:0; top:0" width="812" height="286" viewBox="0 0 812 286" '
            f'aria-label="camino más corto desde Puerto Varas: {gana}">' + ''.join(ln) + '</svg>\n')
-    ps = [f'<p class="pt-t">{tit} <span class="pt-g">→ {gana}</span></p>']
+    ps = [f'<p class="pt-t">{tit}</p>']
     ps += [f'<p class="pn{" pv" if n == "Puerto Varas" else ""}" style="left:{PX[c] - 80}px; top:44px">{n}</p>' for n, c in ARR]
     for n, c in ABA.items():
         if n in TRN.values():
