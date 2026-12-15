@@ -488,7 +488,7 @@ CTR = {'src': ((2, '13'), (2, '66'), 'tr'), 'itahue_sf66': ((0, '66'), (1, '66')
        'maule_ancoa220': ((3, '220'), (4, '220'), 'l')}
 # dónde va el valor de cada tramo: (left, top, alineación)
 CET = {'src': (416, 64, ''), 'itahue_sf66': (117, 66, ' ce'), 'norte66': (280, 66, ' ce'), 'sur66': (524, 66, ' ce'),
-       'sf_cand': (90, 140, ''), 'it_66_154': (253, 110, ''), 'it_154_220': (253, 170, ''), 'parral_tr': (740, 110, ' an'),
+       'sf_cand': (90, 140, ''), 'it_66_154': (253, 110, ''), 'it_154_220': (253, 170, ''), 'parral_tr': (740, 110, ''),
        'maule_itahue154': (361, 126, ' ce'), 'parral_maule154': (605, 126, ' ce'), 'maule_tr': (469, 170, ' der'),
        'maule_itahue220': (361, 182, ' ce'), 'maule_ancoa220': (605, 182, ' ce')}
 CRUTA = {'Candelaria': ['src', 'norte66', 'itahue_sf66', 'sf_cand'], 'Itahue': ['src', 'norte66', 'it_66_154', 'it_154_220'],
@@ -511,6 +511,12 @@ def panel_ch(tit, m):
     ln.append(f'<path d="{" ".join(circ(*pt_(c), 10) for c in CBL)}" fill="#FFFDF8" stroke="#4B556B" stroke-width="3"/>')
     ln.append(f'<path d="{" ".join(f"M {PX[c] - 12} {CY["220"] - 12} h 24 v 24 h -24 Z" for c in CTRONC.values())}" fill="#16213A"/>')
     ln.append(f'<circle cx="{PX[2]}" cy="{CY["13"]}" r="14" fill="#D9691E" stroke="#16213A" stroke-width="3"/>')
+    # Ω de cada tramo como texto del SVG: el visor admite a lo más 24 hijos posicionados por div
+    for k, (x, y, al) in CET.items():
+        c_ = abs(v[k] - v1[k]) > 1e-9
+        xa, anc = {' ce': (x + 45, 'middle'), ' der': (x + 90, 'end')}.get(al, (x, 'start'))
+        ln.append(f'<text x="{xa}" y="{y + 19}" text-anchor="{anc}" font-family="Inter, Arial, sans-serif" font-size="20" '
+                  f'font-weight="{700 if c_ else 400}" fill="{"#1B2437" if c_ else "#4B556B"}">{fx(v[k])}</text>')
     svg = (f'<svg style="position:absolute; left:0; top:0" width="812" height="286" viewBox="0 0 812 286" '
            f'aria-label="camino más corto desde Chacahuín: {gana}">' + ''.join(ln) + '</svg>\n')
     ps = [f'<p class="pt-t">{tit}</p>', f'<p class="pn pv izq" style="left:{PX[2] + 22}px; top:33px">Chacahuín</p>']
@@ -520,11 +526,7 @@ def panel_ch(tit, m):
         w = ' w' if n == gana else ''
         ps.append(f'<p class="pn tr{w}" style="left:{PX[c] - 80}px; top:228px">{n}</p>')
         ps.append(f'<p class="pdx{w}" style="left:{PX[c] - 80}px; top:254px">{es(d[n], 1)} Ω</p>')
-    pe = []
-    for k, (x, y, al) in CET.items():
-        cam = ' c' if abs(v[k] - v1[k]) > 1e-9 else ''
-        pe.append(f'<p class="pe{al}{cam}" style="left:{x}px; top:{y}px">{fx(v[k])}</p>')
-    return (f'<div class="pan">\n{svg}' + '\n'.join(ps) + '\n<div class="pan-e">\n' + '\n'.join(pe) + '\n</div>\n</div>\n')
+    return f'<div class="pan">\n{svg}' + '\n'.join(ps) + '\n</div>\n'
 CPAN = [('1 Actual', 'Actual'), ('2 Referido', 'Referido'), ('3 Ref + trafo', 'Ref+TT'), ('4 Ref + subestación', 'Ref+Sub')]
 assert CM['Ref+TT']['gana'] != CM['Ref+Sub']['gana']
 _pc = CH['precio']
