@@ -424,10 +424,10 @@ v1 = {k: t['X_ENT_eq'] for k, t in TMP.items()}
 v2 = {k: x * REFK if TRAM[k][2] == '66' else x for k, x in v1.items()}
 v3 = {**v2, 'rahue_pilauco': 0.0, 'melip_trafo': 0.0}
 fx = lambda x: '0' if x == 0 else es(x, 2) if x < 1 else es(x, 1) if x < 100 else es(x)
-PAN = [('1 Actual', v1, D_['Actual']['d'], TRN[D_['Actual']['gana']]),
+PAN = [('1 Actual, sin referir', v1, D_['Actual']['d'], TRN[D_['Actual']['gana']]),
        ('2 Referido', v2, D_['Referido']['d'], TRN[D_['Referido']['gana']]),
-       ('3 Ref + trafo', v3, D_['Ref+TT']['d'], TRN[D_['Ref+TT']['gana']]),
-       ('4 Ref + subestación', v3, D_['Ref+Sub']['d'], TRN[D_['Ref+Sub']['gana']])]
+       ('3 Referido + trafo', v3, D_['Ref+TT']['d'], TRN[D_['Ref+TT']['gana']]),
+       ('4 Referido + subestación', v3, D_['Ref+Sub']['d'], TRN[D_['Ref+Sub']['gana']])]
 assert D_['Ref+Sub']['gana'] == D_['Ref+TT']['gana'] and D_['Ref+Sub']['d'] == D_['Ref+TT']['d']
 def panel(tit, v, d, gana):
     ruta = RUTA[gana]
@@ -466,7 +466,7 @@ def panel(tit, v, d, gana):
 dprec = CP['precio']['Rahue'] - CP['precio'][TV]
 escribe('caso', f'''<section id="caso" data-transition="fade">
 <p class="eyebrow">CASO REAL</p>
-<h2>Puerto Varas: el camino más corto cambia con el método</h2>
+<h2>Puerto Varas 13 kV: troncal asignada con cada método</h2>
 <div class="pans">
 {"".join(panel(*p) for p in PAN)}</div>
 <p class="nota pan-nota">Ω de cada tramo (ENT). Arriba 66 kV, abajo 220 kV; punteado: trafo. En naranjo, el camino más corto. Rahue cuesta {es(dprec)} $/kW-mes más que P. Montt y Melipulli: {es(dprec * CP["mw"] / 1000, 1)} MM$/mes para Puerto Varas ({es(CP["mw"])} MW).</p>
@@ -527,16 +527,16 @@ def panel_ch(tit, m):
         ps.append(f'<p class="pn tr{w}" style="left:{PX[c] - 80}px; top:228px">{n}</p>')
         ps.append(f'<p class="pdx{w}" style="left:{PX[c] - 80}px; top:254px">{es(d[n], 1)} Ω</p>')
     return f'<div class="pan">\n{svg}' + '\n'.join(ps) + '\n</div>\n'
-CPAN = [('1 Actual', 'Actual'), ('2 Referido', 'Referido'), ('3 Ref + trafo', 'Ref+TT'), ('4 Ref + subestación', 'Ref+Sub')]
+CPAN = [('1 Actual, sin referir', 'Actual'), ('2 Referido', 'Referido'), ('3 Referido + trafo', 'Ref+TT'), ('4 Referido + subestación', 'Ref+Sub')]
 assert CM['Ref+TT']['gana'] != CM['Ref+Sub']['gana']
 _pc = CH['precio']
 escribe('caso-ch', f'''<section id="caso-ch" data-transition="fade">
 <p class="eyebrow">CASO REAL</p>
-<h2>Chacahuín: aquí trafo y subestación no dan lo mismo</h2>
+<h2>Chacahuín 13 kV: troncal asignada con cada método</h2>
 <div class="pans">
 {"".join(panel_ch(*p) for p in CPAN)}</div>
 <p class="nota pan-nota">Ω de cada tramo (ENT). De arriba abajo: 13, 66, 154 y 220 kV; punteado: trafo. En naranjo, el camino más corto. Precio de nudo: Candelaria {es(_pc["Candelaria"])}, Itahue {es(_pc["Itahue"])} y Ancoa {es(_pc["Ancoa"])} $/kW-mes; Chacahuín: {es(CH["mw"])} MW.</p>
-<aside>La misma red cuatro veces, una por método: Chacahuín en 13 kV, colgando de la red de 66 kV de Linares, que sube a 154 y 220 kV por Itahue (norte), San Fernando y Parral (sur). Los números son la reactancia del ENT de cada tramo, en ohm; los resaltados son los que cambia cada método. Con el método actual, la ruta larga de 66 kV hasta San Fernando suma poco y Chacahuín queda en Candelaria. Al referir a 220 kV, los ohm de 66 kV se multiplican por {es(REFK, 1)} y conviene subir pronto de tensión: por Parral y Maule gana Ancoa. Con el trafo troncal en cero (154/220 kV de Itahue), Itahue queda a {es(CM["Ref+TT"]["d"]["Itahue"] - CM["Ref+TT"]["d"]["Ancoa"], 1)} ohm de Ancoa y sigue ganando Ancoa. Con la subestación en cero también cae el trafo de 66/154 kV de Itahue: la ruta de 66 kV al norte entra directo y gana Itahue, que es lo vigente. San Fernando–Candelaria incluye trafos y líneas.</aside>
+<aside>La misma red cuatro veces, una por método: Chacahuín en 13 kV, colgando de la red de 66 kV de Linares, que sube a 154 y 220 kV por Itahue (norte), San Fernando y Parral (sur). Los números son la reactancia del ENT de cada tramo, en ohm; los resaltados son los que cambia cada método. Con el método actual, la ruta larga de 66 kV hasta San Fernando suma poco y Chacahuín queda en Candelaria. Al referir a 220 kV, los ohm de 66 kV se multiplican por {es(REFK, 1)} y el camino más corto sube de tensión en Parral y Maule: gana Ancoa. Con el trafo troncal en cero (154/220 kV de Itahue), Itahue queda a {es(CM["Ref+TT"]["d"]["Itahue"] - CM["Ref+TT"]["d"]["Ancoa"], 1)} ohm de Ancoa y sigue ganando Ancoa. Con la subestación en cero también cae el trafo de 66/154 kV de Itahue: la ruta de 66 kV al norte entra directo y gana Itahue, que es lo vigente. San Fernando–Candelaria incluye trafos y líneas.</aside>
 </section>
 ''')
 
