@@ -1,0 +1,104 @@
+{
+ "barra": "CHACAHUIN_____013",
+ "mw": 23.872,
+ "vigente": "ITAHUE________220",
+ "metodos": {
+  "Actual": {
+   "d": {
+    "Candelaria": 115.71,
+    "Ancoa": 121.64,
+    "Itahue": 137.6
+   },
+   "gana": "CANDELARIA____220",
+   "tramos": {
+    "src": 13.024,
+    "norte66": 23.489,
+    "itahue_sf66": 29.71,
+    "sf_cand": 49.488,
+    "it_66_154": 85.703,
+    "it_154_220": 48.852,
+    "sur66": 15.313,
+    "parral_tr": 37.967,
+    "parral_maule154": 31.68,
+    "maule_tr": 15.568,
+    "maule_itahue154": 17.721,
+    "maule_itahue220": 24.043,
+    "maule_ancoa220": 18.1
+   }
+  },
+  "Referido": {
+   "d": {
+    "Candelaria": 503.8,
+    "Ancoa": 490.66,
+    "Itahue": 496.6
+   },
+   "gana": "ANCOA_________220",
+   "tramos": {
+    "src": 144.709,
+    "norte66": 260.987,
+    "itahue_sf66": 330.108,
+    "sf_cand": 69.615,
+    "it_66_154": 174.904,
+    "it_154_220": 48.852,
+    "sur66": 170.146,
+    "parral_tr": 77.484,
+    "parral_maule154": 64.653,
+    "maule_tr": 15.568,
+    "maule_itahue154": 36.165,
+    "maule_itahue220": 24.043,
+    "maule_ancoa220": 18.1
+   }
+  },
+  "Ref+TT": {
+   "d": {
+    "Candelaria": 500.38,
+    "Ancoa": 490.66,
+    "Itahue": 493.16
+   },
+   "gana": "ANCOA_________220",
+   "tramos": {
+    "src": 144.709,
+    "norte66": 260.987,
+    "itahue_sf66": 330.108,
+    "sf_cand": 69.615,
+    "it_66_154": 174.904,
+    "it_154_220": 0.0,
+    "sur66": 170.146,
+    "parral_tr": 77.484,
+    "parral_maule154": 64.653,
+    "maule_tr": 15.568,
+    "maule_itahue154": 36.165,
+    "maule_itahue220": 24.043,
+    "maule_ancoa220": 18.1
+   }
+  },
+  "Ref+Sub": {
+   "d": {
+    "Candelaria": 440.94,
+    "Ancoa": 431.22,
+    "Itahue": 405.7
+   },
+   "gana": "ITAHUE________220",
+   "tramos": {
+    "src": 144.709,
+    "norte66": 260.987,
+    "itahue_sf66": 330.108,
+    "sf_cand": 69.615,
+    "it_66_154": 0.0,
+    "it_154_220": 0.0,
+    "sur66": 170.146,
+    "parral_tr": 77.484,
+    "parral_maule154": 64.653,
+    "maule_tr": 15.568,
+    "maule_itahue154": 36.165,
+    "maule_itahue220": 24.043,
+    "maule_ancoa220": 18.1
+   }
+  }
+ },
+ "precio": {
+  "Candelaria": 8114.14,
+  "Ancoa": 7291.03,
+  "Itahue": 7407.14
+ }
+}
