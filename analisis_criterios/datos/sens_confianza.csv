@@ -1,0 +1,17 @@
+﻿Método,Datos,Barras distintas a PN2604,MM$/mes
+"Actual, sin referir",ENT actual,416,890
+"Actual, sin referir",ENT corregido (todo),514,1187
+"Actual, sin referir",sin corregir las de confianza baja,512,1183
+"Actual, sin referir",sin corregir baja ni media,454,1133
+Referido,ENT actual,328,618
+Referido,ENT corregido (todo),386,791
+Referido,sin corregir las de confianza baja,386,799
+Referido,sin corregir baja ni media,337,942
+Ref + trafo,ENT actual,253,524
+Ref + trafo,ENT corregido (todo),265,595
+Ref + trafo,sin corregir las de confianza baja,263,608
+Ref + trafo,sin corregir baja ni media,282,883
+Ref + subestación,ENT actual,240,459
+Ref + subestación,ENT corregido (todo),263,594
+Ref + subestación,sin corregir las de confianza baja,258,567
+Ref + subestación,sin corregir baja ni media,269,818
