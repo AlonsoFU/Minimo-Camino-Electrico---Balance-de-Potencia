@@ -25,11 +25,11 @@ bf, FIJ, MES = balance_mes()   # hoja 05: filas vigentes en el mes del balance; 
 REC = 'PF Ref+Sub X'          # opción recomendada
 HOY = 'ENT Actual'            # cálculo actual con el ENT
 NOM = {'PF Actual': ('PowerFactory', 'Actual, sin referir'), 'PF Referido X': ('PowerFactory', 'Referido'),
-       'PF Ref+TT X': ('PowerFactory', 'Ref + trafo'), 'PF Ref+Sub X': ('PowerFactory', 'Ref + subestación'),
+       'PF Ref+TT X': ('PowerFactory', 'Ref + trafo troncal'), 'PF Ref+Sub X': ('PowerFactory', 'Ref + subestación troncal'),
        'ENT Actual': ('ENT actual', 'Actual, sin referir'), 'ENT Referido X': ('ENT actual', 'Referido'),
-       'ENT Ref+TT X': ('ENT actual', 'Ref + trafo'), 'ENT Ref+Sub X': ('ENT actual', 'Ref + subestación'),
+       'ENT Ref+TT X': ('ENT actual', 'Ref + trafo troncal'), 'ENT Ref+Sub X': ('ENT actual', 'Ref + subestación troncal'),
        'ENT corregido Actual': ('ENT corregido', 'Actual, sin referir'), 'ENT corregido Referido X': ('ENT corregido', 'Referido'),
-       'ENT corregido Ref+TT X': ('ENT corregido', 'Ref + trafo'), 'ENT corregido Ref+Sub X': ('ENT corregido', 'Ref + subestación')}
+       'ENT corregido Ref+TT X': ('ENT corregido', 'Ref + trafo troncal'), 'ENT corregido Ref+Sub X': ('ENT corregido', 'Ref + subestación troncal')}
 
 # ------------------------------------------------------------------ datos
 R = pd.read_csv(DATOS / 'resultados_por_barra.csv', index_col='barra', encoding='utf-8-sig')
@@ -319,7 +319,7 @@ escribe('problema', f'''<section id="problema" data-transition="fade">
 </section>
 ''')
 _tn = int((R['PF Ref+Sub X'][comun] != R['ENT Ref+Sub X'][comun]).sum())
-_met = [('Actual, sin referir', 'Actual'), ('Referido', 'Referido X'), ('Ref + trafo', 'Ref+TT X'), ('Ref + subestación', 'Ref+Sub X')]
+_met = [('Actual, sin referir', 'Actual'), ('Referido', 'Referido X'), ('Ref + trafo troncal', 'Ref+TT X'), ('Ref + subestación troncal', 'Ref+Sub X')]
 _dat = [('ENT actual', 'ENT '), ('ENT corregido', 'ENT corregido '), ('PowerFactory', 'PF ')]
 _mx = ['<p class="mx-h" style="text-align:left">Método</p>' + ''.join(f'<p class="mx-h">{d}</p>' for d, _ in _dat)]
 for m, k in _met:
@@ -338,18 +338,18 @@ escribe('lectura', f'''<section id="lectura" data-transition="fade">
 <div class="lx-pts">
 <p class="punto"><b>Método</b> (ENT): {es(hoy["abs"])} → {es(ers["abs"])}.</p>
 <p class="punto"><b>Datos</b> (método actual): ENT {es(hoy["abs"])} / PowerFactory {es(pfa["abs"])}.</p>
-<p class="punto"><b>Ref + subestación:</b> ENT {es(ers["abs"])} / PowerFactory {es(rec["abs"])}.</p>
+<p class="punto"><b>Ref + subestación troncal:</b> ENT {es(ers["abs"])} / PowerFactory {es(rec["abs"])}.</p>
 <p class="punto"><b>ENT corregido:</b> {es(ers["abs"])} → {es(erc["abs"])}; lo vigente usó datos antiguos.</p>
 </div>
 </div>
-<aside>La tabla ordena las doce combinaciones de la lámina de impacto económico: filas por método, columnas por fuente de datos. Leerla por fila muestra el efecto de los datos; por columna, el efecto del método. Con el ENT, el método propuesto baja el monto a cerca de la mitad ({es(hoy["abs"])} a {es(ers["abs"])}). Con el método actual, cambiar el ENT por PowerFactory también lo baja ({es(hoy["abs"])} a {es(pfa["abs"])}): los datos pesan tanto como el método. Con Ref + subestación las dos fuentes dan un total parecido ({es(ers["abs"])} y {es(rec["abs"])}), pero asignan distinta troncal a {es(_tn)} barras; el detalle está en el material complementario. Corregir el ENT aleja de PN2604 porque PN2604 se hizo con datos antiguos; no es un error del cálculo.</aside>
+<aside>La tabla ordena las doce combinaciones de la lámina de impacto económico: filas por método, columnas por fuente de datos. Leerla por fila muestra el efecto de los datos; por columna, el efecto del método. Con el ENT, el método propuesto baja el monto a cerca de la mitad ({es(hoy["abs"])} a {es(ers["abs"])}). Con el método actual, cambiar el ENT por PowerFactory también lo baja ({es(hoy["abs"])} a {es(pfa["abs"])}): los datos pesan tanto como el método. Con Ref + subestación troncal las dos fuentes dan un total parecido ({es(ers["abs"])} y {es(rec["abs"])}), pero asignan distinta troncal a {es(_tn)} barras; el detalle está en el material complementario. Corregir el ENT aleja de PN2604 porque PN2604 se hizo con datos antiguos; no es un error del cálculo.</aside>
 </section>
 ''')
 escribe('decision', f'''<section id="decision" class="oscura">
 <div class="dec">
 <div class="dec-rec">
 <p class="eyebrow-o">RECOMENDACIÓN</p>
-<h2>Referido + subestación, con X, sobre datos de PowerFactory</h2>
+<h2>Referido + subestación troncal, con X, sobre datos de PowerFactory</h2>
 <p class="dec-p">Con el ENT en paralelo durante una marcha blanca.</p>
 </div>
 <div class="stats-v">
@@ -461,7 +461,7 @@ def dif(a, b):
 
 
 filas = []; DIF = {}
-for nom, m in [('Actual, sin referir', 'Actual'), ('Referido', 'Referido X'), ('Ref + trafo', 'Ref+TT X'), ('Ref + subestación', 'Ref+Sub X')]:
+for nom, m in [('Actual, sin referir', 'Actual'), ('Referido', 'Referido X'), ('Ref + trafo troncal', 'Ref+TT X'), ('Ref + subestación troncal', 'Ref+Sub X')]:
     (n1, p1), (n2, p2) = dif(f'PF {m}', f'ENT {m}'), dif(f'PF {m}', f'ENT corregido {m}'); DIF[m] = (n1, p1, n2, p2)
     ct, cn, rc = ('c-tf', 'c-nf', ' rec') if m == 'Ref+Sub X' else ('c-t', 'c-n', '')
     filas.append(f'<div class="fila-a{rc}">\n<p class="{ct}">{nom}</p><p class="{cn}">{es(n1)} · {es(p1)}</p><p class="{cn}">{es(n2)} · {es(p2)}</p>\n</div>')
@@ -485,7 +485,7 @@ escribe('ap-fuentes', f'''<section id="ap-fuentes" data-transition="fade">
 <p class="nota ap-nota">Barras con troncal distinta entre las dos fuentes · MM$/mes (MW × diferencia de precio de nudo). {es(N)} barras, con X.</p>
 </div>
 <div class="ap-der">
-<p class="punto"><b>Por qué difieren las {es(tn)} barras</b> (Ref + subestación)</p>
+<p class="punto"><b>Por qué difieren las {es(tn)} barras</b> (Ref + subestación troncal)</p>
 <p class="punto"><b>{es(gv("1", "n"))} barras · {pc(100 * gv("1", "mm") / tm)} del monto:</b> dato del ENT. Corregido, coincide.</p>
 <p class="punto"><b>{es(gv("4", "n"))} barras · {pc(100 * gv("4", "mm") / tm)}:</b> casi empate (menos de 5 % de margen).</p>
 <p class="punto"><b>{es(ub_n)} barras · {pc(100 * ub_m / tm)}:</b> ubicación de la barra.</p>
@@ -524,8 +524,8 @@ def precio_svg(x, p):
 fx = lambda x: '0' if x == 0 else es(x, 2) if x < 1 else es(x, 1) if x < 100 else es(x)
 PAN = [('1 Actual, sin referir', v1, D_['Actual']['d'], TRN[D_['Actual']['gana']]),
        ('2 Referido', v2, D_['Referido']['d'], TRN[D_['Referido']['gana']]),
-       ('3 Referido + trafo', v3, D_['Ref+TT']['d'], TRN[D_['Ref+TT']['gana']]),
-       ('4 Referido + subestación', v3, D_['Ref+Sub']['d'], TRN[D_['Ref+Sub']['gana']])]
+       ('3 Referido + trafo troncal', v3, D_['Ref+TT']['d'], TRN[D_['Ref+TT']['gana']]),
+       ('4 Referido + subestación troncal', v3, D_['Ref+Sub']['d'], TRN[D_['Ref+Sub']['gana']])]
 assert D_['Ref+Sub']['gana'] == D_['Ref+TT']['gana'] and D_['Ref+Sub']['d'] == D_['Ref+TT']['d']
 def panel(tit, v, d, gana):
     ruta = RUTA[gana]
@@ -574,7 +574,7 @@ escribe('caso', f'''<section id="caso" data-transition="fade">
 ''')
 
 # ------------------------------------------------------------------ caso real: Chacahuín (scripts/referido/caso_chacahuin.py)
-# Mismo dibujo, cuatro niveles: Chacahuín 13 kV arriba; luego 66, 154 y 220 kV. Aquí Ref + trafo y Ref + subestación difieren.
+# Mismo dibujo, cuatro niveles: Chacahuín 13 kV arriba; luego 66, 154 y 220 kV. Aquí Ref + trafo troncal y Ref + subestación troncal difieren.
 CH = json.load(open(DATOS / 'caso_chacahuin.json', encoding='utf-8'))
 TRC = {'CANDELARIA____220': 'Candelaria', 'ANCOA_________220': 'Ancoa', 'ITAHUE________220': 'Itahue'}
 CY = {'13': 46, '66': 92, '154': 152, '220': 212}   # filas; columnas PX (norte → sur)
@@ -627,7 +627,7 @@ def panel_ch(tit, m):
         ps.append(f'<p class="pn tr{w}" style="left:{PX[c] - 80}px; top:228px">{n}</p>')
         ps.append(f'<p class="pdx{w}" style="left:{PX[c] - 80}px; top:254px">{es(d[n], 1)} Ω</p>')
     return f'<div class="pan">\n{svg}' + '\n'.join(ps) + '\n</div>\n'
-CPAN = [('1 Actual, sin referir', 'Actual'), ('2 Referido', 'Referido'), ('3 Referido + trafo', 'Ref+TT'), ('4 Referido + subestación', 'Ref+Sub')]
+CPAN = [('1 Actual, sin referir', 'Actual'), ('2 Referido', 'Referido'), ('3 Referido + trafo troncal', 'Ref+TT'), ('4 Referido + subestación troncal', 'Ref+Sub')]
 assert CM['Ref+TT']['gana'] != CM['Ref+Sub']['gana']
 _pc = CH['precio']
 escribe('caso-ch', f'''<section id="caso-ch" data-transition="fade">
