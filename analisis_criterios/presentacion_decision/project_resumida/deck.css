@@ -213,8 +213,8 @@ b { font-weight:600; }
 .cita + .lista-p li { margin-top:12px; margin-bottom:12px; }
 
 /* caso real: Puerto Varas, cuatro dibujos de la misma red */
-.pans { display:grid; grid-template-columns:812px 812px; column-gap:40px; row-gap:28px; margin-top:24px; }
-.pan { position:relative; width:812px; height:286px; }
+.pans { display:grid; grid-template-columns:812px 812px; column-gap:40px; row-gap:16px; margin-top:20px; }
+.pan { position:relative; width:812px; height:312px; }
 .pt-t { position:absolute; left:0; top:0; width:812px; font-size:24px; font-weight:600; line-height:30px; white-space:nowrap; color:#1B2437; }
 .pt-g { color:#B04A12; }
 .pn { position:absolute; width:160px; height:26px; font-size:21px; line-height:26px; text-align:center; white-space:nowrap; color:#4B556B; }
