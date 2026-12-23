@@ -131,27 +131,22 @@ for c in ORDEN:
     r = M.loc[c]; ct, cn, rc = clases(c)
     filas.append(f'<div class="fila{rc}">\n<p class="{ct}">{NOM[c][0]}</p><p class="{ct}">{NOM[c][1]}</p>\n{barra_izq(r.baja, e1)}\n{barra_der(r.sube, e1)}\n'
                  f'<p class="{cn}">{con_signo(r.baja + r.sube)}</p><p class="{cn}">{es(r["abs"])}</p><p class="{cn}">{pc(100 * r["abs"] / TOT, 2)}</p>\n</div>')
-if RES:
-    filas = [f'<div class="fila-p2 tot">\n<p class="c-tf">Total comparado</p><p class="c-tf">{es(N)} barras</p><div class="z-b"></div><div class="z-s"></div><p></p><p></p>\n</div>']
-    for c in ORDEN:
-        r = M.loc[c]; ct, cn, rc = clases(c)
-        filas.append(f'<div class="fila-p2{rc}">\n<p class="{ct}">{NOM[c][0]}</p><p class="{ct}">{NOM[c][1]}</p>\n{barra_izq(r.baja, e1)}\n{barra_der(r.sube, e1)}\n'
-                     f'<p class="{cn}">{con_signo(r.baja + r.sube)}</p><p class="{cn}">{es(r["abs"])}</p>\n</div>')
+if RES:   # misma tabla que la completa (con % del total); cambian las notas
     escribe('plata', f'''<section id="plata" data-transition="fade">
 <h2>Impacto económico: cuánto mueve cada opción</h2>
 <div class="chart">
-<div class="grp-p2">
-<div></div><p class="g-tr">MM$/mes = MW × cambio de precio de nudo</p>
+<div class="grp-p">
+<div></div><p class="g-pn">MM$/mes = MW × cambio de precio de nudo</p><div></div>
 </div>
-<div class="cab-p2">
-<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hb">← Baja el precio<br><span style="font-size:18px; font-weight:400; color:#6B7488">MM$</span></p><p class="c-hs">Sube el precio →<br><span style="font-size:18px; font-weight:400; color:#6B7488">MM$</span></p><p class="c-hn">Suma<br><span style="font-size:18px; font-weight:400; color:#6B7488">con signo, MM$</span></p><p class="c-hn">Total abs.<br><span style="font-size:18px; font-weight:400; color:#6B7488">sin signo, MM$</span></p>
+<div class="cab">
+<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hb">← Baja el precio<br><span style="font-size:18px; font-weight:400; color:#6B7488">MM$</span></p><p class="c-hs">Sube el precio →<br><span style="font-size:18px; font-weight:400; color:#6B7488">MM$</span></p><p class="c-hn">Suma<br><span style="font-size:18px; font-weight:400; color:#6B7488">con signo, MM$</span></p><p class="c-hn">Total abs.<br><span style="font-size:18px; font-weight:400; color:#6B7488">sin signo, MM$</span></p><p class="c-hn">% del total<br><span style="font-size:18px; font-weight:400; color:#6B7488">comparado</span></p>
 </div>
 {chr(10).join(filas)}
 </div>
 <div class="pie-chart">
-<p class="nota">Total abs. = generación + retiros. MW de octubre 2026; se comparan {es(N)} de {es(NTOT)} barras, {pc(COB)} de los MW.</p>
+<p class="nota">Total abs. = generación + retiros. Total comparado = MW × precio vigente. MW de octubre 2026; {es(N)} de {es(NTOT)} barras, {pc(COB)} de los MW.</p>
 </div>
-<aside>Cada fila es una combinación de datos y método. Azul a la izquierda: plata de barras cuyo precio baja. Naranjo a la derecha: plata de barras cuyo precio sube. Suma: con signo; Total abs.: sin signo. La potencia valorizada de las barras comparadas es de unos {es(TOT / 1000)} mil millones al mes; el cálculo actual con el ENT mueve {es(hoy["abs"])} millones ({pc(100 * hoy["abs"] / TOT, 2)}) y la opción recomendada {es(rec["abs"])} ({pc(100 * rec["abs"] / TOT, 2)}). Se comparan {es(N)} de las {es(NTOT)} barras del Balance, con {pc(COB)} de los MW. La separación entre generación y retiros y el efecto por empresa están en el material complementario.</aside>
+<aside>Cada fila es una combinación de datos y método. Azul a la izquierda: plata de barras cuyo precio baja. Naranjo a la derecha: plata de barras cuyo precio sube. Suma: con signo; Total abs.: sin signo. La fila Total comparado es la potencia valorizada de las barras comparadas (inyección más retiro a precio vigente), unos {es(TOT / 1000)} mil millones al mes; la última columna es el total abs. como porcentaje de ella: el cálculo actual con el ENT mueve {es(hoy["abs"])} millones ({pc(100 * hoy["abs"] / TOT, 2)}) y la opción recomendada {es(rec["abs"])} ({pc(100 * rec["abs"] / TOT, 2)}). Se comparan {es(N)} de las {es(NTOT)} barras del Balance, con {pc(COB)} de los MW. La separación entre generación y retiros y el efecto por empresa están en el material complementario.</aside>
 </section>
 ''')
 else:
@@ -167,7 +162,7 @@ else:
 {chr(10).join(filas)}
 </div>
 <div class="pie-chart">
-<p class="nota">Total abs. = generación + retiros. MW de octubre 2026; se comparan {es(N)} de {es(NTOT)} barras, {pc(COB)} de los MW.</p>
+<p class="nota">Total abs. = generación + retiros. Total comparado = MW × precio vigente. MW de octubre 2026; {es(N)} de {es(NTOT)} barras, {pc(COB)} de los MW.</p>
 </div>
 <aside>Cada fila es una combinación de datos y método. Azul a la izquierda: plata de barras cuyo precio baja. Naranjo a la derecha: plata de barras cuyo precio sube. Total es la suma sin signo, y al lado va qué porcentaje es de la potencia valorizada de las barras comparadas (inyección más retiro a precio vigente, unos {es(TOT / 1000)} mil millones al mes). Se comparan {es(N)} de las {es(NTOT)} barras del Balance, que tienen {pc(COB)} de los MW. El cálculo actual con el ENT mueve {es(hoy["abs"])} millones al mes, {pc(100 * hoy["abs"] / TOT, 2)} de la plata. La opción recomendada mueve {es(rec["abs"])}, {pc(100 * rec["abs"] / TOT, 2)}. La separación entre generación y retiros va en la lámina siguiente. Con |Z| (R y X) los resultados son parecidos en la mayoría de las opciones y peores con PowerFactory; el detalle está en el Excel.</aside>
 </section>
