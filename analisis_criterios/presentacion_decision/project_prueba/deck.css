@@ -243,3 +243,6 @@ b { font-weight:600; }
 .grp-l2 { display:grid; grid-template-columns:450px 404px 404px 406px; align-items:end; margin-bottom:6px; }
 .fila-l2 .c-nf { padding-right:40px; }
 section.compl { padding-top:88px; }   /* la eyebrow agregada no debe empujar la tabla fuera de la lámina */
+/* prueba: 15 combinaciones en impacto económico */
+.fila, .fila .z-b, .fila .z-s { height:34px; }
+.fila.nuevo { background:#E6ECF5; }

@@ -1,13 +1,14 @@
-"""Lámina de prueba: 5 métodos (suma Referido + todos los trafos en 0) × 3 fuentes. Uso: python3 lamina_prueba.py <csv> <slides>"""
+"""Láminas de prueba con la quinta variante (Referido + todos los trafos en 0): la tabla 5 métodos × 3 fuentes y la de\nimpacto económico con las 15 combinaciones. Uso: RESUMIDA=1 python3 lamina_prueba.py <csv> <slides>"""
 import sys
 CSV, OUT = sys.argv[1], sys.argv[2]
 sys.argv = [sys.argv[0], OUT]
-src_ = open('generar_laminas.py', encoding='utf-8').read().split("BAL = 'Balance")[0]
+src_ = open('generar_laminas.py', encoding='utf-8').read().split("# ------------------------------------------------------------------ lámina: generación y retiros")[0]
 src_ = src_.replace("R = pd.read_csv(DATOS / 'resultados_por_barra.csv'", "R = pd.read_csv(CSV")
 src_ = src_.replace("# ------------------------------------------------------------------ datos",
     "NOM.update({'PF Ref+Todos X': ('PowerFactory', 'Ref + todos los trafos'), 'ENT Ref+Todos X': ('ENT actual', 'Ref + todos los trafos'), "
     "'ENT corregido Ref+Todos X': ('ENT corregido', 'Ref + todos los trafos')})")
 __file__ = str(__import__('pathlib').Path('generar_laminas.py').resolve())
+src_ = src_.replace("eb, esu = escala(-M.baja.min(), 300, 70)", "eb, esu = escala(-M.baja.min(), 300, 105)")   # nombre largo de la fila nueva
 exec(src_)
 met = [('Actual, sin referir', 'Actual'), ('Referido', 'Referido X'), ('Ref + trafo troncal', 'Ref+TT X'),
        ('Ref + subestación troncal', 'Ref+Sub X'), ('Ref + todos los trafos', 'Ref+Todos X')]
@@ -40,3 +41,9 @@ escribe('prueba', f'''<section id="prueba" data-transition="fade">
 <aside>Lámina de prueba con una quinta fila: Referido con todos los trafos en 0 Ω. Con ENT actual mueve {es(t("ENT ")["abs"])} millones al mes ({es(t("ENT ").distintas)} barras), contra {es(s_("ENT ")["abs"])} de subestación troncal. Con PowerFactory, {es(t("PF ")["abs"])} contra {es(s_("PF ")["abs"])}.</aside>
 </section>
 ''')
+
+# impacto económico: la fila nueva marcada; sin la frase del material complementario
+pl = OUT + '/plata.html'; h = open(pl, encoding='utf-8').read()
+h = h.replace(' La separación entre generación y retiros y el efecto por empresa están en el material complementario.', '')
+h = re.sub(r'<div class="fila">(\n<p class="c-t">[^<]*</p><p class="c-t">Ref \+ todos los trafos</p>)', r'<div class="fila nuevo">\1', h)
+open(pl, 'w', encoding='utf-8').write(h)
