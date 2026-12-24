@@ -168,6 +168,35 @@ else:
 </section>
 ''')
 
+# ------------------------------------------------------------------ complementario: impacto económico con R y X
+# Mismo gráfico que «plata», con los métodos referidos medidos con |Z| (R y X); el actual no tiene versión con R.
+_zc = [c.replace(' X', ' |Z|') if c.endswith(' X') else c for c in NOM]
+MZ = pd.DataFrame([medir(c) for c in _zc]).set_index('col').sort_values('abs')
+NOMZ = {c.replace(' X', ' |Z|') if c.endswith(' X') else c: v for c, v in NOM.items()}
+RECZ = REC.replace(' X', ' |Z|')
+ez1 = min(escala(-MZ.baja.min(), 300, 105), escala(MZ.sube.max(), 380, 70))
+_fz = [f'<div class="fila tot">\n<p class="c-tf">Total comparado</p><p class="c-tf">{es(N)} barras</p><div class="z-b"></div><div class="z-s"></div><p></p><p class="c-nf">{miles(TOT)}</p><p class="c-nf">100 %</p>\n</div>']
+for c in MZ.index:
+    r = MZ.loc[c]; ct, cn, rc = ('c-tf', 'c-nf', ' rec') if c == RECZ else ('c-t', 'c-n', '')
+    _fz.append(f'<div class="fila{rc}">\n<p class="{ct}">{NOMZ[c][0]}</p><p class="{ct}">{NOMZ[c][1]}</p>\n{barra_izq(r.baja, ez1)}\n{barra_der(r.sube, ez1)}\n'
+               f'<p class="{cn}">{con_signo(r.baja + r.sube)}</p><p class="{cn}">{es(r["abs"])}</p><p class="{cn}">{pc(100 * r["abs"] / TOT, 2)}</p>\n</div>')
+rz_ = MZ.loc[RECZ]
+escribe('ap-rx', f'''<section id="ap-rx" data-transition="fade">
+<p class="eyebrow">MATERIAL COMPLEMENTARIO</p>
+<h2>Impacto económico con R y X: cuánto mueve cada opción</h2>
+<div class="chart">
+<div class="cab">
+<p class="c-h">Datos</p><p class="c-h">Método</p><p class="c-hb">← Baja el precio<br><span style="font-size:18px; font-weight:400; color:#6B7488">MM$</span></p><p class="c-hs">Sube el precio →<br><span style="font-size:18px; font-weight:400; color:#6B7488">MM$</span></p><p class="c-hn">Suma<br><span style="font-size:18px; font-weight:400; color:#6B7488">con signo, MM$</span></p><p class="c-hn">Total abs.<br><span style="font-size:18px; font-weight:400; color:#6B7488">sin signo, MM$</span></p><p class="c-hn">% del total<br><span style="font-size:18px; font-weight:400; color:#6B7488">comparado</span></p>
+</div>
+{chr(10).join(_fz)}
+</div>
+<div class="pie-chart">
+<p class="nota">Métodos referidos con R y X (|Z|, paralelos en complejo); el actual, solo X. MM$/mes = MW × cambio de precio de nudo.</p>
+</div>
+<aside>La misma lámina de impacto económico, pero midiendo la distancia con la impedancia completa (R y X) en vez de solo la reactancia X. El método actual usa solo X, por eso sus filas no cambian. Con Ref + subestación troncal sobre PowerFactory se mueven {es(rz_["abs"])} millones al mes ({es(rz_.distintas)} barras), contra {es(rec["abs"])} con solo X. El orden de las opciones casi no cambia. Históricamente se ha usado X, y la presentación mantiene ese criterio.</aside>
+</section>
+''')
+
 # ------------------------------------------------------------------ lámina: generación y retiros (sin signos: la dirección va en palabras; a la derecha = sube el precio)
 N_I, N_R = int((iny > 0).sum()), int((ret > 0).sum())
 def cambian(col, w):   # barras con inyección (o retiro) cuya troncal cambia respecto de PN2604
@@ -309,6 +338,7 @@ escribe('problema', f'''<section id="problema" data-transition="fade">
 </div>
 <ul class="lista-p">
 <li><b>El método mezcla tensiones:</b> 1 ohm en 110 kV equivale a 4 en 220 kV, y hoy se suman como iguales.</li>
+<li><b>Se usa solo la reactancia:</b> históricamente se ha medido con X y no con la impedancia; se mantiene ese criterio.</li>
 <li><b>Los datos del ENT tienen diferencias:</b> 727 tramos de la red difieren 15 % o más de CNE o Infotécnica.</li>
 <li><b>El resultado ya difiere de lo vigente:</b> {es(hoy.distintas)} de {es(N)} barras quedan en otra troncal y se mueven {es(hoy["abs"])} MM$/mes.</li>
 <li><b>Hoy se mantiene la asignación histórica:</b> se conserva la vigente para acotar los cambios en el Balance.</li>

@@ -22,6 +22,7 @@
     "plata",
     "decision",
     "lados",
+    "ap-rx",
     "ap-empresas-met",
     "ap-empresas",
     "precios",
@@ -45,7 +46,7 @@
       "start": "decision"
     },
     "s4": {
-      "description": "Material complementario: generación y retiros, efecto por empresa, precio de nudo, PowerFactory vs ENT, ENT corregido, qué mueve más y qué falta.",
+      "description": "Material complementario: generación y retiros, impacto con R y X, efecto por empresa, precio de nudo, PowerFactory vs ENT, ENT corregido, qué mueve más y qué falta.",
       "start": "lados"
     }
   },
