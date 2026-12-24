@@ -246,3 +246,7 @@ section.compl { padding-top:88px; }   /* la eyebrow agregada no debe empujar la 
 /* prueba: 15 combinaciones en impacto económico */
 .fila, .fila .z-b, .fila .z-s { height:34px; }
 .fila.nuevo { background:#E6ECF5; }
+/* prueba: X contra R y X */
+.mz { grid-template-columns:330px repeat(6, 200px); margin-top:8px; }
+.mz .mz-g { grid-column:span 2; text-align:center; padding-right:0; margin:0 14px; border-bottom:1px solid #6B7488; }
+.mz .mz-na { color:#8A93A6; }

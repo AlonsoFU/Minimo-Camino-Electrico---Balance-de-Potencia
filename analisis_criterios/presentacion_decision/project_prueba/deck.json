@@ -13,14 +13,15 @@
   },
   "title": "Mínimo camino eléctrico: trafos en 0 Ω (prueba)",
   "order": [
+    "z",
     "plata",
     "prueba"
   ],
-  "cover": "plata",
+  "cover": "z",
   "sections": {
     "s1": {
-      "description": "Prueba: impacto económico con las 15 combinaciones y la tabla de las tres variantes con trafos en 0 Ω.",
-      "start": "plata"
+      "description": "Prueba: X contra R y X, impacto económico y las tres variantes con trafos en 0 Ω.",
+      "start": "z"
     }
   },
   "faces": {

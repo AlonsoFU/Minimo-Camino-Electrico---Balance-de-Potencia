@@ -6,7 +6,7 @@ src_ = open('generar_laminas.py', encoding='utf-8').read().split("# ------------
 src_ = src_.replace("R = pd.read_csv(DATOS / 'resultados_por_barra.csv'", "R = pd.read_csv(CSV")
 src_ = src_.replace("# ------------------------------------------------------------------ datos",
     "NOM.update({'PF Ref+Todos X': ('PowerFactory', 'Ref + todos los trafos'), 'ENT Ref+Todos X': ('ENT actual', 'Ref + todos los trafos'), "
-    "'ENT corregido Ref+Todos X': ('ENT corregido', 'Ref + todos los trafos')})")
+    "'ENT corregido Ref+Todos X': ('ENT corregido', 'Ref + todos los trafos'), 'PF Ref+TT X': ('PowerFactory', 'Ref + trafo troncal'), 'ENT Ref+TT X': ('ENT actual', 'Ref + trafo troncal'), 'ENT corregido Ref+TT X': ('ENT corregido', 'Ref + trafo troncal')})")
 __file__ = str(__import__('pathlib').Path('generar_laminas.py').resolve())
 src_ = src_.replace("eb, esu = escala(-M.baja.min(), 300, 70)", "eb, esu = escala(-M.baja.min(), 300, 105)")   # nombre largo de la fila nueva
 exec(src_)
@@ -47,3 +47,29 @@ pl = OUT + '/plata.html'; h = open(pl, encoding='utf-8').read()
 h = h.replace(' La separación entre generación y retiros y el efecto por empresa están en el material complementario.', '')
 h = re.sub(r'<div class="fila">(\n<p class="c-t">[^<]*</p><p class="c-t">Ref \+ todos los trafos</p>)', r'<div class="fila nuevo">\1', h)
 open(pl, 'w', encoding='utf-8').write(h)
+
+# R y X: cada método con X y con |Z| (R y X, paralelos en complejo), por fuente
+for col in [c for c in R.columns if c.endswith('|Z|') and c.startswith(('ENT ', 'PF '))]:
+    if col not in M.index:
+        M.loc[col] = pd.Series(medir(col)).drop('col')
+fz = [('ENT actual', 'ENT '), ('ENT corregido', 'ENT corregido '), ('PowerFactory', 'PF ')]
+mz = [('Actual, sin referir', 'Actual', None), ('Referido', 'Referido X', 'Referido |Z|'),
+      ('Ref + todos los trafos', 'Ref+Todos X', 'Ref+Todos |Z|'), ('Ref + subestación troncal', 'Ref+Sub X', 'Ref+Sub |Z|')]
+cel = lambda c: (f'<p class="mx-c">{es(M.loc[c, "abs"])}<span>{es(M.loc[c, "distintas"])} barras</span></p>' if c in M.index
+                 else '<p class="mx-c mz-na">—<span>no aplica</span></p>')
+g = ['<p class="mx-h"></p>' + ''.join(f'<p class="mx-h mz-g">{d}</p>' for d, _ in fz)]
+g.append('<p class="mx-h" style="text-align:left">Método</p>' + '<p class="mx-h">Solo X</p><p class="mx-h">R y X</p>' * 3)
+for nm, kx, kz in mz:
+    g.append(f'<p class="mx-m">{nm}</p>' + ''.join(cel(p + kx) + cel(p + kz if kz else '') for _, p in fz))
+rz = M.loc['PF Ref+Sub |Z|']; ez = M.loc['ENT Ref+Sub |Z|']
+escribe('z', f'''<section id="z" data-transition="fade">
+<p class="eyebrow">PRUEBA</p>
+<h2>Solo reactancia (X) o resistencia y reactancia (R y X)</h2>
+<p class="mx-t">Total abs. (MM$/mes) y barras que cambian, respecto de lo vigente</p>
+<div class="mx mz">
+{chr(10).join(g)}
+</div>
+<p class="nota" style="margin-top:20px">R y X: |Z| de cada tramo referido a 220 kV, con los paralelos sumados en complejo; R de la misma fuente que X. El método actual usa solo X. MW de octubre 2026; {es(N)} de {es(NTOT)} barras.</p>
+<aside>Lámina de prueba. Cada método se calcula dos veces: midiendo la distancia solo con la reactancia X, como hoy, y con la impedancia completa |Z|, que suma la resistencia R. Con Ref + subestación troncal y R y X: PowerFactory mueve {es(rz["abs"])} millones al mes ({es(rz.distintas)} barras) y el ENT {es(ez["abs"])}.</aside>
+</section>
+''')
