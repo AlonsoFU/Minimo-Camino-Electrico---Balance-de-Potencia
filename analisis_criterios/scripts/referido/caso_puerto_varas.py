@@ -11,7 +11,7 @@ REPO = '/home/user/Minimo-Camino-Electrico---Balance-de-Potencia'
 DAT = f'{REPO}/analisis_criterios/datos'
 BARRA, NODO = 'P.VARAS_______013', 'P.VARAS_______066'   # la de 13 kV tiene los MW; cuelga de la de 66 kV por un trafo de ~0 Ω
 TR = {'Rahue': 'RAHUE_________220', 'P. Montt': 'P.MONTT_______220', 'Melipulli': 'MELIPULLI_____220'}
-MET = {'Actual': (False, None), 'Referido': (True, None), 'Ref+TT': (True, m3), 'Ref+Sub': (True, m1)}
+MET = {'Actual': (False, None), 'Referido': (True, None), 'Ref+TT': (True, m3), 'Ref+Sub': (True, m1), 'Ref+Todos': (True, T)}
 TRAFO_RAHUE = 'RAHUE_________220->PILAUCO_______066'
 TRAMOS = {   # tramos del dibujo: nombre en la lámina → nombre en el ENT (paralelos: X equivalente)
     'rahue_pilauco': ['RAHUE_________220->PILAUCO_______066'],
@@ -61,7 +61,7 @@ os.chdir(aqui)
 T_ = _pf['TRAMOS']; pil = T_[T_.nombre.str.startswith('Pilauco 220/66')]
 pf_rahue = float(pil.X_ohm_propio.nsmallest(2).sum())   # lado de 220 + lado de 66 (el tercero es el terciario)
 R = pd.read_csv(f'{DAT}/resultados_por_barra.csv', index_col='barra', encoding='utf-8-sig')
-COL = {'Actual': 'Actual', 'Referido': 'Referido X', 'Ref+TT': 'Ref+TT X', 'Ref+Sub': 'Ref+Sub X'}
+COL = {'Actual': 'Actual', 'Referido': 'Referido X', 'Ref+TT': 'Ref+TT X', 'Ref+Sub': 'Ref+Sub X', 'Ref+Todos': 'Ref+Todos X'}
 grilla = {f: {m: R.loc[BARRA, f'{p} {c}'] for m, c in COL.items()} for f, p in
           [('ENT actual', 'ENT'), ('ENT corregido', 'ENT corregido'), ('PowerFactory', 'PF')]}
 E = pd.read_pickle(f'{DAT}/criterios_ev.pkl'); precio = dict(zip(E.PN2604, E.precio_PN2604))

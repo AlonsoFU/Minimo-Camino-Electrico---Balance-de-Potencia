@@ -1,6 +1,6 @@
 """Mínimo camino eléctrico con la red de PowerFactory: Dijkstra desde cada troncal (mismo subsistema, desempate
-alfabético), con X o |Z| referidas a 220 kV, en tres variantes: Referido, Ref + trafo troncal (TT) y Ref + misma
-subestación (MS). Compara contra PN2604 y contra el mismo método con los datos del ENT."""
+alfabético), con X o |Z| referidas a 220 kV, en cuatro variantes: Referido, Ref + trafo troncal (TT), Ref + misma
+subestación (MS) y Ref + todos los trafos en 0 (TO). Compara contra PN2604 y contra el mismo método con los datos del ENT."""
 import math, collections, networkx as nx
 exec(open('red_pf.py').read().split("if __name__")[0])
 H = pd.read_pickle('homolog2.pkl').set_index('barra')
@@ -57,11 +57,11 @@ def grafo(modo, cero=frozenset()):
     return G
 def correr(modo, regla, radio=None, usar_zona=False):
     dist = {}
-    base = grafo(modo) if regla == 'ref' else None
+    base = grafo(modo) if regla == 'ref' else (grafo(modo, frozenset(TRAMOS[TRAMOS.clase != 'linea'].id)) if regla == 'TO' else None)
     for t in TRON:
         nt = nodo.get(t)
         if nt is None: continue
-        if regla == 'ref': G = base
+        if regla in ('ref', 'TO'): G = base
         else:
             st = sub_nodo(nt)
             tt = {i for i, ns in toca_tr.items() if nt in ns}
@@ -103,12 +103,12 @@ def metr(a, ref=PN, solo=None):
 if __name__ == '__main__':
     out, S = [], {}
     for modo in ['X', 'Z']:
-        for regla in ['ref', 'TT', 'MS']:
+        for regla in ['ref', 'TT', 'MS', 'TO']:
             S[(modo, regla)] = correr(modo, regla)
     S[('A', 'ref')] = correr('A', 'ref')
     comunes = S[('X', 'ref')].dropna().index
     alta = comunes.intersection(UB[UB.como.str.startswith(('topología', 'ancla'))].index)
-    nom = {'ref': 'Referido', 'TT': 'Ref + trafo troncal', 'MS': 'Ref + misma subestación'}
+    nom = {'ref': 'Referido', 'TT': 'Ref + trafo troncal', 'MS': 'Ref + misma subestación', 'TO': 'Ref + todos los trafos'}
     for conj, cn in [(comunes, 'barras con resultado en PF'), (alta, 'solo ubicadas por topología')]:
         for c in ['Hoy (módulo)', 'Referido (X)', 'Referido (|Z|)', 'Ref+Sub (X)', 'Ref+Sub (|Z|)']:
             out.append({'Conjunto': cn, 'Fuente': 'ENT', 'Método': c, **metr(ENT[c].reindex(E.index), solo=conj)})

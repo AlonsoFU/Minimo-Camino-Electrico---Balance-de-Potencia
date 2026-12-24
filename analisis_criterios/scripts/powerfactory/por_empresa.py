@@ -14,7 +14,7 @@ f['empresa'] = f.empresa.astype(str).str.strip().str.upper()   # el Balance repi
 g = f[(f.tipo != 'Tx') & f.barra.isin(comun)].copy()
 out = g.groupby('empresa').mw.agg(**{'MW inyección': lambda s: s[s > 0].sum(), 'MW retiro': lambda s: -s[s < 0].sum()})
 OPC = {'PowerFactory': 'PF', 'ENT': 'ENT', 'ENT corregido': 'ENT corregido'}
-MET = ['Actual', 'Referido X', 'Ref+TT X', 'Ref+Sub X']
+MET = ['Actual', 'Referido X', 'Ref+TT X', 'Ref+Sub X', 'Ref+Todos X']
 res = []
 for fuente, pre in OPC.items():
     for m in MET:

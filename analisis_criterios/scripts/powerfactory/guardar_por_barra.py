@@ -2,7 +2,7 @@
 el subsistema, la troncal PN2604 y los MW del Balance vigente. Las columnas del ENT las escribe referido/matriz_ent.py."""
 exec(open('minimo_pf.py').read().split("\nif __name__ == '__main__'")[0])
 S = pd.read_pickle('minimo_pf.pkl')['S']
-nom = {'ref': 'Referido', 'TT': 'Ref+TT', 'MS': 'Ref+Sub'}
+nom = {'ref': 'Referido', 'TT': 'Ref+TT', 'MS': 'Ref+Sub', 'TO': 'Ref+Todos'}
 CSV = DATOS / 'resultados_por_barra.csv'
 V = pd.read_csv(CSV, index_col='barra', encoding='utf-8-sig').reindex(E.index); V.index.name = 'barra'
 V['subsistema'] = E.subsistema; V['PN2604'] = PN; V['MW iny+ret'] = pd.Series(MW).reindex(V.index).fillna(0).round(3)

@@ -34,6 +34,14 @@
     "Melipulli": 37.52
    },
    "gana": "MELIPULLI_____220"
+  },
+  "Ref+Todos": {
+   "d": {
+    "Rahue": 30.67,
+    "P. Montt": 15.56,
+    "Melipulli": 15.64
+   },
+   "gana": "P.MONTT_______220"
   }
  },
  "tramos": {
@@ -121,19 +129,22 @@
    "Actual": "RAHUE_________220",
    "Referido": "P.MONTT_______220",
    "Ref+TT": "MELIPULLI_____220",
-   "Ref+Sub": "MELIPULLI_____220"
+   "Ref+Sub": "MELIPULLI_____220",
+   "Ref+Todos": "P.MONTT_______220"
   },
   "ENT corregido": {
    "Actual": "RAHUE_________220",
    "Referido": "P.MONTT_______220",
    "Ref+TT": "MELIPULLI_____220",
-   "Ref+Sub": "MELIPULLI_____220"
+   "Ref+Sub": "MELIPULLI_____220",
+   "Ref+Todos": "P.MONTT_______220"
   },
   "PowerFactory": {
    "Actual": "P.MONTT_______220",
    "Referido": "P.MONTT_______220",
    "Ref+TT": "MELIPULLI_____220",
-   "Ref+Sub": "MELIPULLI_____220"
+   "Ref+Sub": "MELIPULLI_____220",
+   "Ref+Todos": "P.MONTT_______220"
   }
  },
  "precio": {

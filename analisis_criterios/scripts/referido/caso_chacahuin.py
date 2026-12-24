@@ -1,6 +1,6 @@
-"""Caso real para la presentación: Chacahuín (Linares), donde Ref + trafo y Ref + subestación dan distinto.
+"""Caso real para la presentación: Chacahuín (Linares), donde los métodos dan tres troncales distintas.
 Ω de cada tramo agregado del dibujo y distancia desde Chacahuín 13 kV a Candelaria, Ancoa e Itahue con el ENT en los
-4 métodos (cada tramo es la suma de las aristas del grafo de ese método, con los paralelos ya equivalentes).
+5 métodos (cada tramo es la suma de las aristas del grafo de ese método, con los paralelos ya equivalentes).
 Escribe datos/caso_chacahuin.json, que lee presentacion_decision/generar_laminas.py. Correr desde scripts/referido."""
 import json
 
@@ -9,7 +9,7 @@ REPO = '/home/user/Minimo-Camino-Electrico---Balance-de-Potencia'
 DAT = f'{REPO}/analisis_criterios/datos'
 BARRA = 'CHACAHUIN_____013'
 TR = {'Candelaria': 'CANDELARIA____220', 'Ancoa': 'ANCOA_________220', 'Itahue': 'ITAHUE________220'}
-MET = {'Actual': (False, None), 'Referido': (True, None), 'Ref+TT': (True, m3), 'Ref+Sub': (True, m1)}
+MET = {'Actual': (False, None), 'Referido': (True, None), 'Ref+TT': (True, m3), 'Ref+Sub': (True, m1), 'Ref+Todos': (True, T)}
 SEG = {   # tramo del dibujo → nodos en orden (se suman las aristas entre ellos)
     'src': ['CHACAHUIN_____013', 'CHACAHUIN_____066'],
     'norte66': ['CHACAHUIN_____066', 'LINARES_______066', 'LIN.NORTE_____066', 'V.ALEGRE______066', 'S.JAVIER______066',
@@ -23,7 +23,9 @@ SEG = {   # tramo del dibujo → nodos en orden (se suman las aristas entre ello
     'it_154_220': ['ITAHUE________154', 'ITAHUE________220'],
     'sur66': ['CHACAHUIN_____066', 'LINARES_______066', 'LONGAVI_______066', 'RETIRO________066', 'PARRAL________066'],
     'parral_tr': ['PARRAL________066', 'PARRAL________154'],
-    'parral_maule154': ['PARRAL________154', 'LINARES_______154', 'Y.BUENAS______154', 'MAULE_________154'],
+    'parral_lin154': ['PARRAL________154', 'LINARES_______154'],
+    'lin_maule154': ['LINARES_______154', 'Y.BUENAS______154', 'MAULE_________154'],
+    'linares_tr': ['CHACAHUIN_____066', 'LINARES_______066', 'LINARES_______154'],
     'maule_tr': ['MAULE_________154', 'MAULE_________220'],
     'maule_itahue154': ['MAULE_________154', 'ITAHUE________154'],
     'maule_itahue220': ['MAULE_________220', 'STA_ISABEL____220', 'ITAHUE________220'],
@@ -39,7 +41,9 @@ for m, (rf, an) in MET.items():
     # el camino ganador recorre solo tramos del dibujo
     pares = {frozenset(e) for n in SEG.values() for e in zip(n, n[1:])}
     assert all(frozenset(e) in pares for e in zip(p[gana], p[gana][1:])), m
-    out_m[m] = {'d': {k: round(d[t], 2) for k, t in TR.items()}, 'gana': gana, 'tramos': seg}
+    usa = {frozenset(e) for e in zip(p[gana], p[gana][1:])}
+    ruta = [k for k, n in SEG.items() if all(frozenset(e) in usa for e in zip(n, n[1:]))]
+    out_m[m] = {'d': {k: round(d[t], 2) for k, t in TR.items()}, 'gana': gana, 'tramos': seg, 'ruta': ruta}
 R = pd.read_csv(f'{DAT}/resultados_por_barra.csv', index_col='barra', encoding='utf-8-sig')
 E = pd.read_pickle(f'{DAT}/criterios_ev.pkl'); precio = dict(zip(E.PN2604, E.precio_PN2604))
 out = {'barra': BARRA, 'mw': round(float(R.loc[BARRA, 'MW iny+ret']), 3), 'vigente': R.loc[BARRA, 'PN2604'],

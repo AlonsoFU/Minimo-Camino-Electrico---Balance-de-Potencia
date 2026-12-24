@@ -19,12 +19,20 @@
     "it_154_220": 48.852,
     "sur66": 15.313,
     "parral_tr": 37.967,
-    "parral_maule154": 31.68,
+    "parral_lin154": 15.18,
+    "lin_maule154": 16.5,
+    "linares_tr": 164.392,
     "maule_tr": 15.568,
     "maule_itahue154": 17.721,
     "maule_itahue220": 24.043,
     "maule_ancoa220": 18.1
-   }
+   },
+   "ruta": [
+    "src",
+    "norte66",
+    "itahue_sf66",
+    "sf_cand"
+   ]
   },
   "Referido": {
    "d": {
@@ -42,12 +50,23 @@
     "it_154_220": 48.852,
     "sur66": 170.146,
     "parral_tr": 77.484,
-    "parral_maule154": 64.653,
+    "parral_lin154": 30.98,
+    "lin_maule154": 33.673,
+    "linares_tr": 337.059,
     "maule_tr": 15.568,
     "maule_itahue154": 36.165,
     "maule_itahue220": 24.043,
     "maule_ancoa220": 18.1
-   }
+   },
+   "ruta": [
+    "src",
+    "sur66",
+    "parral_tr",
+    "parral_lin154",
+    "lin_maule154",
+    "maule_tr",
+    "maule_ancoa220"
+   ]
   },
   "Ref+TT": {
    "d": {
@@ -65,12 +84,23 @@
     "it_154_220": 0.0,
     "sur66": 170.146,
     "parral_tr": 77.484,
-    "parral_maule154": 64.653,
+    "parral_lin154": 30.98,
+    "lin_maule154": 33.673,
+    "linares_tr": 337.059,
     "maule_tr": 15.568,
     "maule_itahue154": 36.165,
     "maule_itahue220": 24.043,
     "maule_ancoa220": 18.1
-   }
+   },
+   "ruta": [
+    "src",
+    "sur66",
+    "parral_tr",
+    "parral_lin154",
+    "lin_maule154",
+    "maule_tr",
+    "maule_ancoa220"
+   ]
   },
   "Ref+Sub": {
    "d": {
@@ -88,12 +118,52 @@
     "it_154_220": 0.0,
     "sur66": 170.146,
     "parral_tr": 77.484,
-    "parral_maule154": 64.653,
+    "parral_lin154": 30.98,
+    "lin_maule154": 33.673,
+    "linares_tr": 337.059,
     "maule_tr": 15.568,
     "maule_itahue154": 36.165,
     "maule_itahue220": 24.043,
     "maule_ancoa220": 18.1
-   }
+   },
+   "ruta": [
+    "src",
+    "norte66",
+    "it_66_154",
+    "it_154_220"
+   ]
+  },
+  "Ref+Todos": {
+   "d": {
+    "Candelaria": 63.41,
+    "Ancoa": 53.69,
+    "Itahue": 59.64
+   },
+   "gana": "ANCOA_________220",
+   "tramos": {
+    "src": 0.0,
+    "norte66": 260.987,
+    "itahue_sf66": 330.108,
+    "sf_cand": 17.657,
+    "it_66_154": 0.0,
+    "it_154_220": 0.0,
+    "sur66": 170.146,
+    "parral_tr": 0.0,
+    "parral_lin154": 30.98,
+    "lin_maule154": 33.673,
+    "linares_tr": 1.919,
+    "maule_tr": 0.0,
+    "maule_itahue154": 36.165,
+    "maule_itahue220": 24.043,
+    "maule_ancoa220": 18.1
+   },
+   "ruta": [
+    "src",
+    "lin_maule154",
+    "linares_tr",
+    "maule_tr",
+    "maule_ancoa220"
+   ]
   }
  },
  "precio": {

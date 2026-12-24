@@ -1,5 +1,5 @@
-"""Matriz completa con datos del ENT, barra por barra: Actual, Referido, Ref + trafo troncal (TT) y Ref + misma
-subestación (MS), con X y |Z|, con datos actuales y corregidos (los tramos que difieren, al valor sugerido de la
+"""Matriz completa con datos del ENT, barra por barra: Actual, Referido, Ref + trafo troncal (TT), Ref + misma
+subestación (MS) y Ref + todos los trafos en 0, con X y |Z|, con datos actuales y corregidos (los tramos que difieren, al valor sugerido de la
 validación). Se agrega a datos/resultados_por_barra.csv."""
 exec(open('dos_por_dos.py').read().split("todos = list(bloques)")[0])
 todos = list(bloques)
@@ -10,7 +10,8 @@ _E = pd.read_pickle(CSV.replace('resultados_por_barra.csv', 'criterios_ev.pkl'))
 R = R.reindex(_E.index); R.index.name = 'barra'
 R['subsistema'] = _E.subsistema; R['PN2604'] = _E.PN2604; R['MW iny+ret'] = _E.MW_abs_h05
 casos = {'Actual': (False, None, 'X'), 'Referido X': (True, None, 'X'), 'Referido |Z|': (True, None, 'Z'),
-         'Ref+TT X': (True, m3, 'X'), 'Ref+TT |Z|': (True, m3, 'Z'), 'Ref+Sub X': (True, m1, 'X'), 'Ref+Sub |Z|': (True, m1, 'Z')}
+         'Ref+TT X': (True, m3, 'X'), 'Ref+TT |Z|': (True, m3, 'Z'), 'Ref+Sub X': (True, m1, 'X'), 'Ref+Sub |Z|': (True, m1, 'Z'),
+         'Ref+Todos X': (True, oper['tipo'] == 'T', 'X'), 'Ref+Todos |Z|': (True, oper['tipo'] == 'T', 'Z')}
 for nom, (rf, an, modo) in casos.items():
     a0 = est_f(rf, an, modo, []); a1 = est_f(rf, an, modo, todos)
     col0, col1 = f'ENT {nom}', f'ENT corregido {nom}'

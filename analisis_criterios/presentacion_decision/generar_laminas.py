@@ -25,11 +25,11 @@ bf, FIJ, MES = balance_mes()   # hoja 05: filas vigentes en el mes del balance; 
 REC = 'PF Ref+Sub X'          # opción recomendada
 HOY = 'ENT Actual'            # cálculo actual con el ENT
 NOM = {'PF Actual': ('PowerFactory', 'Actual, sin referir'), 'PF Referido X': ('PowerFactory', 'Referido'),
-       'PF Ref+TT X': ('PowerFactory', 'Ref + trafo troncal'), 'PF Ref+Sub X': ('PowerFactory', 'Ref + subestación troncal'),
+       'PF Ref+Todos X': ('PowerFactory', 'Ref + todos los trafos'), 'PF Ref+Sub X': ('PowerFactory', 'Ref + subestación troncal'),
        'ENT Actual': ('ENT actual', 'Actual, sin referir'), 'ENT Referido X': ('ENT actual', 'Referido'),
-       'ENT Ref+TT X': ('ENT actual', 'Ref + trafo troncal'), 'ENT Ref+Sub X': ('ENT actual', 'Ref + subestación troncal'),
+       'ENT Ref+Todos X': ('ENT actual', 'Ref + todos los trafos'), 'ENT Ref+Sub X': ('ENT actual', 'Ref + subestación troncal'),
        'ENT corregido Actual': ('ENT corregido', 'Actual, sin referir'), 'ENT corregido Referido X': ('ENT corregido', 'Referido'),
-       'ENT corregido Ref+TT X': ('ENT corregido', 'Ref + trafo troncal'), 'ENT corregido Ref+Sub X': ('ENT corregido', 'Ref + subestación troncal')}
+       'ENT corregido Ref+Todos X': ('ENT corregido', 'Ref + todos los trafos'), 'ENT corregido Ref+Sub X': ('ENT corregido', 'Ref + subestación troncal')}
 
 # ------------------------------------------------------------------ datos
 R = pd.read_csv(DATOS / 'resultados_por_barra.csv', index_col='barra', encoding='utf-8-sig')
@@ -125,7 +125,7 @@ def con_signo(v):
 
 
 # ------------------------------------------------------------------ lámina: plata
-eb, esu = escala(-M.baja.min(), 300, 70), escala(M.sube.max(), 380, 70); e1 = min(eb, esu)
+eb, esu = escala(-M.baja.min(), 300, 105), escala(M.sube.max(), 380, 70); e1 = min(eb, esu)
 filas = [f'<div class="fila tot">\n<p class="c-tf">Total comparado</p><p class="c-tf">{es(N)} barras</p><div class="z-b"></div><div class="z-s"></div><p></p><p class="c-nf">{miles(TOT)}</p><p class="c-nf">100 %</p>\n</div>']
 for c in ORDEN:
     r = M.loc[c]; ct, cn, rc = clases(c)
@@ -319,7 +319,7 @@ escribe('problema', f'''<section id="problema" data-transition="fade">
 </section>
 ''')
 _tn = int((R['PF Ref+Sub X'][comun] != R['ENT Ref+Sub X'][comun]).sum())
-_met = [('Actual, sin referir', 'Actual'), ('Referido', 'Referido X'), ('Ref + trafo troncal', 'Ref+TT X'), ('Ref + subestación troncal', 'Ref+Sub X')]
+_met = [('Actual, sin referir', 'Actual'), ('Referido', 'Referido X'), ('Ref + todos los trafos', 'Ref+Todos X'), ('Ref + subestación troncal', 'Ref+Sub X')]
 _dat = [('ENT actual', 'ENT '), ('ENT corregido', 'ENT corregido '), ('PowerFactory', 'PF ')]
 _mx = ['<p class="mx-h" style="text-align:left">Método</p>' + ''.join(f'<p class="mx-h">{d}</p>' for d, _ in _dat)]
 for m, k in _met:
@@ -461,7 +461,7 @@ def dif(a, b):
 
 
 filas = []; DIF = {}
-for nom, m in [('Actual, sin referir', 'Actual'), ('Referido', 'Referido X'), ('Ref + trafo troncal', 'Ref+TT X'), ('Ref + subestación troncal', 'Ref+Sub X')]:
+for nom, m in [('Actual, sin referir', 'Actual'), ('Referido', 'Referido X'), ('Ref + todos los trafos', 'Ref+Todos X'), ('Ref + subestación troncal', 'Ref+Sub X')]:
     (n1, p1), (n2, p2) = dif(f'PF {m}', f'ENT {m}'), dif(f'PF {m}', f'ENT corregido {m}'); DIF[m] = (n1, p1, n2, p2)
     ct, cn, rc = ('c-tf', 'c-nf', ' rec') if m == 'Ref+Sub X' else ('c-t', 'c-n', '')
     filas.append(f'<div class="fila-a{rc}">\n<p class="{ct}">{nom}</p><p class="{cn}">{es(n1)} · {es(p1)}</p><p class="{cn}">{es(n2)} · {es(p2)}</p>\n</div>')
@@ -517,6 +517,7 @@ pt = lambda c: (PX[c[0]], YT if c[1] == 'T' else YB)
 v1 = {k: t['X_ENT_eq'] for k, t in TMP.items()}
 v2 = {k: x * REFK if TRAM[k][2] == '66' else x for k, x in v1.items()}
 v3 = {**v2, 'rahue_pilauco': 0.0, 'melip_trafo': 0.0}
+v4 = {k: 0.0 if TRAM[k][2] == 'tr' else x for k, x in v2.items()}   # todos los trafos en 0
 PRECIO_Y, PAN_H = 300, 312   # línea del precio de la troncal asignada; alto del dibujo
 def precio_svg(x, p):
     return (f'<text x="{x}" y="{PRECIO_Y}" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="20" '
@@ -524,9 +525,8 @@ def precio_svg(x, p):
 fx = lambda x: '0' if x == 0 else es(x, 2) if x < 1 else es(x, 1) if x < 100 else es(x)
 PAN = [('1 Actual, sin referir', v1, D_['Actual']['d'], TRN[D_['Actual']['gana']]),
        ('2 Referido', v2, D_['Referido']['d'], TRN[D_['Referido']['gana']]),
-       ('3 Referido + trafo troncal', v3, D_['Ref+TT']['d'], TRN[D_['Ref+TT']['gana']]),
+       ('3 Referido + todos los trafos en 0', v4, D_['Ref+Todos']['d'], TRN[D_['Ref+Todos']['gana']]),
        ('4 Referido + subestación troncal', v3, D_['Ref+Sub']['d'], TRN[D_['Ref+Sub']['gana']])]
-assert D_['Ref+Sub']['gana'] == D_['Ref+TT']['gana'] and D_['Ref+Sub']['d'] == D_['Ref+TT']['d']
 def panel(tit, v, d, gana):
     ruta = RUTA[gana]
     seg = lambda ks: ' '.join('M {} {} L {} {}'.format(*pt(TRAM[k][0]), *pt(TRAM[k][1])) for k in ks)
@@ -569,41 +569,41 @@ escribe('caso', f'''<section id="caso" data-transition="fade">
 <div class="pans">
 {"".join(panel(*p) for p in PAN)}</div>
 <p class="nota pan-nota">Ω de cada tramo (ENT). Arriba 66 kV, abajo 220 kV; punteado: trafo. En naranjo, el camino más corto; en verde, el precio de nudo asignado.</p>
-<aside>La misma red cuatro veces, una por método: arriba la red de 66 kV de Osorno a Puerto Montt, abajo la de 220 kV, unidas por trafos (punteados). Los números son la reactancia del ENT de cada tramo, en ohm; los resaltados son los que cambia cada método. Con el método actual se suman tal cual: la ruta de 66 kV a Osorno suma poco y Puerto Varas queda en Rahue. Al referir a 220 kV, los ohm de 66 kV se multiplican por {es(REFK, 1)}: esa ruta pasa a más de 200 ohm y gana P. Montt, por el trafo de Llanquihue. Con trafo o subestación en cero, el trafo que llega a Melipulli deja de contar y gana Melipulli, que es lo vigente; en este caso los métodos 3 y 4 dan lo mismo. P. Montt y Melipulli tienen el mismo precio de nudo; para la plata solo importa si queda en Rahue: cuesta {es(dprec)} $/kW-mes más, {es(dprec * CP["mw"] / 1000, 1)} MM$/mes para Puerto Varas ({es(CP["mw"])} MW).</aside>
+<aside>La misma red cuatro veces, una por método: arriba la red de 66 kV de Osorno a Puerto Montt, abajo la de 220 kV, unidas por trafos (punteados). Los números son la reactancia del ENT de cada tramo, en ohm; los resaltados son los que cambia cada método. Con el método actual se suman tal cual: la ruta de 66 kV a Osorno suma poco y Puerto Varas queda en Rahue. Al referir a 220 kV, los ohm de 66 kV se multiplican por {es(REFK, 1)}: esa ruta pasa a más de 200 ohm y gana P. Montt, por el trafo de Llanquihue. Con todos los trafos en cero, el de Llanquihue también deja de contar y gana P. Montt. Con la subestación troncal en cero solo cae el trafo que llega a Melipulli, y gana Melipulli, que es lo vigente. P. Montt y Melipulli tienen el mismo precio de nudo; para la plata solo importa si queda en Rahue: cuesta {es(dprec)} $/kW-mes más, {es(dprec * CP["mw"] / 1000, 1)} MM$/mes para Puerto Varas ({es(CP["mw"])} MW).</aside>
 </section>
 ''')
 
 # ------------------------------------------------------------------ caso real: Chacahuín (scripts/referido/caso_chacahuin.py)
-# Mismo dibujo, cuatro niveles: Chacahuín 13 kV arriba; luego 66, 154 y 220 kV. Aquí Ref + trafo troncal y Ref + subestación troncal difieren.
+# Mismo dibujo, cuatro niveles: Chacahuín 13 kV arriba; luego 66, 154 y 220 kV. Columna 5: Linares 154 kV (entre Maule y Parral).
 CH = json.load(open(DATOS / 'caso_chacahuin.json', encoding='utf-8'))
 TRC = {'CANDELARIA____220': 'Candelaria', 'ANCOA_________220': 'Ancoa', 'ITAHUE________220': 'Itahue'}
-CY = {'13': 46, '66': 92, '154': 152, '220': 212}   # filas; columnas PX (norte → sur)
+CY = {'13': 46, '66': 92, '154': 152, '220': 212}   # filas; columnas PX (norte → sur) + Linares
+PXC = PX + [round((PX[3] + PX[4]) / 2)]
 # tramo: (columna, fila) → (columna, fila), tipo de trazo
 CTR = {'src': ((2, '13'), (2, '66'), 'tr'), 'itahue_sf66': ((0, '66'), (1, '66'), 'l'), 'norte66': ((1, '66'), (2, '66'), 'l'),
        'sur66': ((2, '66'), (4, '66'), 'l'), 'sf_cand': ((0, '66'), (0, '220'), 'tr'), 'it_66_154': ((1, '66'), (1, '154'), 'tr'),
        'it_154_220': ((1, '154'), (1, '220'), 'tr'), 'parral_tr': ((4, '66'), (4, '154'), 'tr'),
-       'maule_itahue154': ((1, '154'), (3, '154'), 'l'), 'parral_maule154': ((3, '154'), (4, '154'), 'l'),
+       'maule_itahue154': ((1, '154'), (3, '154'), 'l'), 'lin_maule154': ((3, '154'), (5, '154'), 'l'),
+       'parral_lin154': ((5, '154'), (4, '154'), 'l'), 'linares_tr': ((2, '66'), (5, '154'), 'tr'),
        'maule_tr': ((3, '154'), (3, '220'), 'tr'), 'maule_itahue220': ((1, '220'), (3, '220'), 'l'),
        'maule_ancoa220': ((3, '220'), (4, '220'), 'l')}
 # dónde va el valor de cada tramo: (left, top, alineación)
 CET = {'src': (416, 64, ''), 'itahue_sf66': (117, 66, ' ce'), 'norte66': (280, 66, ' ce'), 'sur66': (524, 66, ' ce'),
        'sf_cand': (90, 140, ''), 'it_66_154': (253, 110, ''), 'it_154_220': (253, 170, ''), 'parral_tr': (740, 110, ''),
-       'maule_itahue154': (361, 126, ' ce'), 'parral_maule154': (605, 126, ' ce'), 'maule_tr': (469, 170, ' der'),
+       'maule_itahue154': (361, 126, ' ce'), 'lin_maule154': (565, 156, ' ce'), 'parral_lin154': (646, 156, ' ce'), 'linares_tr': (556, 104, ''), 'maule_tr': (469, 170, ' der'),
        'maule_itahue220': (361, 182, ' ce'), 'maule_ancoa220': (605, 182, ' ce')}
-CRUTA = {'Candelaria': ['src', 'norte66', 'itahue_sf66', 'sf_cand'], 'Itahue': ['src', 'norte66', 'it_66_154', 'it_154_220'],
-         'Ancoa': ['src', 'sur66', 'parral_tr', 'parral_maule154', 'maule_tr', 'maule_ancoa220']}
-CBL = [(0, '66'), (1, '66'), (2, '66'), (4, '66'), (1, '154'), (3, '154'), (4, '154'), (3, '220')]   # nodos blancos
+CBL = [(0, '66'), (1, '66'), (2, '66'), (4, '66'), (1, '154'), (3, '154'), (4, '154'), (5, '154'), (3, '220')]   # nodos blancos
 CTRONC = {'Candelaria': 0, 'Itahue': 1, 'Ancoa': 4}
 CM = CH['metodos']
 def panel_ch(tit, m):
     v, v1, d, gana = CM[m]['tramos'], CM['Actual']['tramos'], CM[m]['d'], TRC[CM[m]['gana']]
-    pt_ = lambda c: (PX[c[0]], CY[c[1]])
+    pt_ = lambda c: (PXC[c[0]], CY[c[1]])
     seg = lambda ks: ' '.join('M {} {} L {} {}'.format(*pt_(CTR[k][0]), *pt_(CTR[k][1])) for k in ks)
     circ = lambda x, y, r: f'M {x - r} {y} a {r} {r} 0 1 0 {2 * r} 0 a {r} {r} 0 1 0 {-2 * r} 0'
     lin = [k for k in CTR if CTR[k][2] == 'l']; trf = [k for k in CTR if CTR[k][2] == 'tr']
     ln = [f'<path d="{seg(lin)}" stroke="#A9B1C2" stroke-width="4" fill="none"/>',
           f'<path d="{seg(trf)}" stroke="#A9B1C2" stroke-width="4" stroke-dasharray="10 8" fill="none"/>']
-    ruta = CRUTA[gana]
+    ruta = CM[m]['ruta']
     rl, rt = [k for k in ruta if CTR[k][2] == 'l'], [k for k in ruta if CTR[k][2] == 'tr']
     if rl: ln.append(f'<path d="{seg(rl)}" stroke="#D9691E" stroke-width="9" stroke-linecap="round" fill="none"/>')
     if rt: ln.append(f'<path d="{seg(rt)}" stroke="#D9691E" stroke-width="9" stroke-dasharray="14 7" fill="none"/>')
@@ -622,13 +622,14 @@ def panel_ch(tit, m):
     ps = [f'<p class="pt-t">{tit}</p>', f'<p class="pn pv izq" style="left:{PX[2] + 22}px; top:33px">Chacahuín</p>']
     ps += [f'<p class="pn" style="left:{PX[c] - 80}px; top:44px">{n}</p>' for n, c in [('S. Fernando', 0), ('Itahue', 1), ('Parral', 4)]]
     ps.append(f'<p class="pn" style="left:{PX[3] - 80}px; top:228px">Maule</p>')
+    ps.append(f'<p class="pn" style="left:{PXC[5] - 80}px; top:104px">Linares</p>')
     for n, c in CTRONC.items():
         w = ' w' if n == gana else ''
         ps.append(f'<p class="pn tr{w}" style="left:{PX[c] - 80}px; top:228px">{n}</p>')
         ps.append(f'<p class="pdx{w}" style="left:{PX[c] - 80}px; top:254px">{es(d[n], 1)} Ω</p>')
     return f'<div class="pan">\n{svg}' + '\n'.join(ps) + '\n</div>\n'
-CPAN = [('1 Actual, sin referir', 'Actual'), ('2 Referido', 'Referido'), ('3 Referido + trafo troncal', 'Ref+TT'), ('4 Referido + subestación troncal', 'Ref+Sub')]
-assert CM['Ref+TT']['gana'] != CM['Ref+Sub']['gana']
+CPAN = [('1 Actual, sin referir', 'Actual'), ('2 Referido', 'Referido'), ('3 Referido + todos los trafos en 0', 'Ref+Todos'), ('4 Referido + subestación troncal', 'Ref+Sub')]
+assert CM['Ref+Todos']['gana'] != CM['Ref+Sub']['gana']
 _pc = CH['precio']
 escribe('caso-ch', f'''<section id="caso-ch" data-transition="fade">
 <p class="eyebrow">CASO REAL</p>
@@ -636,7 +637,7 @@ escribe('caso-ch', f'''<section id="caso-ch" data-transition="fade">
 <div class="pans">
 {"".join(panel_ch(*p) for p in CPAN)}</div>
 <p class="nota pan-nota">Ω de cada tramo (ENT). De arriba abajo: 13, 66, 154 y 220 kV; punteado: trafo. En naranjo, el camino más corto; en verde, el precio de nudo asignado.</p>
-<aside>La misma red cuatro veces, una por método: Chacahuín en 13 kV, colgando de la red de 66 kV de Linares, que sube a 154 y 220 kV por Itahue (norte), San Fernando y Parral (sur). Los números son la reactancia del ENT de cada tramo, en ohm; los resaltados son los que cambia cada método. Con el método actual, la ruta larga de 66 kV hasta San Fernando suma poco y Chacahuín queda en Candelaria. Al referir a 220 kV, los ohm de 66 kV se multiplican por {es(REFK, 1)} y el camino más corto sube de tensión en Parral y Maule: gana Ancoa. Con el trafo troncal en cero (154/220 kV de Itahue), Itahue queda a {es(CM["Ref+TT"]["d"]["Itahue"] - CM["Ref+TT"]["d"]["Ancoa"], 1)} ohm de Ancoa y sigue ganando Ancoa. Con la subestación en cero también cae el trafo de 66/154 kV de Itahue: la ruta de 66 kV al norte entra directo y gana Itahue, que es lo vigente. San Fernando–Candelaria incluye trafos y líneas. Precio de nudo: Candelaria {es(_pc["Candelaria"])}, Itahue {es(_pc["Itahue"])} y Ancoa {es(_pc["Ancoa"])} $/kW-mes; Chacahuín tiene {es(CH["mw"])} MW.</aside>
+<aside>La misma red cuatro veces, una por método: Chacahuín en 13 kV, colgando de la red de 66 kV de Linares, que sube a 154 y 220 kV por Itahue (norte), San Fernando, Linares y Parral (sur). Los números son la reactancia del ENT de cada tramo, en ohm; los resaltados son los que cambia cada método. Con el método actual, la ruta larga de 66 kV hasta San Fernando suma poco y Chacahuín queda en Candelaria. Al referir a 220 kV, los ohm de 66 kV se multiplican por {es(REFK, 1)} y el camino más corto sube de tensión en Parral y Maule: gana Ancoa. Con todos los trafos en cero, Chacahuín sube a 154 kV en Linares sin costo y llega a Ancoa por Maule: gana Ancoa. Con la subestación troncal en cero solo caen los trafos de Itahue (66/154 y 154/220 kV): la ruta de 66 kV al norte entra directo y gana Itahue, que es lo vigente. San Fernando–Candelaria incluye trafos y líneas. Precio de nudo: Candelaria {es(_pc["Candelaria"])}, Itahue {es(_pc["Itahue"])} y Ancoa {es(_pc["Ancoa"])} $/kW-mes; Chacahuín tiene {es(CH["mw"])} MW.</aside>
 </section>
 ''')
 
