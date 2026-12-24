@@ -73,3 +73,19 @@ escribe('z', f'''<section id="z" data-transition="fade">
 <aside>Lámina de prueba. Cada método se calcula dos veces: midiendo la distancia solo con la reactancia X, como hoy, y con la impedancia completa |Z|, que suma la resistencia R. Con Ref + subestación troncal y R y X: PowerFactory mueve {es(rz["abs"])} millones al mes ({es(rz.distintas)} barras) y el ENT {es(ez["abs"])}.</aside>
 </section>
 ''')
+
+# impacto económico con R y X: mismo gráfico de barras; los métodos referidos con |Z|, el actual con X (no tiene R)
+bloque = open('generar_laminas.py', encoding='utf-8').read().split('# ------------------------------------------------------------------ lámina: plata')[1]
+bloque = bloque.split('# ------------------------------------------------------------------ lámina: generación y retiros')[0]
+bloque = (bloque.replace("escribe('plata'", "escribe('plata-z'").replace('id="plata"', 'id="plata-z"')
+          .replace('<h2>Impacto económico: cuánto mueve cada opción</h2>', '<h2>Impacto económico con R y X: cuánto mueve cada opción</h2>')
+          .replace('<p class="nota">Total abs. = generación + retiros.', '<p class="nota">Métodos referidos con R y X (|Z|); el actual, solo X. Total abs. = generación + retiros.'))
+ZC = [f'{p}Actual' for _, p in fz] + [f'{p}{k}' for _, p in fz for k in ('Referido |Z|', 'Ref+Todos |Z|', 'Ref+Sub |Z|')]
+for c in ZC:
+    if c.endswith('|Z|'):
+        NOM[c] = (NOM[c.replace('|Z|', 'X')][0], NOM[c.replace('|Z|', 'X')][1])
+M = M.loc[ZC].sort_values('abs'); ORDEN = list(M.index); REC = 'PF Ref+Sub |Z|'; rec = M.loc[REC]
+exec(bloque)
+pz = OUT + '/plata-z.html'; h = open(pz, encoding='utf-8').read()
+h = h.replace(' La separación entre generación y retiros y el efecto por empresa están en el material complementario.', '')
+open(pz, 'w', encoding='utf-8').write(h)
